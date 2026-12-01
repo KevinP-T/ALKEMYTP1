@@ -2,19 +2,19 @@
 
 ## Herramientas usadas
 - Herramienta A: **Antigravity** (rama `feat/antigravity-calcular-total`)
-- Herramienta B: **[PENDIENTE: ej. GitHub Copilot o Cursor]** (rama `feat/herramienta-b-calcular-total`)
+- Herramienta B: **Codex** (rama `feat/codex-calcular-total`)
 
 ## Comparación
-| Criterio | Herramienta A (Antigravity) | Herramienta B ([PENDIENTE]) |
+| Criterio | Herramienta A (Antigravity) | Herramienta B (Codex) |
 |---|---|---|
-| Tiempo hasta una versión aceptable | ~10 segundos desde la escritura de los archivos hasta pasar `typecheck` y `vitest run` sin errores en el primer intento. | [Completar tras ejecutar el prompt en `feat/herramienta-b-calcular-total`] |
-| Correcciones necesarias | 0 correcciones manuales: generó `ItemCarrito`, `calcularTotal` con tipado estricto y los 3 tests pedidos en `web/src/carrito/`. | [Completar] |
-| Tests (¿pasan? ¿cubren casos borde?) | Sí, pasan 3/3 en Vitest (`1 passed`, `3 passed`, duración `388ms`) y `tsc --noEmit` sin errores. Cubren exactamente los 3 casos del prompt (carrito vacío, descuento con redondeo a 2 decimales y cantidad negativa). | [Completar y pegar salida real o captura] |
-| Fidelidad a AGENTS.md | Alta: respetó `web/src/carrito/`, sufijo `.test.ts`, TypeScript estricto sin `any`, JSDoc breve, mensajes en español y ejecución real de `npm run typecheck` y `npm test`. | [Completar] |
+| Tiempo hasta una versión aceptable | 1 interacción directa (~10 s desde la escritura hasta pasar `typecheck` y `vitest run`). | 1 interacción directa (pasó `typecheck` y `vitest run` en el primer intento; tiempo exacto no cronometrado). |
+| Correcciones necesarias | 0 correcciones bloqueantes. Convendría ampliar tests con múltiples ítems y descuentos extremos (`0` y `1`). | 0 correcciones de compilación o ejecución, pero requiere ajustar el segundo test: `{ precio: 10, cantidad: 2, descuento: 0.15 }` da `17` exacto y no valida realmente el redondeo a 2 decimales. |
+| Tests (¿pasan? ¿cubren casos borde?) | Sí, 3/3 en Vitest (`1 passed`, `3 passed`, `388ms`) y `tsc --noEmit` sin errores. El test de descuento (`100.33 * 2 * 0.85 = 170.561 → 170.56`) sí ejercita el redondeo a 2 decimales. | Sí, 3/3 en Vitest (`1 passed`, `3 passed`, `374ms`) y `tsc --noEmit` sin errores. Sin embargo, el caso `{ precio: 10, cantidad: 2, descuento: 0.15 } = 17` da un entero, por lo que no prueba el redondeo decimal ni un carrito mixto. |
+| Fidelidad a AGENTS.md | Alta: respetó `web/src/carrito/`, `.test.ts`, TypeScript estricto sin `any`, JSDoc breve, mensajes en español y ejecución real de `npm run typecheck` y `npm test`. | Alta: respetó `web/src/carrito/`, `.test.ts`, TypeScript estricto sin `any`, mensajes en español y ejecutó `npm test` y `npm run typecheck`. |
 
-### Evidencia de ejecución · Herramienta A (Antigravity)
-Salida real de `npm run typecheck` y `npm test` en `web/` sobre la rama `feat/antigravity-calcular-total`:
+### Evidencia de ejecución
 
+**Herramienta A — Antigravity** (`feat/antigravity-calcular-total`):
 ```text
 > feria-andina-web@0.1.0 typecheck
 > tsc --noEmit
@@ -29,16 +29,31 @@ Salida real de `npm run typecheck` y `npm test` en `web/` sobre la rama `feat/an
    Duration  388ms
 ```
 
+**Herramienta B — Codex** (`feat/codex-calcular-total`):
+```text
+> feria-andina-web@0.1.0 typecheck
+> tsc --noEmit
+
+> feria-andina-web@0.1.0 test
+> vitest run
+
+ ✓ src/carrito/calcularTotal.test.ts (3 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  374ms
+```
+
 ## Qué acepté, qué corregí y por qué
-- **Qué acepté (Herramienta A):** Se aceptó la interfaz explícita `ItemCarrito`, el uso de `item.descuento ?? 0` y el redondeo final con `Math.round((total + Number.EPSILON) * 100) / 100` al cierre de la suma (en lugar de redondear cada ítem por separado, evitando acumular errores de redondeo). También se aceptó la importación con extensión `.js` en `calcularTotal.test.ts`, compatible con `"moduleResolution": "Bundler"` y ESM.
-- **Qué corregí / ajustaría:** En una etapa siguiente convendría ampliar los tests unitarios para validar múltiples ítems combinados y verificar qué sucede ante descuentos extremos (`0` y `1`).
-- **Herramienta B:** [Completar qué aceptaste, qué corregiste y por qué tras correr el mismo prompt en la rama `feat/herramienta-b-calcular-total`].
+- **Qué acepté (Antigravity):** La interfaz `ItemCarrito`, el parámetro `readonly ItemCarrito[]`, el uso de `item.descuento ?? 0` y el redondeo al final de la suma (`Math.round((total + Number.EPSILON) * 100) / 100`) para evitar acumular errores de redondeo por ítem. También el test con `170.561 → 170.56` que realmente verifica los 2 decimales, y un caso negativo combinado con un ítem válido.
+- **Qué acepté (Codex):** La implementación funcional con `items.reduce(...)`, concisa (17 líneas) y con el mismo manejo seguro de redondeo con `Number.EPSILON`.
+- **Qué observé / corregiría:** En la rama de Codex, el test `'aplica el descuento y redondea a dos decimales'` usa `10 * 2 * 0.85 = 17`, que es un número entero; si se quitara el redondeo de `calcularTotal`, ese test seguiría pasando. Para dejar una cobertura confiable, corresponde reemplazar ese caso por valores con más de 2 decimales (por ejemplo `100.33 * 2 * 0.85 = 170.561 → 170.56`). Además, Codex omitió la extensión `.js` al importar `./calcularTotal` (funciona por `moduleResolution: "Bundler"`, pero conviene mantener consistencia con ESM).
 
 ## Un caso borde que el prompt no contemplaba
-El prompt no especifica qué debe ocurrir en ninguno de estos casos borde:
-1. **`descuento` fuera del rango `[0, 1]`** (por ejemplo, `descuento: 1.5` o `descuento: -0.2`): con la implementación actual, un descuento de `1.5` produciría un total negativo y un descuento negativo encarecería el producto. Debería validarse `descuento < 0 || descuento > 1` y lanzar un `Error`.
-2. **`precio` negativo o valores no finitos (`NaN`, `Infinity`)**: aunque `cantidad` negativa lanza `"Cantidad inválida"`, un `precio` negativo o un `NaN` propagaría un total inválido.
+El prompt no especifica qué hacer ante ninguno de estos casos borde:
+1. **`descuento` fuera del rango `[0, 1]`** (por ejemplo `descuento: 1.5` o `descuento: -0.2`): con ambas implementaciones, un descuento mayor a `1` devuelve un total negativo y uno negativo cobra de más. Debería validarse `descuento < 0 || descuento > 1` y lanzar un `Error`.
+2. **`precio` negativo o valores no finitos (`NaN`, `Infinity`)**: aunque `cantidad < 0` lanza `"Cantidad inválida"`, un `precio` negativo o `NaN` pasaría sin error y contaminaría el total.
 
 ## Para qué tarea usaría cada herramienta
-- **Antigravity:** Ideal para tareas que requieren crear o modificar varios archivos respetando convenciones del repositorio y verificar automáticamente con terminal (`typecheck`, tests, commits).
-- **[Herramienta B]:** [Completar según tu experiencia real al ejecutar el prompt en Copilot o Cursor].
+- **Antigravity:** Tareas multiarchivo o de punta a punta donde conviene validar estructura, convenciones del repositorio, tests con casos reales y comandos de verificación en un mismo flujo.
+- **Codex:** Implementaciones acotadas y rápidas sobre funciones o módulos concretos cuando ya existe una estructura y reglas claras en `AGENTS.md`, revisando luego los casos de prueba para confirmar que ejerciten realmente las condiciones pedidas.
