@@ -7,6 +7,13 @@ import type {
 } from '../types/pedidos.types.js';
 
 /**
+ * Redondea un monto monetario a 2 decimales evitando imprecisiones de punto flotante.
+ */
+function redondearMoneda(valor: number): number {
+  return Math.round((valor + Number.EPSILON) * 100) / 100;
+}
+
+/**
  * Crea un nuevo pedido validando existencia de cooperativa y productos,
  * pertenencia a la cooperativa, rangos de descuento, stock disponible y cálculo de total.
  */
@@ -45,7 +52,7 @@ export function crearPedido(repo: PedidosRepository, input: CrearPedidoInput): P
       throw new AppError(409, 'STOCK_INSUFICIENTE', `Stock insuficiente para ${producto.nombre}.`);
     }
 
-    const subtotal = Math.round((producto.precio * itemInput.cantidad * (1 - descuento) + Number.EPSILON) * 100) / 100;
+    const subtotal = redondearMoneda(producto.precio * itemInput.cantidad * (1 - descuento));
     totalAcumulado += subtotal;
 
     itemsCalculados.push({
@@ -69,7 +76,7 @@ export function crearPedido(repo: PedidosRepository, input: CrearPedidoInput): P
     compradorNombre: input.compradorNombre,
     compradorEmail: input.compradorEmail,
     items: itemsCalculados,
-    total: Math.round((totalAcumulado + Number.EPSILON) * 100) / 100,
+    total: redondearMoneda(totalAcumulado),
     estado: 'pendiente',
     creadoEn: ahora,
     actualizadoEn: ahora,
