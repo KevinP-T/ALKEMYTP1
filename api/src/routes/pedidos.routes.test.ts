@@ -70,3 +70,70 @@ describe('POST /pedidos (integración con Supertest y base de prueba)', () => {
     });
   });
 });
+
+describe('GET /pedidos/:id · Control de acceso (OWASP A01:2025)', () => {
+  it('responde 401 si no se envía identidad del solicitante', async () => {
+    const repoPrueba = crearPedidosMemoriaRepository();
+    const app = crearApp(crearPgMock(), repoPrueba);
+
+    const creado = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 1 }],
+    });
+
+    const res = await request(app).get(`/pedidos/${creado.body.id}`);
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.codigo).toBe('NO_AUTENTICADO');
+  });
+
+  it('responde 403 si otro usuario o cooperativa intenta leer un pedido ajeno (IDOR)', async () => {
+    const repoPrueba = crearPedidosMemoriaRepository();
+    const app = crearApp(crearPgMock(), repoPrueba);
+
+    const creado = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 1 }],
+    });
+
+    const resOtroComprador = await request(app)
+      .get(`/pedidos/${creado.body.id}`)
+      .set('x-usuario-email', 'intruso@example.com');
+    expect(resOtroComprador.status).toBe(403);
+    expect(resOtroComprador.body.error.codigo).toBe('ACCESO_DENEGADO');
+
+    const resOtraCoop = await request(app)
+      .get(`/pedidos/${creado.body.id}`)
+      .set('x-cooperativa-id', 'coop-2');
+    expect(resOtraCoop.status).toBe(403);
+    expect(resOtraCoop.body.error.codigo).toBe('ACCESO_DENEGADO');
+  });
+
+  it('permite consultar el pedido al comprador dueño o a su cooperativa (200)', async () => {
+    const repoPrueba = crearPedidosMemoriaRepository();
+    const app = crearApp(crearPgMock(), repoPrueba);
+
+    const creado = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 1 }],
+    });
+
+    const resComprador = await request(app)
+      .get(`/pedidos/${creado.body.id}`)
+      .set('x-usuario-email', 'ana@example.com');
+    expect(resComprador.status).toBe(200);
+    expect(resComprador.body.id).toBe(creado.body.id);
+
+    const resCoop = await request(app)
+      .get(`/pedidos/${creado.body.id}`)
+      .set('x-cooperativa-id', 'coop-1');
+    expect(resCoop.status).toBe(200);
+    expect(resCoop.body.id).toBe(creado.body.id);
+  });
+});

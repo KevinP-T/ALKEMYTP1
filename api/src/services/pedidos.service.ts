@@ -5,6 +5,7 @@ import type {
   ItemPedidoInput,
   Pedido,
   PedidosRepository,
+  SolicitantePedido,
 } from '../types/pedidos.types.js';
 
 /**
@@ -101,12 +102,30 @@ export function crearPedido(repo: PedidosRepository, input: CrearPedidoInput): P
 }
 
 /**
- * Obtiene un pedido existente por su ID.
+ * Obtiene un pedido existente validando autenticación y pertenencia del solicitante (OWASP A01).
  */
-export function obtenerPedidoPorId(repo: PedidosRepository, id: string): Pedido {
+export function obtenerPedidoPorId(
+  repo: PedidosRepository,
+  id: string,
+  solicitante: SolicitantePedido,
+): Pedido {
+  const email = solicitante.usuarioEmail?.trim().toLowerCase();
+  const coopId = solicitante.cooperativaId?.trim();
+
+  if (!email && !coopId) {
+    throw new AppError(401, 'NO_AUTENTICADO', 'Debe identificarse para consultar este pedido.');
+  }
+
   const pedido = repo.buscarPedidoPorId(id);
   if (!pedido) {
     throw new AppError(404, 'PEDIDO_NO_ENCONTRADO', 'El pedido solicitado no existe.');
   }
+
+  const esComprador = Boolean(email && pedido.compradorEmail === email);
+  const esCooperativa = Boolean(coopId && pedido.cooperativaId === coopId);
+  if (!esComprador && !esCooperativa) {
+    throw new AppError(403, 'ACCESO_DENEGADO', 'No tenés permiso para consultar este pedido.');
+  }
+
   return pedido;
 }

@@ -49,6 +49,11 @@ export interface Pedido {
   actualizadoEn: string;
 }
 
+export interface SolicitantePedido {
+  usuarioEmail?: string;
+  cooperativaId?: string;
+}
+
 export interface PedidosRepository {
   buscarCooperativa(id: string): Cooperativa | undefined;
   buscarProducto(id: string): ProductoPedido | undefined;

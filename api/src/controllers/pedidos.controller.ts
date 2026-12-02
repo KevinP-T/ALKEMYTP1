@@ -21,7 +21,9 @@ export function crearPedidosController(repo: PedidosRepository) {
     obtenerPorId(req: Request, res: Response, next: NextFunction): void {
       try {
         const id = validarPedidoId(req.params.id);
-        const pedido = obtenerPedidoPorId(repo, id);
+        const usuarioEmail = req.header('x-usuario-email');
+        const cooperativaId = req.header('x-cooperativa-id');
+        const pedido = obtenerPedidoPorId(repo, id, { usuarioEmail, cooperativaId });
         res.status(200).json(pedido);
       } catch (err) {
         next(err);
