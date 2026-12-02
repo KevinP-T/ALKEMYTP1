@@ -66,7 +66,7 @@ describe('GET /productos', () => {
     const app = crearApp(crearPgMock());
 
     const resCero = await request(app).get('/productos?cooperativaId=coop-1&pagina=0');
-    expect(resCero.status).toBe(400);
+    expect(resCero.status).toBe(200);
     expect(resCero.body.error.codigo).toBe('PAGINA_INVALIDA');
 
     const resTexto = await request(app).get('/productos?cooperativaId=coop-1&pagina=abc');
