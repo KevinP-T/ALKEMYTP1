@@ -34,9 +34,8 @@ feria-andina/
    ```bash
    cp .env.example .env
    ```
-3. Instalar dependencias en `api/` y `web/`:
+3. Instalar dependencias en `api/` y `web/` (no hay `package.json` en la raíz):
    ```bash
-   npm ci
    cd api && npm ci
    cd ../web && npm ci
    ```
