@@ -12,26 +12,38 @@ export interface TarjetaProductoProps {
  */
 export function TarjetaProducto({ producto, onAgregar }: TarjetaProductoProps) {
   const precioFormateado = `$ ${producto.precio.toLocaleString('es-AR')}`;
+  const sinStock = producto.stock === 0;
 
   return (
     <article className={styles.tarjeta}>
-      <h3 className={styles.titulo}>{producto.nombre}</h3>
-      <p className={styles.precio}>{precioFormateado}</p>
-      {producto.stock === 0 ? (
-        <p className={styles.sinStock}>Sin stock</p>
-      ) : (
-        <p className={styles.stock}>Stock: {producto.stock}</p>
-      )}
-      {onAgregar && (
-        <button
-          type="button"
-          className={styles.botonAgregar}
-          disabled={producto.stock === 0}
-          onClick={() => onAgregar(producto)}
-        >
-          {producto.stock === 0 ? 'No disponible' : 'Agregar al pedido'}
-        </button>
-      )}
+      <div className={styles.bannerVisual} aria-hidden="true">
+        <span className={styles.etiquetaOrigen}>Origen regional</span>
+        {sinStock && <span className={styles.badgeSinStock}>Agotado</span>}
+      </div>
+
+      <div className={styles.cuerpo}>
+        <h3 className={styles.titulo}>{producto.nombre}</h3>
+
+        <div className={styles.metaFila}>
+          <p className={styles.precio}>{precioFormateado}</p>
+          {sinStock ? (
+            <p className={styles.sinStock}>Sin stock</p>
+          ) : (
+            <p className={styles.stock}>Stock: {producto.stock}</p>
+          )}
+        </div>
+
+        {onAgregar && (
+          <button
+            type="button"
+            className={styles.botonAgregar}
+            disabled={sinStock}
+            onClick={() => onAgregar(producto)}
+          >
+            {sinStock ? 'No disponible' : 'Agregar al pedido'}
+          </button>
+        )}
+      </div>
     </article>
   );
 }

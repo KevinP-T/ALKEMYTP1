@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel de ventas · Feria Andina</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#707973",
+            "on-primary-fixed": "#002115",
+            "background": "#fcf9f4",
+            "secondary-container": "#ff7d55",
+            "surface-container": "#f0ede9",
+            "surface-tint": "#2e6952",
+            "surface-dim": "#dcdad5",
+            "surface-container-low": "#f6f3ee",
+            "primary-fixed": "#b2f0d3",
+            "on-error-container": "#93000a",
+            "tertiary": "#5e2a28",
+            "inverse-surface": "#31302d",
+            "on-secondary-fixed": "#3a0a00",
+            "error-container": "#ffdad6",
+            "surface": "#fcf9f4",
+            "on-tertiary-container": "#feafaa",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#10503b",
+            "primary-fixed-dim": "#96d3b7",
+            "on-primary-container": "#94d1b5",
+            "on-tertiary-fixed-variant": "#6e3634",
+            "on-surface-variant": "#404944",
+            "surface-bright": "#fcf9f4",
+            "on-error": "#ffffff",
+            "secondary": "#a53b19",
+            "inverse-on-surface": "#f3f0eb",
+            "on-background": "#1c1c19",
+            "outline-variant": "#bfc9c2",
+            "tertiary-fixed": "#ffdad7",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#e5e2dd",
+            "primary-container": "#1e5b45",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#380c0c",
+            "surface-variant": "#e5e2dd",
+            "primary": "#00432f",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "on-secondary-container": "#6e1b00",
+            "on-surface": "#1c1c19",
+            "on-secondary-fixed-variant": "#852402",
+            "secondary-fixed-dim": "#ffb59f",
+            "secondary-fixed": "#ffdbd1",
+            "surface-container-high": "#ebe8e3",
+            "inverse-primary": "#96d3b7",
+            "tertiary-container": "#7a403d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "gutter": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-sm-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-sm-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-sm": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .andean-border-strip {
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1e5b45 0px,
+        #1e5b45 12px,
+        #a53b19 12px,
+        #a53b19 18px,
+        #b2f0d3 18px,
+        #b2f0d3 22px,
+        #a53b19 22px,
+        #a53b19 28px
+      );
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="bg-primary text-on-primary shadow-sm sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">landscape</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight font-bold">Feria Andina</span>
+<span class="hidden sm:inline font-body-sm text-body-sm text-on-primary-container">· Mercado de cooperativas regionales</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 text-on-primary-container">
+<span class="material-symbols-outlined text-primary-fixed text-lg">account_circle</span>
+<span class="font-label-lg text-label-lg text-on-primary">Manos de la Quebrada (cooperativa)</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-surface-tint transition-colors duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-base">logout</span>
+<span>Salir</span>
+</button>
+</div>
+</div>
+<div aria-hidden="true" class="andean-border-strip w-full"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-8">
+<!-- Section Header & Cooperative Navigation Pills -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div class="space-y-1.5">
+<span class="inline-block font-label-sm text-label-sm text-secondary uppercase tracking-wider">Gestión de cooperativa</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Panel de Cooperativa</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Visualizá el rendimiento comercial, el volumen de unidades vendidas y la evolución mensual de tus pedidos completados.
+        </p>
+</div>
+<nav aria-label="Navegación de cooperativa" class="inline-flex flex-wrap items-center gap-2 bg-surface-container-lowest p-1.5 rounded-xl border border-outline-variant shadow-sm">
+<a class="px-4 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+          Productos (ABM)
+        </a>
+<a class="px-4 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+          Pedidos recibidos
+        </a>
+<a aria-current="page" class="px-4 py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary shadow-sm transition-colors duration-150" href="#">
+          Panel de ventas
+        </a>
+</nav>
+</section>
+<!-- KPI Hero Card -->
+<section aria-label="Resumen de ventas acumulado">
+<div class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-6 sm:p-8 shadow-sm border border-primary">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-lg text-label-lg uppercase tracking-wider">Total vendido acumulado</span>
+</div>
+<p class="font-display-sm text-display-sm text-on-primary tabular-nums tracking-tight">
+              $ 48.750,33
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-8 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-on-primary-container/30 md:pl-8">
+<div class="space-y-1">
+<span class="font-body-sm text-body-sm text-primary-fixed-dim block">Pedidos completados</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span>
+<span class="font-headline-sm text-headline-sm text-on-primary tabular-nums">14</span>
+</div>
+</div>
+<div class="space-y-1">
+<span class="font-body-sm text-body-sm text-primary-fixed-dim block">Cooperativa</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-lg">storefront</span>
+<span class="font-title-md text-title-md text-on-primary">Manos de la Quebrada · Purmamarca</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Column Data Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+<!-- Card 1: Ventas por producto -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ventas por producto</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full border border-outline-variant">
+            4 productos
+          </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" scope="col">Producto</th>
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right" scope="col">Unidades</th>
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right" scope="col">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface">Quinua orgánica 1kg</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">12</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 27.000</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface">Miel de caña 500g</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">8</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 14.400</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface">Harina de algarroba 500g</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">5</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 426,40</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface">Dulce de cayote 450g</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">3</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 6.923,93</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+<!-- Card 2: Ventas por mes -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary">calendar_month</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ventas por mes</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full border border-outline-variant">
+            Último trimestre
+          </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" scope="col">Mes</th>
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right" scope="col">Pedidos</th>
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right" scope="col">Total</th>
+<th class="px-6 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-32" scope="col">Proporción</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-12</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">6</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 22.450,33</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full" style="width: 100%;"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-11</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">5</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 17.800</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full" style="width: 79%;"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-10</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">3</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">$ 8.500</td>
+<td class="px-6 py-4">
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 38%;"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-6 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Feria Andina · Comercio Justo Regional
+      </p>
+<nav aria-label="Enlaces institucionales" class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Cooperativas</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Comercio Justo</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Ayuda</a>
+</nav>
+</div>
+</footer>
+</body></html>

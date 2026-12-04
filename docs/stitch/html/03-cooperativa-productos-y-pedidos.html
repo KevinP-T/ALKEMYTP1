@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feria Andina · Panel de Cooperativa</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#94d1b5",
+            "primary-fixed": "#b2f0d3",
+            "tertiary-fixed": "#ffdad7",
+            "on-secondary-fixed": "#3a0a00",
+            "surface-container-high": "#ebe8e3",
+            "on-primary-fixed": "#002115",
+            "surface-variant": "#e5e2dd",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#fcf9f4",
+            "on-surface": "#1c1c19",
+            "inverse-surface": "#31302d",
+            "surface-container-low": "#f6f3ee",
+            "secondary-container": "#ff7d55",
+            "outline": "#707973",
+            "on-surface-variant": "#404944",
+            "surface-tint": "#2e6952",
+            "background": "#fcf9f4",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "primary": "#00432f",
+            "surface-dim": "#dcdad5",
+            "primary-container": "#1e5b45",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#7a403d",
+            "surface-container-highest": "#e5e2dd",
+            "on-tertiary-container": "#feafaa",
+            "error": "#ba1a1a",
+            "inverse-primary": "#96d3b7",
+            "surface": "#fcf9f4",
+            "tertiary": "#5e2a28",
+            "surface-container": "#f0ede9",
+            "secondary": "#a53b19",
+            "outline-variant": "#bfc9c2",
+            "on-secondary-container": "#6e1b00",
+            "secondary-fixed-dim": "#ffb59f",
+            "on-secondary-fixed-variant": "#852402",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#6e3634",
+            "secondary-fixed": "#ffdbd1",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#96d3b7",
+            "on-primary-fixed-variant": "#10503b",
+            "on-background": "#1c1c19",
+            "on-tertiary-fixed": "#380c0c",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#f3f0eb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "display-sm-mobile": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "display-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-sm-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-sm": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .andean-guard {
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(178, 240, 211, 0.35) 0px,
+        rgba(178, 240, 211, 0.35) 8px,
+        rgba(165, 59, 25, 0.55) 8px,
+        rgba(165, 59, 25, 0.55) 12px,
+        rgba(252, 249, 244, 0.2) 12px,
+        rgba(252, 249, 244, 0.2) 20px
+      );
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Left: Brand -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-xl" data-icon="landscape">landscape</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+<span class="text-headline-sm font-headline-sm text-on-primary dark:text-inverse-on-surface font-bold tracking-tight">
+            Feria Andina
+          </span>
+<span class="text-body-sm font-body-sm text-on-primary-container hidden md:inline">
+            · Mercado de cooperativas regionales
+          </span>
+</div>
+</div>
+<!-- Right: Cooperative identity & Salir -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-primary dark:text-inverse-on-surface">
+<span class="material-symbols-outlined text-primary-fixed text-xl" data-icon="account_circle">account_circle</span>
+<span class="text-label-lg font-label-lg hidden sm:inline">Manos de la Quebrada (cooperativa)</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg border border-on-primary-container/40 text-on-primary text-label-lg font-label-lg hover:bg-primary-container transition-colors duration-150 active:scale-95" type="button">
+          Salir
+        </button>
+</div>
+</div>
+<!-- Subtle Andean textile guard -->
+<div aria-hidden="true" class="andean-guard w-full"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-8">
+<!-- Cooperative Navigation Tabs -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-outline-variant pb-4">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Panel de Cooperativa</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+          Gestioná el catálogo de productos, stock disponible y preparación de pedidos.
+        </p>
+</div>
+<nav aria-label="Navegación de cooperativa" class="flex items-center gap-2 flex-wrap">
+<button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg shadow-sm transition-all duration-150 active:scale-95" data-tab="productos" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="inventory_2">inventory_2</span>
+<span>Productos (ABM)</span>
+</button>
+<button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant text-label-lg font-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-150 active:scale-95" data-tab="pedidos" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="receipt_long">receipt_long</span>
+<span>Pedidos recibidos</span>
+</button>
+<button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant text-label-lg font-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-150 active:scale-95" data-tab="ventas" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="bar_chart">bar_chart</span>
+<span>Panel de ventas</span>
+</button>
+</nav>
+</div>
+<!-- Section 1: Nuevo Producto (Horizontal Card) -->
+<section aria-labelledby="nuevo-producto-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="add">add</span>
+<h2 class="text-title-md font-title-md text-on-surface" id="nuevo-producto-heading">Nuevo producto</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Alta rápida en catálogo</span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end" id="new-product-form">
+<div class="md:col-span-5">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1.5" for="product-name">Nombre</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md font-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none" id="product-name" placeholder="Ej. Dulce de cayote 450g" required="" type="text"/>
+</div>
+<div class="md:col-span-3">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1.5" for="product-price">Precio ($)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md font-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none" id="product-price" min="0" placeholder="1.500" required="" step="0.01" type="number"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-lg font-label-lg text-on-surface mb-1.5" for="product-stock">Stock</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md font-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none" id="product-stock" min="0" placeholder="10" required="" type="number"/>
+</div>
+<div class="md:col-span-2">
+<button class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary-container px-4 py-2.5 text-label-lg font-label-lg text-on-primary hover:bg-primary transition-colors duration-150 active:scale-95" type="submit">
+<span>Publicar</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Section 2: Listado de productos activos -->
+<section aria-labelledby="productos-activos-heading" class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="productos-activos-heading">
+          Productos activos de la cooperativa
+        </h2>
+<span class="text-label-lg font-label-lg text-on-surface-variant tabular-nums" id="product-count">3 productos</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant shadow-sm overflow-hidden" id="product-list">
+<!-- Product 1 -->
+<div class="product-row flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 hover:bg-surface-container-low/60 transition-colors" data-stock="12">
+<div class="space-y-1">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h3 class="text-title-md font-title-md text-on-surface">Quinua orgánica 1kg</h3>
+<span class="stock-badge hidden px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm uppercase">
+                Sin stock
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+              $ 2.500 · Stock: <span class="stock-value font-semibold text-on-surface">12</span> · 10% dto.
+            </p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<button class="btn-add-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 tabular-nums" type="button">
+              +5 stock
+            </button>
+<button class="btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95" type="button">
+              Sin stock
+            </button>
+<button class="btn-delete-product inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary-fixed text-secondary text-label-lg font-label-lg hover:bg-secondary hover:text-on-secondary transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+<span>Eliminar</span>
+</button>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="product-row flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 hover:bg-surface-container-low/60 transition-colors" data-stock="0">
+<div class="space-y-1">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h3 class="text-title-md font-title-md text-on-surface">Miel de caña 500g</h3>
+<span class="stock-badge px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm uppercase">
+                Sin stock
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+              $ 1.800 · Stock: <span class="stock-value font-semibold text-secondary">0</span>
+</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<button class="btn-add-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 tabular-nums" type="button">
+              +5 stock
+            </button>
+<button class="btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-label-lg font-label-lg text-outline cursor-not-allowed opacity-60" disabled="" type="button">
+              Sin stock
+            </button>
+<button class="btn-delete-product inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary-fixed text-secondary text-label-lg font-label-lg hover:bg-secondary hover:text-on-secondary transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+<span>Eliminar</span>
+</button>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="product-row flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 hover:bg-surface-container-low/60 transition-colors" data-stock="5">
+<div class="space-y-1">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h3 class="text-title-md font-title-md text-on-surface">Harina de algarroba 500g</h3>
+<span class="stock-badge hidden px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm uppercase">
+                Sin stock
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+              $ 100,33 · Stock: <span class="stock-value font-semibold text-on-surface">5</span> · 15% dto.
+            </p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<button class="btn-add-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 tabular-nums" type="button">
+              +5 stock
+            </button>
+<button class="btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95" type="button">
+              Sin stock
+            </button>
+<button class="btn-delete-product inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary-fixed text-secondary text-label-lg font-label-lg hover:bg-secondary hover:text-on-secondary transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+<span>Eliminar</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Avance rápido de Pedidos recibidos -->
+<section aria-labelledby="pedidos-rapidos-heading" class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface" id="pedidos-rapidos-heading">
+          Pedidos recibidos
+        </h2>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Avance rápido de preparación</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<!-- Order Card 1 -->
+<article class="order-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4">
+<div class="space-y-2.5">
+<div class="flex items-center justify-between gap-3 flex-wrap">
+<h3 class="text-title-md font-title-md text-on-surface tabular-nums">
+                Pedido ped-104 · Ana Quispe
+              </h3>
+<span class="order-status-badge px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm uppercase">
+                recibido
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+              Total: <span class="font-semibold text-on-surface">$ 5.100,33</span> · Quinua orgánica 1kg x2, Harina de algarroba 500g x1
+            </p>
+</div>
+<div class="flex justify-end pt-2 border-t border-outline-variant/60">
+<button class="btn-advance-order inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-colors active:scale-95" data-next-status="preparado" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
+<span>Marcar como preparado</span>
+</button>
+</div>
+</article>
+<!-- Order Card 2 -->
+<article class="order-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4">
+<div class="space-y-2.5">
+<div class="flex items-center justify-between gap-3 flex-wrap">
+<h3 class="text-title-md font-title-md text-on-surface tabular-nums">
+                Pedido ped-103 · Lucas Mamani
+              </h3>
+<span class="order-status-badge px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm uppercase">
+                preparado
+              </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+              Total: <span class="font-semibold text-on-surface">$ 2.500</span> · Quinua orgánica 1kg x1
+            </p>
+</div>
+<div class="flex justify-end pt-2 border-t border-outline-variant/60">
+<button class="btn-advance-order inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-lg font-label-lg hover:bg-surface-container-low transition-colors active:scale-95" data-next-status="entregado" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="local_shipping">local_shipping</span>
+<span>Marcar como entregado</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-12">
+<div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-6 gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+        © 2025 Feria Andina · Comercio Justo Regional
+      </p>
+<div class="flex items-center gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Cooperativas</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Comercio Justo</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Ayuda</a>
+</div>
+</div>
+</footer>
+<script>
+    // Interactive stock & product management
+    const productList = document.getElementById('product-list');
+    const productCount = document.getElementById('product-count');
+    const newProductForm = document.getElementById('new-product-form');
+
+    function updateProductCount() {
+      const count = productList.querySelectorAll('.product-row').length;
+      productCount.textContent = `${count} ${count === 1 ? 'producto' : 'productos'}`;
+    }
+
+    function bindRowEvents(row) {
+      const addBtn = row.querySelector('.btn-add-stock');
+      const zeroBtn = row.querySelector('.btn-zero-stock');
+      const deleteBtn = row.querySelector('.btn-delete-product');
+      const stockValueEl = row.querySelector('.stock-value');
+      const badgeEl = row.querySelector('.stock-badge');
+
+      function syncStockUI(newStock) {
+        row.dataset.stock = newStock;
+        stockValueEl.textContent = newStock;
+        if (newStock <= 0) {
+          badgeEl.classList.remove('hidden');
+          stockValueEl.classList.remove('text-on-surface');
+          stockValueEl.classList.add('text-secondary');
+          zeroBtn.disabled = true;
+          zeroBtn.className = 'btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-label-lg font-label-lg text-outline cursor-not-allowed opacity-60';
+        } else {
+          badgeEl.classList.add('hidden');
+          stockValueEl.classList.remove('text-secondary');
+          stockValueEl.classList.add('text-on-surface');
+          zeroBtn.disabled = false;
+          zeroBtn.className = 'btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95';
+        }
+      }
+
+      addBtn.addEventListener('click', () => {
+        const current = parseInt(row.dataset.stock || '0', 10);
+        syncStockUI(current + 5);
+      });
+
+      zeroBtn.addEventListener('click', () => {
+        syncStockUI(0);
+      });
+
+      deleteBtn.addEventListener('click', () => {
+        row.remove();
+        updateProductCount();
+      });
+    }
+
+    document.querySelectorAll('.product-row').forEach(bindRowEvents);
+
+    newProductForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('product-name').value.trim();
+      const price = parseFloat(document.getElementById('product-price').value);
+      const stock = parseInt(document.getElementById('product-stock').value, 10);
+      if (!name || isNaN(price) || isNaN(stock)) return;
+
+      const formattedPrice = price.toLocaleString('es-AR', { minimumFractionDigits: price % 1 === 0 ? 0 : 2 });
+      const row = document.createElement('div');
+      row.className = 'product-row flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 hover:bg-surface-container-low/60 transition-colors';
+      row.dataset.stock = stock;
+      row.innerHTML = `
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h3 class="text-title-md font-title-md text-on-surface">${name}</h3>
+            <span class="stock-badge ${stock > 0 ? 'hidden' : ''} px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm uppercase">Sin stock</span>
+          </div>
+          <p class="text-body-md font-body-md text-on-surface-variant tabular-nums">
+            $ ${formattedPrice} · Stock: <span class="stock-value font-semibold ${stock > 0 ? 'text-on-surface' : 'text-secondary'}">${stock}</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button type="button" class="btn-add-stock px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-colors active:scale-95 tabular-nums">+5 stock</button>
+          <button type="button" ${stock <= 0 ? 'disabled' : ''} class="btn-zero-stock px-3.5 py-2 rounded-lg border border-outline-variant ${stock <= 0 ? 'bg-surface-container-low text-outline cursor-not-allowed opacity-60' : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low'} text-label-lg font-label-lg transition-colors active:scale-95">Sin stock</button>
+          <button type="button" class="btn-delete-product inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-secondary-fixed text-secondary text-label-lg font-label-lg hover:bg-secondary hover:text-on-secondary transition-colors active:scale-95">
+            <span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+            <span>Eliminar</span>
+          </button>
+        </div>
+      `;
+      productList.prepend(row);
+      bindRowEvents(row);
+      updateProductCount();
+      newProductForm.reset();
+    });
+
+    // Quick order status advance
+    document.querySelectorAll('.btn-advance-order').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.order-card');
+        const badge = card.querySelector('.order-status-badge');
+        const nextStatus = btn.dataset.nextStatus;
+
+        if (nextStatus === 'preparado') {
+          badge.textContent = 'preparado';
+          badge.className = 'order-status-badge px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm uppercase';
+          btn.dataset.nextStatus = 'entregado';
+          btn.className = 'btn-advance-order inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-lg font-label-lg hover:bg-surface-container-low transition-colors active:scale-95';
+          btn.innerHTML = '<span class="material-symbols-outlined text-lg" data-icon="local_shipping">local_shipping</span><span>Marcar como entregado</span>';
+        } else if (nextStatus === 'entregado') {
+          badge.textContent = 'entregado';
+          badge.className = 'order-status-badge px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm uppercase';
+          btn.disabled = true;
+          btn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-low text-outline text-label-lg font-label-lg cursor-not-allowed';
+          btn.innerHTML = '<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span><span>Entregado</span>';
+        }
+      });
+    });
+  </script>
+</body></html>

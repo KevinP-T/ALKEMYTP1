@@ -1,18 +1,25 @@
 .contenedor {
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 .tarjeta {
-  background-color: #ffffff;
-  border: 1px solid #d9e3ee;
+  background-color: var(--fa-surface);
+  border: 1px solid var(--fa-border);
   border-radius: 14px;
-  padding: 16px;
+  padding: 20px;
+  box-shadow: var(--fa-shadow-card);
+}
+
+.tarjeta h3 {
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  color: var(--fa-text);
 }
 
 .formulario {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 @media (min-width: 640px) {
@@ -24,26 +31,36 @@
 
 .campo {
   display: grid;
-  gap: 4px;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fa-text);
 }
 
 .input {
   min-height: 44px;
-  border: 1px solid #c6d3e1;
+  border: 1px solid var(--fa-border);
   border-radius: 8px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   width: 100%;
+  background-color: var(--fa-surface);
+  color: var(--fa-text);
+  font-weight: 400;
 }
 
 .botonPrimario {
   min-height: 44px;
   border: none;
   border-radius: 8px;
-  padding: 10px 14px;
-  background-color: #2e7d5b;
+  padding: 10px 18px;
+  background-color: var(--fa-primary);
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.botonPrimario:hover {
+  background-color: var(--fa-primary-dark);
 }
 
 .lista {
@@ -59,11 +76,13 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background-color: #ffffff;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--fa-border);
+  border-radius: 12px;
+  background-color: var(--fa-surface);
+  box-shadow: var(--fa-shadow-card);
+  font-variant-numeric: tabular-nums;
 }
 
 .acciones {
@@ -73,27 +92,44 @@
 }
 
 .botonSecundario {
-  min-height: 40px;
-  border: 1px solid #c6d3e1;
+  min-height: 38px;
+  border: 1px solid var(--fa-border);
   border-radius: 8px;
   padding: 6px 12px;
-  background-color: #f4f7fa;
+  background-color: var(--fa-surface);
+  color: var(--fa-text);
+  font-weight: 500;
   cursor: pointer;
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background-color: var(--fa-surface-low);
+  border-color: var(--fa-primary);
+}
+
+.botonSecundario:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .botonEliminar {
-  min-height: 40px;
-  border: 1px solid #e2a49e;
+  min-height: 38px;
+  border: 1px solid #f2c0b5;
   border-radius: 8px;
   padding: 6px 12px;
-  background-color: #fceae8;
-  color: #c0392b;
+  background-color: var(--fa-terracotta-tint);
+  color: var(--fa-terracotta);
+  font-weight: 600;
   cursor: pointer;
 }
 
+.botonEliminar:hover {
+  background-color: #fad0c4;
+}
+
 .error {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 8px;
-  background-color: #fceae8;
-  color: #c0392b;
+  background-color: var(--fa-danger-tint);
+  color: var(--fa-danger);
 }

@@ -1,21 +1,20 @@
 .contenedor {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 16px;
+  width: 100%;
 }
 
 .estado {
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: #f4f7fa;
-  color: #1d2b38;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--fa-border);
+  background-color: var(--fa-surface);
+  color: var(--fa-text-muted);
 }
 
 .error {
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: #fceae8;
-  color: #c0392b;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background-color: var(--fa-danger-tint);
+  color: var(--fa-danger);
 }
 
 .grilla {
@@ -23,6 +22,6 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
 }

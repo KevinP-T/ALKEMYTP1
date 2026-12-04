@@ -1,3 +1,28 @@
+:root {
+  --fa-bg: #fcf9f4;
+  --fa-surface: #ffffff;
+  --fa-surface-low: #f6f3ee;
+  --fa-surface-muted: #f0ede9;
+  --fa-border: #e6ddd0;
+  --fa-border-strong: #bfc9c2;
+  --fa-header-bg: #00432f;
+  --fa-primary: #1e5b45;
+  --fa-primary-dark: #00432f;
+  --fa-primary-soft: #b2f0d3;
+  --fa-primary-tint: #e8f5ee;
+  --fa-terracotta: #a53b19;
+  --fa-terracotta-bright: #c4512d;
+  --fa-terracotta-tint: #ffdbd1;
+  --fa-text: #1c1c19;
+  --fa-text-muted: #5c6662;
+  --fa-danger: #ba1a1a;
+  --fa-danger-tint: #ffdad6;
+  --fa-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fa-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fa-shadow-card: 0 2px 8px rgba(28, 28, 25, 0.04);
+  --fa-shadow-card-hover: 0 6px 16px rgba(28, 28, 25, 0.08);
+}
+
 *,
 *::before,
 *::after {
@@ -6,14 +31,30 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  background-color: #f4f7fa;
-  color: #1d2b38;
+  font-family: var(--fa-font-body);
+  background-color: var(--fa-bg);
+  color: var(--fa-text);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fa-font-heading);
+  letter-spacing: -0.01em;
 }
 
 button,
 input,
 select {
   font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fa-primary);
+  outline-offset: 2px;
 }

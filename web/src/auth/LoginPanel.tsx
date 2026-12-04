@@ -30,6 +30,7 @@ export function LoginPanel() {
       <h2 className={styles.titulo}>Ingresá a Feria Andina</h2>
       <p className={styles.subtitulo}>Elegí una cuenta de prueba rápida o ingresá con tus datos.</p>
 
+      <p className={styles.grupoLabel}>Acceso rápido de prueba</p>
       <div className={styles.rapidos}>
         <button
           type="button"
@@ -39,7 +40,8 @@ export function LoginPanel() {
             void dispatch(iniciarSesion({ rol: 'cooperativa', email: 'quebrada@feria.local' }))
           }
         >
-          Entrar como Cooperativa · Manos de la Quebrada
+          <span className={styles.rapidoTitulo}>Entrar como Cooperativa · Manos de la Quebrada</span>
+          <span className={styles.rapidoMeta}>Purmamarca · quebrada@feria.local</span>
         </button>
         <button
           type="button"
@@ -49,11 +51,12 @@ export function LoginPanel() {
             void dispatch(iniciarSesion({ rol: 'cooperativa', email: 'puna@feria.local' }))
           }
         >
-          Entrar como Cooperativa · Puna Alta
+          <span className={styles.rapidoTitulo}>Entrar como Cooperativa · Puna Alta</span>
+          <span className={styles.rapidoMeta}>Abra Pampa · puna@feria.local</span>
         </button>
         <button
           type="button"
-          className={styles.botonRapido}
+          className={styles.botonRapidoComprador}
           disabled={cargando}
           onClick={() =>
             void dispatch(
@@ -65,8 +68,13 @@ export function LoginPanel() {
             )
           }
         >
-          Entrar como Compradora · Ana Quispe
+          <span className={styles.rapidoTitulo}>Entrar como Compradora · Ana Quispe</span>
+          <span className={styles.rapidoMeta}>Comprador · ana@example.com</span>
         </button>
+      </div>
+
+      <div className={styles.separador}>
+        <span>o ingresá manualmente</span>
       </div>
 
       <form className={styles.formulario} onSubmit={handleSubmit}>

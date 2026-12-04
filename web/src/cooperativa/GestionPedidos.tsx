@@ -18,6 +18,12 @@ function siguienteEstado(actual: EstadoPedido): EstadoPedido | null {
   return null;
 }
 
+function claseBadgeEstado(estado: EstadoPedido): string {
+  if (estado === 'recibido') return styles.badgeRecibido ?? '';
+  if (estado === 'preparado') return styles.badgePreparado ?? '';
+  return styles.badgeEntregado ?? '';
+}
+
 /**
  * Listado de pedidos por rol. Las cooperativas pueden avanzar el estado en orden
  * estricto (`recibido → preparado → entregado`) (RF4).
@@ -31,7 +37,7 @@ export function GestionPedidos({ usuario }: GestionPedidosProps) {
   }, [dispatch, usuario]);
 
   return (
-    <section aria-label="Pedidos">
+    <section aria-label="Pedidos" className={styles.contenedor}>
       {cargando && <p role="status">Cargando pedidos...</p>}
       {error && (
         <p role="alert" className={styles.error}>
@@ -39,7 +45,7 @@ export function GestionPedidos({ usuario }: GestionPedidosProps) {
         </p>
       )}
       {!cargando && lista.length === 0 ? (
-        <p>Todavía no hay pedidos registrados.</p>
+        <p className={styles.vacio}>Todavía no hay pedidos registrados.</p>
       ) : (
         <ul className={styles.lista}>
           {lista.map((pedido) => {
@@ -47,31 +53,35 @@ export function GestionPedidos({ usuario }: GestionPedidosProps) {
             return (
               <li key={pedido.id} className={styles.tarjeta}>
                 <div className={styles.cabecera}>
-                  <strong>
+                  <strong className={styles.pedidoTitulo}>
                     Pedido {pedido.id} · {pedido.compradorNombre}
                   </strong>
-                  <span className={styles.badge}>{pedido.estado}</span>
+                  <span className={`${styles.badge} ${claseBadgeEstado(pedido.estado)}`}>
+                    {pedido.estado}
+                  </span>
                 </div>
-                <div>
-                  Total: <strong>$ {pedido.total.toLocaleString('es-AR')}</strong> ·{' '}
+                <div className={styles.detalle}>
+                  Total: <strong className={styles.total}>$ {pedido.total.toLocaleString('es-AR')}</strong> ·{' '}
                   {pedido.items.map((i) => `${i.nombreProducto} x${i.cantidad}`).join(', ')}
                 </div>
                 {usuario.rol === 'cooperativa' && proximo && (
-                  <button
-                    type="button"
-                    className={styles.botonAccion}
-                    onClick={() =>
-                      void dispatch(
-                        cambiarEstadoPedido({
-                          usuario,
-                          pedidoId: pedido.id,
-                          estado: proximo,
-                        }),
-                      )
-                    }
-                  >
-                    Marcar como {proximo}
-                  </button>
+                  <div className={styles.pieTarjeta}>
+                    <button
+                      type="button"
+                      className={styles.botonAccion}
+                      onClick={() =>
+                        void dispatch(
+                          cambiarEstadoPedido({
+                            usuario,
+                            pedidoId: pedido.id,
+                            estado: proximo,
+                          }),
+                        )
+                      }
+                    >
+                      Marcar como {proximo}
+                    </button>
+                  </div>
                 )}
               </li>
             );
