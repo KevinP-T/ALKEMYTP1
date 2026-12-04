@@ -109,13 +109,27 @@ export function GestionProductos({ usuario }: GestionProductosProps) {
               <button
                 type="button"
                 className={styles.botonSecundario}
+                aria-label={`Disminuir stock de ${prod.nombre}`}
+                disabled={prod.stock <= 0}
                 onClick={() =>
                   void dispatch(
-                    actualizarProducto({ usuario, id: prod.id, stock: prod.stock + 5 }),
+                    actualizarProducto({ usuario, id: prod.id, stock: Math.max(0, prod.stock - 1) }),
                   )
                 }
               >
-                +5 stock
+                -1 stock
+              </button>
+              <button
+                type="button"
+                className={styles.botonSecundario}
+                aria-label={`Aumentar stock de ${prod.nombre}`}
+                onClick={() =>
+                  void dispatch(
+                    actualizarProducto({ usuario, id: prod.id, stock: prod.stock + 1 }),
+                  )
+                }
+              >
+                +1 stock
               </button>
               <button
                 type="button"
