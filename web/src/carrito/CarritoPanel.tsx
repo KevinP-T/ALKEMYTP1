@@ -24,6 +24,7 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
   const total = calcularTotal(
     items.map((item) => ({ precio: item.precio, cantidad: item.cantidad })),
   );
+  const totalUnidades = items.reduce((acc, item) => acc + item.cantidad, 0);
 
   const handleConfirmar = async () => {
     const coopDestino = cooperativaId ?? cooperativaSeleccionada;
@@ -43,18 +44,21 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
 
   return (
     <aside className={styles.caja} aria-label="Mi pedido">
-      <h3 className={styles.titulo}>Mi pedido</h3>
+      <div className={styles.cabecera}>
+        <h3 className={styles.titulo}>Mi pedido</h3>
+        {totalUnidades > 0 && <span className={styles.contadorPill}>{totalUnidades} ítems</span>}
+      </div>
 
       {items.length === 0 ? (
-        <p>Agregá productos del catálogo para armar tu pedido.</p>
+        <p className={styles.vacio}>Agregá productos del catálogo para armar tu pedido.</p>
       ) : (
         <>
           <ul className={styles.lista}>
             {items.map((item) => (
               <li key={item.productoId} className={styles.item}>
                 <div>
-                  <strong>{item.nombre}</strong>
-                  <div>
+                  <strong className={styles.itemNombre}>{item.nombre}</strong>
+                  <div className={styles.itemMeta}>
                     $ {item.precio.toLocaleString('es-AR')} · máx. {item.stockDisponible}
                   </div>
                 </div>
@@ -74,7 +78,7 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
                   >
                     -
                   </button>
-                  <span>{item.cantidad}</span>
+                  <span className={styles.cantidad}>{item.cantidad}</span>
                   <button
                     type="button"
                     aria-label={`Sumar uno de ${item.nombre}`}

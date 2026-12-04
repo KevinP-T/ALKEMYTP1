@@ -27,14 +27,40 @@ export function App() {
     void dispatch(cargarCooperativas());
   }, [dispatch]);
 
+  const listaCooperativas =
+    cooperativas.length > 0
+      ? cooperativas
+      : [
+          { id: 'coop-1', nombre: 'Manos de la Quebrada', localidad: 'Purmamarca' },
+          { id: 'coop-2', nombre: 'Puna Alta', localidad: 'Abra Pampa' },
+          { id: 'coop-3', nombre: 'Valles Calchaquíes', localidad: 'Cafayate' },
+          { id: 'coop-4', nombre: 'Tejidos del Cardón', localidad: 'Cachi' },
+          { id: 'coop-5', nombre: 'Sabores de Yavi', localidad: 'La Quiaca' },
+        ];
+  const cooperativaActual =
+    listaCooperativas.find((c) => c.id === cooperativaId) ?? listaCooperativas[0];
+
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <h1 className={styles.marca}>Feria Andina</h1>
+          <div className={styles.marcaGrupo}>
+            <div className={styles.marcaIcono} aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 19h18" />
+                <path d="m5 19 5.5-9 3.5 5 2.5-3.5L20 19" />
+                <circle cx="17" cy="7" r="2" />
+              </svg>
+            </div>
+            <div>
+              <h1 className={styles.marca}>Feria Andina</h1>
+              <p className={styles.subtituloMarca}>Mercado de cooperativas regionales</p>
+            </div>
+          </div>
+
           {usuario && (
             <div className={styles.usuarioBar}>
-              <span>
+              <span className={styles.usuarioBadge}>
                 {usuario.nombre} ({usuario.rol})
               </span>
               <button
@@ -47,6 +73,7 @@ export function App() {
             </div>
           )}
         </div>
+        <div className={styles.guardaAndina} aria-hidden="true" />
       </header>
 
       <main className={styles.main}>
@@ -74,22 +101,26 @@ export function App() {
             {tabComprador === 'catalogo' ? (
               <>
                 <div className={styles.selectorCoop}>
-                  <label htmlFor="select-cooperativa">Cooperativa:</label>
-                  <select
-                    id="select-cooperativa"
-                    className={styles.select}
-                    value={cooperativaId}
-                    onChange={(e) => setCooperativaId(e.target.value)}
-                  >
-                    {(cooperativas.length > 0
-                      ? cooperativas
-                      : [{ id: 'coop-1', nombre: 'Manos de la Quebrada', localidad: 'Purmamarca' }]
-                    ).map((coop) => (
-                      <option key={coop.id} value={coop.id}>
-                        {coop.nombre} ({coop.localidad})
-                      </option>
-                    ))}
-                  </select>
+                  <div className={styles.selectorControl}>
+                    <label htmlFor="select-cooperativa" className={styles.selectorLabel}>
+                      Cooperativa:
+                    </label>
+                    <select
+                      id="select-cooperativa"
+                      className={styles.select}
+                      value={cooperativaId}
+                      onChange={(e) => setCooperativaId(e.target.value)}
+                    >
+                      {listaCooperativas.map((coop) => (
+                        <option key={coop.id} value={coop.id}>
+                          {coop.nombre} ({coop.localidad})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <span className={styles.localidadPill}>
+                    {cooperativaActual?.localidad ?? 'Purmamarca'} · Comercio justo
+                  </span>
                 </div>
 
                 <div className={styles.gridComprador}>
@@ -108,29 +139,35 @@ export function App() {
           </>
         ) : (
           <>
-            <nav className={styles.tabs} aria-label="Navegación cooperativa">
-              <button
-                type="button"
-                className={tabCoop === 'productos' ? styles.tabActiva : styles.tab}
-                onClick={() => setTabCoop('productos')}
-              >
-                Productos (ABM)
-              </button>
-              <button
-                type="button"
-                className={tabCoop === 'pedidos' ? styles.tabActiva : styles.tab}
-                onClick={() => setTabCoop('pedidos')}
-              >
-                Pedidos recibidos
-              </button>
-              <button
-                type="button"
-                className={tabCoop === 'ventas' ? styles.tabActiva : styles.tab}
-                onClick={() => setTabCoop('ventas')}
-              >
-                Panel de ventas
-              </button>
-            </nav>
+            <div className={styles.coopCabecera}>
+              <div>
+                <span className={styles.eyebrow}>Gestión de cooperativa</span>
+                <h2 className={styles.coopTitulo}>Panel de Cooperativa</h2>
+              </div>
+              <nav className={styles.tabs} aria-label="Navegación cooperativa">
+                <button
+                  type="button"
+                  className={tabCoop === 'productos' ? styles.tabActiva : styles.tab}
+                  onClick={() => setTabCoop('productos')}
+                >
+                  Productos (ABM)
+                </button>
+                <button
+                  type="button"
+                  className={tabCoop === 'pedidos' ? styles.tabActiva : styles.tab}
+                  onClick={() => setTabCoop('pedidos')}
+                >
+                  Pedidos recibidos
+                </button>
+                <button
+                  type="button"
+                  className={tabCoop === 'ventas' ? styles.tabActiva : styles.tab}
+                  onClick={() => setTabCoop('ventas')}
+                >
+                  Panel de ventas
+                </button>
+              </nav>
+            </div>
 
             {tabCoop === 'productos' && <GestionProductos usuario={usuario} />}
             {tabCoop === 'pedidos' && <GestionPedidos usuario={usuario} />}
@@ -138,6 +175,13 @@ export function App() {
           </>
         )}
       </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <span>© 2025 Feria Andina · Comercio Justo Regional</span>
+          <span>Cardón Software</span>
+        </div>
+      </footer>
     </div>
   );
 }

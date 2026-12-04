@@ -1,73 +1,149 @@
 .panel {
-  max-width: 480px;
+  max-width: 640px;
   margin: 24px auto;
-  padding: 20px;
-  background-color: #ffffff;
-  border: 1px solid #d9e3ee;
+  padding: 28px;
+  background-color: var(--fa-surface);
+  border: 1px solid var(--fa-border);
   border-radius: 16px;
+  box-shadow: var(--fa-shadow-card);
 }
 
 .titulo {
   margin: 0 0 6px;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
+  color: var(--fa-text);
 }
 
 .subtitulo {
-  margin: 0 0 16px;
-  color: #5a6b7d;
-  font-size: 0.95rem;
+  margin: 0 0 20px;
+  color: var(--fa-text-muted);
+  font-size: 0.94rem;
+}
+
+.grupoLabel {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fa-text-muted);
 }
 
 .rapidos {
   display: grid;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+
+.rapidosCompradores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.botonRapido,
+.botonRapidoComprador {
+  min-height: 54px;
+  border: 1px solid var(--fa-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background-color: var(--fa-surface);
+  color: var(--fa-text);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .botonRapido {
-  min-height: 44px;
-  border: 1px solid #2e7d5b;
-  border-radius: 10px;
-  padding: 10px 14px;
-  background-color: #e4f5ec;
-  color: #1d2b38;
+  border-left: 4px solid var(--fa-primary);
+}
+
+.botonRapidoComprador {
+  border-left: 4px solid var(--fa-terracotta-bright);
+}
+
+.botonRapido:hover:not(:disabled),
+.botonRapidoComprador:hover:not(:disabled) {
+  background-color: var(--fa-surface-low);
+  border-color: var(--fa-primary);
+  box-shadow: var(--fa-shadow-card);
+}
+
+.rapidoTitulo {
   font-weight: 600;
-  text-align: left;
-  cursor: pointer;
+  font-size: 0.94rem;
+}
+
+.rapidoMeta {
+  font-size: 0.8rem;
+  color: var(--fa-text-muted);
+}
+
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--fa-text-muted);
+  font-size: 0.82rem;
+}
+
+.separador::before,
+.separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--fa-border);
 }
 
 .formulario {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .campo {
   display: grid;
-  gap: 4px;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fa-text);
 }
 
 .input {
   min-height: 44px;
-  border: 1px solid #c6d3e1;
+  border: 1px solid var(--fa-border);
   border-radius: 8px;
   padding: 8px 12px;
+  background-color: var(--fa-surface);
+  color: var(--fa-text);
+  font-weight: 400;
 }
 
 .botonPrincipal {
-  min-height: 44px;
+  margin-top: 4px;
+  min-height: 46px;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px 16px;
-  background-color: #2e7d5b;
+  background-color: var(--fa-primary);
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.botonPrincipal:hover:not(:disabled) {
+  background-color: var(--fa-primary-dark);
 }
 
 .error {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 10px 12px;
   border-radius: 8px;
-  background-color: #fceae8;
-  color: #c0392b;
+  background-color: var(--fa-danger-tint);
+  color: var(--fa-danger);
+  font-size: 0.9rem;
 }

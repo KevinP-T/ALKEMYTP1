@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="es-AR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feria Andina — Catálogo y armado de pedido</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1c1c19",
+            "inverse-on-surface": "#f3f0eb",
+            "primary-fixed": "#b2f0d3",
+            "surface-bright": "#fcf9f4",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#6e1b00",
+            "inverse-surface": "#31302d",
+            "on-primary-fixed": "#002115",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "on-background": "#1c1c19",
+            "surface-container": "#f0ede9",
+            "error": "#ba1a1a",
+            "outline-variant": "#bfc9c2",
+            "secondary-fixed": "#ffdbd1",
+            "on-surface-variant": "#404944",
+            "on-tertiary-fixed": "#380c0c",
+            "error-container": "#ffdad6",
+            "surface-dim": "#dcdad5",
+            "outline": "#707973",
+            "surface-tint": "#2e6952",
+            "on-primary-container": "#94d1b5",
+            "on-tertiary-fixed-variant": "#6e3634",
+            "on-error": "#ffffff",
+            "primary": "#00432f",
+            "inverse-primary": "#96d3b7",
+            "on-primary": "#ffffff",
+            "background": "#fcf9f4",
+            "surface": "#fcf9f4",
+            "on-secondary-fixed-variant": "#852402",
+            "on-tertiary-container": "#feafaa",
+            "secondary-container": "#ff7d55",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#3a0a00",
+            "secondary-fixed-dim": "#ffb59f",
+            "surface-container-high": "#ebe8e3",
+            "tertiary-fixed": "#ffdad7",
+            "secondary": "#a53b19",
+            "primary-container": "#1e5b45",
+            "tertiary": "#5e2a28",
+            "surface-container-low": "#f6f3ee",
+            "surface-variant": "#e5e2dd",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#10503b",
+            "primary-fixed-dim": "#96d3b7",
+            "surface-container-highest": "#e5e2dd",
+            "tertiary-container": "#7a403d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-sm-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-sm": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-sm-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .andean-trim {
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #a53b19 0px,
+        #a53b19 12px,
+        #1e5b45 12px,
+        #1e5b45 24px,
+        #e5e2dd 24px,
+        #e5e2dd 28px
+      );
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(28, 28, 25, 0.04);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 6px 16px rgba(28, 28, 25, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-primary dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Left: Brand -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[24px]" data-icon="landscape">landscape</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm text-on-primary dark:text-inverse-on-surface tracking-tight">Feria Andina</h1>
+<p class="text-body-sm font-body-sm text-on-primary-container">Mercado de cooperativas regionales</p>
+</div>
+</div>
+<!-- Right: User & Logout -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2 text-on-primary">
+<span class="material-symbols-outlined text-[22px] text-primary-fixed" data-icon="account_circle">account_circle</span>
+<span class="text-label-lg font-label-lg">Ana Quispe · Compradora</span>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg border border-on-primary-container/40 text-on-primary text-label-lg font-label-lg hover:bg-primary-container transition-colors duration-150 active:scale-95" type="button">
+          Salir
+        </button>
+</div>
+</div>
+<div class="andean-trim w-full opacity-90"></div>
+</header>
+<!-- Tab Navigation -->
+<nav class="bg-surface-container-low border-b border-outline-variant/60">
+<div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-2">
+<a class="px-4 py-2 rounded-full bg-primary-container text-on-primary text-label-lg font-label-lg transition-colors duration-150" href="#catalogo">
+        Catálogo y pedido
+      </a>
+<a class="px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-label-lg font-label-lg transition-colors duration-150" href="#mis-pedidos">
+        Mis pedidos
+      </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 space-y-6">
+<!-- Cooperative Selector Bar -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-4 card-shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+<label class="text-label-lg font-label-lg text-on-surface whitespace-nowrap" for="cooperativa-select">
+          Cooperativa:
+        </label>
+<div class="relative w-full sm:max-w-sm">
+<select class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-body-md font-body-md py-2 pl-3 pr-10 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="cooperativa-select">
+<option selected="" value="manos-quebrada">Manos de la Quebrada (Purmamarca)</option>
+<option value="tierra-alta">Tierra Alta (Tilcara)</option>
+<option value="sol-puna">Sol de la Puna (Abra Pampa)</option>
+</select>
+</div>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-body-sm font-body-sm self-start md:self-auto">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Purmamarca · Jujuy · 4 productos activos</span>
+</div>
+</section>
+<!-- 2-Column Layout: 2/3 Catalog, 1/3 Sticky Cart -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Product Grid (2/3 -> 8 cols) -->
+<section class="lg:col-span-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<!-- Product 1: Quinua orgánica 1kg -->
+<article class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl overflow-hidden card-shadow transition-shadow duration-200 flex flex-col">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A warm editorial photograph of organic Andean quinoa grains in a handwoven burlap sack and a rustic ceramic bowl, resting on a natural stone surface. Soft morning sunlight illuminates the scene against a warm alabaster background, with subtle terracotta and deep cardon green accents in the woven textile details, evoking an authentic regional fair trade market." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi0pFYudL1YtAYKX8l-kk9lFPLHIgWLgETX7si5uaTgdAjAqXSsPXWm8fXixGVeMyeBNTEl3rb0APgo7qft2wCi1XT7RtWOzTNTpu9pzVL49b9PQSvOsn-9v1ga-AaDGn4xEjVCrO6DQDulwEYy8maLyXU3OTCFOE79wP3Ju70CLG2i-im0UIp-72IAqjixu9LoyjaCn4jUP2PJsoYZFZCKxRhLehJuOhP9xCSbwoiKfWyGg6vbpqL2-f4ogw1PAE"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm uppercase">
+                10% dto.
+              </span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Quinua orgánica 1kg</h2>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface tabular-nums">$ 2.500</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Stock: 12</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150 active:scale-95" onclick="addToCart('quinua', 'Quinua orgánica 1kg', 2500, 12)" type="button">
+                Agregar al pedido
+              </button>
+</div>
+</article>
+<!-- Product 2: Miel de caña 500g -->
+<article class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl overflow-hidden card-shadow transition-shadow duration-200 flex flex-col opacity-90">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale-[20%]" data-alt="A clean editorial photograph of a glass jar filled with rich amber Andean sugarcane honey, accompanied by a wooden dipper on a warm alabaster linen cloth. Soft natural daylight highlights the golden texture, complemented by subtle terracotta ceramic accents and deep cardon green foliage in the background, reflecting fair trade craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd7FzwFTFGwkAMa5klC-ZF-SbQexUXor3Y78v3J7PNFWmIZHxEazuYMt7kqLFqW-UrXfbqsYDVe0X5NHl0lAIpLhoGa6r3DbH59U6QImW7MskL6WwUU5uH7pyKWN8q7JQqh6f6FKLpwC97oUkzPj_JG7OKRJySk0SSRaS3EwBaSS8Z-_JVaOvbFdIYto1nzUx8kcj69UdDErAbHjvpA3cjrmKEiAfFUguh4Yv7nj1JDCU8Aw_82Sd0h5I_G07g59k"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm uppercase">
+                Sin stock
+              </span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Miel de caña 500g</h2>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface-variant tabular-nums">$ 1.800</span>
+<span class="text-body-sm font-body-sm text-on-error-container font-medium">Stock: 0</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-surface-container-high text-on-surface-variant text-label-lg font-label-lg cursor-not-allowed" disabled="" type="button">
+                No disponible
+              </button>
+</div>
+</article>
+<!-- Product 3: Harina de algarroba 500g -->
+<article class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl overflow-hidden card-shadow transition-shadow duration-200 flex flex-col">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An editorial still-life photograph of finely milled Andean carob flour in a kraft paper pouch and a small terracotta bowl, with whole carob pods beside it on a warm alabaster surface. Gentle natural lighting creates soft shadows, paired with subtle cardon green botanical elements for a clean, contemporary regional market aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKwYPBefi26XYPV31oZbO8chIAYVVpjH7QySLgD_96eyclihgxYbkDyYGRwzI18-BItzm7hyCciciNGBqPfW9ntp2NQ6zK9cdipU8GW8Fx2vNoLTeXVMuRMGmEK1dzlCi5qTMIdrWaBCeYjqRP4213OL65yO49t4Bb6W_yC3wQQbUrtlTnf8_lmVT-y23LDspH07iu3XjSWHzpRvxiTX2UjLJ14RzHUlyPEpoZW7huxegcBMCUzoOAkL9dT05dWis"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm uppercase">
+                15% dto.
+              </span>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Harina de algarroba 500g</h2>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface tabular-nums">$ 100,33</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Stock: 5</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150 active:scale-95" onclick="addToCart('algarroba', 'Harina de algarroba 500g', 100.33, 5)" type="button">
+                Agregar al pedido
+              </button>
+</div>
+</article>
+<!-- Product 4: Dulce de cayote 450g -->
+<article class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl overflow-hidden card-shadow transition-shadow duration-200 flex flex-col">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A warm, minimalist editorial photograph of traditional Andean cayote jam in a clear glass jar with a rustic cloth lid, served on a handmade ceramic plate with walnuts on a warm alabaster table. Soft daylight, terracotta accents, and deep cardon green undertones evoke an authentic artisanal cooperative product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPdAo4NYDKz9uAt7pw-wTb1JSGb6i3UGIWKVD2ZpGzHjVhE8R_QJFig4xuFvHgBMxfCqk6RvaxQFWd2VBLLiS1zwp9cNok50AiR-8TWokUHuO6csE3rncX4l3bBJXKr2UaMneZQsnBM9pVrtMFUB5_Si1MNQtnh1O7Pi08_jbgW8VvEKS9cwybTmLZ4X6L_r6fm4AaZe84ZFnorXOeVK-1HhywpFEwmgIlr5jOwO_feUOMmeFsdDSZB9DcYYDQh90"/>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-between gap-4">
+<div>
+<h2 class="text-title-md font-title-md text-on-surface">Dulce de cayote 450g</h2>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface tabular-nums">$ 2.150</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Stock: 9</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150 active:scale-95" onclick="addToCart('cayote', 'Dulce de cayote 450g', 2150, 9)" type="button">
+                Agregar al pedido
+              </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Column: Sticky Cart Panel (1/3 -> 4 cols) -->
+<aside class="lg:col-span-4 lg:sticky lg:top-24">
+<div class="bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-5 card-shadow space-y-5">
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Mi pedido</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm tabular-nums" id="cart-count-badge">
+              3 ítems
+            </span>
+</div>
+<!-- Cart Items List -->
+<div class="divide-y divide-outline-variant/60" id="cart-items">
+<!-- Rendered by JS -->
+</div>
+<!-- Divider & Total -->
+<div class="border-t border-outline-variant/60 pt-4 space-y-4">
+<div class="flex items-baseline justify-between">
+<span class="text-body-md font-body-md text-on-surface-variant">Total estimado:</span>
+<span class="text-headline-md font-headline-md text-on-surface tabular-nums" id="cart-total">$ 5.100,33</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-lg font-label-lg transition-colors duration-150 active:scale-95" onclick="confirmOrder()" type="button">
+                Confirmar pedido
+              </button>
+<button class="w-full py-2.5 px-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface text-label-lg font-label-lg transition-colors duration-150 active:scale-95" onclick="clearCart()" type="button">
+                Vaciar
+              </button>
+</div>
+</div>
+<!-- Confirmation Toast -->
+<div class="hidden p-3 rounded-lg bg-primary-fixed text-on-primary-fixed text-body-sm font-body-sm" id="order-toast">
+            ¡Pedido enviado a Manos de la Quebrada! Podés seguirlo en "Mis pedidos".
+          </div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-12">
+<div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-6 gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Feria Andina · Comercio Justo Regional
+      </p>
+<div class="flex items-center gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#cooperativas">Cooperativas</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#comercio-justo">Comercio Justo</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#ayuda">Ayuda</a>
+</div>
+</div>
+</footer>
+<script>
+    const cart = {
+      quinua: { name: "Quinua orgánica 1kg", price: 2500, max: 12, qty: 2 },
+      algarroba: { name: "Harina de algarroba 500g", price: 100.33, max: 5, qty: 1 }
+    };
+
+    function formatARS(amount) {
+      return "$ " + amount.toLocaleString("es-AR", {
+        minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+      const badgeEl = document.getElementById("cart-count-badge");
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        container.innerHTML = '<p class="py-6 text-center text-body-sm font-body-sm text-on-surface-variant">Tu pedido está vacío. Agregá productos del catálogo.</p>';
+        totalEl.textContent = "$ 0";
+        badgeEl.textContent = "0 ítems";
+        return;
+      }
+
+      let total = 0;
+      let count = 0;
+      container.innerHTML = entries.map(([id, item]) => {
+        total += item.price * item.qty;
+        count += item.qty;
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-body-md font-body-md font-medium text-on-surface truncate">${item.name}</p>
+              <p class="text-body-sm font-body-sm text-on-surface-variant tabular-nums">${formatARS(item.price)} · máx. ${item.max}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="updateQty('${id}', -1)" class="w-7 h-7 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface flex items-center justify-center text-label-lg font-label-lg transition-colors">-</button>
+              <span class="w-6 text-center text-body-md font-body-md font-semibold tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty('${id}', 1)" class="w-7 h-7 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface flex items-center justify-center text-label-lg font-label-lg transition-colors">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatARS(total);
+      badgeEl.textContent = `${count} ${count === 1 ? "ítem" : "ítems"}`;
+    }
+
+    function updateQty(id, delta) {
+      if (!cart[id]) return;
+      const next = cart[id].qty + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else if (next <= cart[id].max) {
+        cart[id].qty = next;
+      }
+      renderCart();
+    }
+
+    function addToCart(id, name, price, max) {
+      if (cart[id]) {
+        if (cart[id].qty < max) cart[id].qty += 1;
+      } else {
+        cart[id] = { name, price, max, qty: 1 };
+      }
+      document.getElementById("order-toast").classList.add("hidden");
+      renderCart();
+    }
+
+    function clearCart() {
+      for (const key in cart) delete cart[key];
+      document.getElementById("order-toast").classList.add("hidden");
+      renderCart();
+    }
+
+    function confirmOrder() {
+      if (Object.keys(cart).length === 0) return;
+      document.getElementById("order-toast").classList.remove("hidden");
+    }
+
+    renderCart();
+  </script>
+</body></html>

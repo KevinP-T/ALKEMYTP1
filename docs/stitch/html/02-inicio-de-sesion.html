@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ingresá a Feria Andina · Comercio Justo Regional</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdbd1",
+            "secondary": "#a53b19",
+            "outline": "#707973",
+            "surface": "#fcf9f4",
+            "on-background": "#1c1c19",
+            "tertiary": "#5e2a28",
+            "on-tertiary-container": "#feafaa",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#1e5b45",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#ffb59f",
+            "on-surface-variant": "#404944",
+            "tertiary-container": "#7a403d",
+            "tertiary-fixed": "#ffdad7",
+            "surface-dim": "#dcdad5",
+            "surface-container-highest": "#e5e2dd",
+            "background": "#fcf9f4",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#002115",
+            "on-tertiary-fixed-variant": "#6e3634",
+            "primary-fixed": "#b2f0d3",
+            "primary-fixed-dim": "#96d3b7",
+            "surface-bright": "#fcf9f4",
+            "on-secondary-container": "#6e1b00",
+            "error": "#ba1a1a",
+            "outline-variant": "#bfc9c2",
+            "on-secondary-fixed": "#3a0a00",
+            "surface-variant": "#e5e2dd",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#96d3b7",
+            "surface-container": "#f0ede9",
+            "on-primary-container": "#94d1b5",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#31302d",
+            "on-secondary-fixed-variant": "#852402",
+            "on-tertiary-fixed": "#380c0c",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "secondary-container": "#ff7d55",
+            "surface-tint": "#2e6952",
+            "on-primary-fixed-variant": "#10503b",
+            "on-surface": "#1c1c19",
+            "primary": "#00432f",
+            "inverse-on-surface": "#f3f0eb",
+            "surface-container-low": "#f6f3ee",
+            "surface-container-high": "#ebe8e3",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-sm": ["Plus Jakarta Sans"],
+            "display-sm-mobile": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-sm": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-sm-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .andean-border-trim {
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1e5b45 0px,
+        #1e5b45 12px,
+        #a53b19 12px,
+        #a53b19 18px,
+        #96d3b7 18px,
+        #96d3b7 24px,
+        #a53b19 24px,
+        #a53b19 30px
+      );
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Minimalist Header -->
+<header class="w-full bg-primary text-on-primary shadow-sm">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center border border-on-primary-container/30 text-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">landscape</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">Feria Andina</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim mt-0.5">Mercado de cooperativas regionales</span>
+</div>
+</div>
+</div>
+<div class="andean-border-trim w-full"></div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex items-center justify-center px-6 py-10">
+<section class="w-full max-w-[560px] bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_2px_8px_rgba(26,36,33,0.04)] p-8 sm:p-10">
+<!-- Card Header -->
+<div class="mb-7">
+<h1 class="font-headline-md text-headline-md text-on-surface">Ingresá a Feria Andina</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">
+          Elegí una cuenta de prueba rápida o ingresá con tus datos.
+        </p>
+</div>
+<!-- Quick Access Section -->
+<div class="mb-7">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-3">
+          Acceso rápido de prueba
+        </h2>
+<div class="flex flex-col gap-2.5" id="quick-access-list">
+<!-- Option 1 -->
+<button class="quick-account-btn group w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary-container hover:bg-surface-container-low transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container/30 active:scale-[0.99]" data-email="quebrada@feria.local" data-name="Manos de la Quebrada" data-role="Cooperativa" type="button">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-primary-container flex items-center justify-center shrink-0 group-hover:bg-primary-container group-hover:text-on-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">
+                  Entrar como Cooperativa · Manos de la Quebrada
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Purmamarca · quebrada@feria.local
+                </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary-container transition-colors shrink-0">arrow_forward</span>
+</button>
+<!-- Option 2 -->
+<button class="quick-account-btn group w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary-container hover:bg-surface-container-low transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container/30 active:scale-[0.99]" data-email="puna@feria.local" data-name="Puna Alta" data-role="Cooperativa" type="button">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-primary-container flex items-center justify-center shrink-0 group-hover:bg-primary-container group-hover:text-on-primary transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">
+                  Entrar como Cooperativa · Puna Alta
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Abra Pampa · puna@feria.local
+                </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary-container transition-colors shrink-0">arrow_forward</span>
+</button>
+<!-- Option 3 -->
+<button class="quick-account-btn group w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary-container hover:bg-surface-container-low transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container/30 active:scale-[0.99]" data-email="ana@example.com" data-name="Ana Quispe" data-role="Comprador" type="button">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">
+                  Entrar como Compradora · Ana Quispe
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                  Comprador · ana@example.com
+                </p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary-container transition-colors shrink-0">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Divider -->
+<div class="relative flex items-center my-7">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="shrink mx-4 font-body-sm text-body-sm text-on-surface-variant">o ingresá manualmente</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Manual Login Form -->
+<form class="space-y-4" id="login-form">
+<!-- Role Segmented Control -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5">Rol</label>
+<div class="grid grid-cols-2 p-1 rounded-lg bg-surface-container border border-outline-variant">
+<button class="role-btn py-2 px-3 rounded-md font-label-lg text-label-lg bg-surface-container-lowest text-primary-container shadow-sm transition-all duration-150" data-role-btn="Comprador" id="role-comprador" type="button">
+              Comprador
+            </button>
+<button class="role-btn py-2 px-3 rounded-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-150" data-role-btn="Cooperativa" id="role-cooperativa" type="button">
+              Cooperativa
+            </button>
+</div>
+<input id="role-input" name="role" type="hidden" value="Comprador"/>
+</div>
+<!-- Email Input -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="email-input">Email</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-colors" id="email-input" name="email" placeholder="tu@email.com" required="" type="email"/>
+</div>
+<!-- Name Input -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="name-input">Nombre</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:outline-none transition-colors" id="name-input" name="name" placeholder="Tu nombre" required="" type="text"/>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm transition-all duration-150 active:scale-[0.99] flex items-center justify-center gap-2" id="submit-btn" type="submit">
+<span>Ingresar</span>
+</button>
+</div>
+<!-- Feedback Toast (Hidden by default) -->
+<div class="hidden rounded-lg bg-primary-fixed text-on-primary-fixed px-4 py-3 font-body-sm text-body-sm flex items-center gap-2" id="login-feedback">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="feedback-text"></span>
+</div>
+</form>
+</section>
+</main>
+<!-- Minimalist Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant py-6 px-6">
+<div class="max-w-7xl mx-auto flex items-center justify-center text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Feria Andina · Comercio Justo Regional
+      </p>
+</div>
+</footer>
+<script>
+    (function () {
+      const roleButtons = document.querySelectorAll('.role-btn');
+      const roleInput = document.getElementById('role-input');
+      const emailInput = document.getElementById('email-input');
+      const nameInput = document.getElementById('name-input');
+      const quickButtons = document.querySelectorAll('.quick-account-btn');
+      const loginForm = document.getElementById('login-form');
+      const feedback = document.getElementById('login-feedback');
+      const feedbackText = document.getElementById('feedback-text');
+
+      function setRole(role) {
+        roleInput.value = role;
+        roleButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-role-btn') === role;
+          if (isSelected) {
+            btn.classList.add('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+            btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+          } else {
+            btn.classList.remove('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+            btn.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+          }
+        });
+      }
+
+      roleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setRole(btn.getAttribute('data-role-btn'));
+        });
+      });
+
+      quickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-role');
+          const email = btn.getAttribute('data-email');
+          const name = btn.getAttribute('data-name');
+
+          setRole(role);
+          emailInput.value = email;
+          nameInput.value = name;
+
+          quickButtons.forEach((b) => b.classList.remove('border-primary-container', 'bg-surface-container-low'));
+          btn.classList.add('border-primary-container', 'bg-surface-container-low');
+
+          feedbackText.textContent = `Cuenta "${name}" (${role}) cargada. Presioná Ingresar para continuar.`;
+          feedback.classList.remove('hidden');
+        });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const role = roleInput.value;
+        feedbackText.textContent = `Iniciando sesión como ${name} (${role})...`;
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body></html>

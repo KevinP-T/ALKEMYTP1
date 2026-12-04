@@ -1,18 +1,34 @@
+.contenedor {
+  display: grid;
+  gap: 14px;
+}
+
+.vacio {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--fa-border);
+  background-color: var(--fa-surface);
+  color: var(--fa-text-muted);
+}
+
 .lista {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
 }
 
 .tarjeta {
-  background-color: #ffffff;
-  border: 1px solid #d9e3ee;
+  background-color: var(--fa-surface);
+  border: 1px solid var(--fa-border);
   border-radius: 12px;
-  padding: 16px;
-  display: grid;
-  gap: 8px;
+  padding: 18px;
+  box-shadow: var(--fa-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .cabecera {
@@ -23,29 +39,71 @@
   gap: 8px;
 }
 
+.pedidoTitulo {
+  color: var(--fa-text);
+  font-size: 0.98rem;
+}
+
 .badge {
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: capitalize;
-  background-color: #e3ecf5;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badgeRecibido {
+  background-color: var(--fa-terracotta);
+  color: #ffffff;
+}
+
+.badgePreparado {
+  background-color: var(--fa-primary-soft);
+  color: var(--fa-primary-dark);
+}
+
+.badgeEntregado {
+  background-color: var(--fa-surface-muted);
+  color: var(--fa-text-muted);
+}
+
+.detalle {
+  color: var(--fa-text-muted);
+  font-size: 0.92rem;
+}
+
+.total {
+  color: var(--fa-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pieTarjeta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--fa-border);
+  display: flex;
+  justify-content: flex-end;
 }
 
 .botonAccion {
-  min-height: 44px;
+  min-height: 40px;
   border: none;
   border-radius: 8px;
-  padding: 10px 14px;
-  background-color: #2e7d5b;
+  padding: 8px 14px;
+  background-color: var(--fa-primary);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
+.botonAccion:hover {
+  background-color: var(--fa-primary-dark);
+}
+
 .error {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 8px;
-  background-color: #fceae8;
-  color: #c0392b;
+  background-color: var(--fa-danger-tint);
+  color: var(--fa-danger);
 }

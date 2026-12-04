@@ -1,21 +1,105 @@
 .panel {
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 .resumen {
-  background-color: #e4f5ec;
-  border-left: 6px solid #2e7d5b;
-  border-radius: 12px;
-  padding: 16px;
+  background-color: var(--fa-primary);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--fa-shadow-card);
+}
+
+.resumenLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fa-primary-soft);
+  margin-bottom: 4px;
+}
+
+.resumenValor {
+  font-family: var(--fa-font-heading);
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.resumenMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(178, 240, 211, 0.25);
+}
+
+.metaLabel {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--fa-primary-soft);
+}
+
+.metaValor {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tablasGrid {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 860px) {
+  .tablasGrid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
 }
 
 .tarjeta {
-  background-color: #ffffff;
-  border: 1px solid #d9e3ee;
-  border-radius: 12px;
-  padding: 16px;
+  background-color: var(--fa-surface);
+  border: 1px solid var(--fa-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--fa-shadow-card);
   overflow-x: auto;
+}
+
+.tarjetaCabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tarjetaCabecera h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--fa-text);
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--fa-surface-low);
+  border: 1px solid var(--fa-border);
+  color: var(--fa-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.vacio {
+  margin: 0;
+  color: var(--fa-text-muted);
 }
 
 .tabla {
@@ -23,9 +107,49 @@
   border-collapse: collapse;
 }
 
-.tabla th,
-.tabla td {
+.tabla th {
   text-align: left;
   padding: 8px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fa-text-muted);
+  border-bottom: 1px solid var(--fa-border);
+}
+
+.tabla td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--fa-surface-muted);
+  font-size: 0.92rem;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.numerico {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.barraTrack {
+  width: 84px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--fa-surface-low);
+  overflow: hidden;
+}
+
+.barraRelleno {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--fa-primary);
+}
+
+.barraSecundaria {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--fa-terracotta-bright);
 }
