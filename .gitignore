@@ -13,6 +13,10 @@ coverage/
 .vite/
 *.tsbuildinfo
 
+# Bases SQLite locales
+*.db
+*.sqlite
+
 # Sistema y editores
 .DS_Store
 Thumbs.db

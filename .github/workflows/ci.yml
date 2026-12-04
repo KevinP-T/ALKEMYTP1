@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -27,7 +29,7 @@ jobs:
       - run: npm test
 
   web:
-    name: Web (lint, typecheck y tests)
+    name: Web (lint, typecheck, build y tests)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -42,4 +44,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run build
       - run: npm test

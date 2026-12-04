@@ -1,4 +1,4 @@
-export type EstadoPedido = 'pendiente' | 'confirmado' | 'entregado' | 'cancelado';
+export type EstadoPedido = 'recibido' | 'preparado' | 'entregado';
 
 export interface Cooperativa {
   id: string;
@@ -60,5 +60,8 @@ export interface PedidosRepository {
   descontarStock(productoId: string, cantidad: number): void;
   guardarPedido(pedido: Pedido): Pedido;
   buscarPedidoPorId(id: string): Pedido | undefined;
+  listarPorCooperativa(cooperativaId: string): Pedido[];
+  listarPorComprador(email: string): Pedido[];
+  actualizarEstado(id: string, estado: EstadoPedido, actualizadoEn: string): Pedido | undefined;
   siguienteId(): string;
 }

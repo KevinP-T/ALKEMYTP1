@@ -1,0 +1,31 @@
+.panel {
+  display: grid;
+  gap: 16px;
+}
+
+.resumen {
+  background-color: #e4f5ec;
+  border-left: 6px solid #2e7d5b;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #d9e3ee;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}

@@ -10,6 +10,28 @@ export interface ProductoCatalogo {
 }
 
 /**
+ * Producto completo gestionado por una cooperativa en su ABM (RF2).
+ */
+export interface ProductoGestion extends ProductoCatalogo {
+  cooperativaId: string;
+  descuento: number;
+}
+
+export interface CrearProductoInput {
+  nombre: string;
+  precio: number;
+  stock: number;
+  descuento?: number;
+}
+
+export interface ActualizarProductoInput {
+  nombre?: string;
+  precio?: number;
+  stock?: number;
+  descuento?: number;
+}
+
+/**
  * Interfaz mínima compatible con `pg.Pool` / `pg.Client` para ejecutar
  * consultas SQL parametrizadas.
  */

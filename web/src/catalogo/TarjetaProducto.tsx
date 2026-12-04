@@ -3,13 +3,14 @@ import styles from './TarjetaProducto.module.css';
 
 export interface TarjetaProductoProps {
   producto: ProductoCatalogo;
+  onAgregar?: (producto: ProductoCatalogo) => void;
 }
 
 /**
  * Muestra la tarjeta de un producto del catálogo con nombre, precio en pesos
  * y disponibilidad de stock (`"Sin stock"` cuando `stock === 0`).
  */
-export function TarjetaProducto({ producto }: TarjetaProductoProps) {
+export function TarjetaProducto({ producto, onAgregar }: TarjetaProductoProps) {
   const precioFormateado = `$ ${producto.precio.toLocaleString('es-AR')}`;
 
   return (
@@ -20,6 +21,16 @@ export function TarjetaProducto({ producto }: TarjetaProductoProps) {
         <p className={styles.sinStock}>Sin stock</p>
       ) : (
         <p className={styles.stock}>Stock: {producto.stock}</p>
+      )}
+      {onAgregar && (
+        <button
+          type="button"
+          className={styles.botonAgregar}
+          disabled={producto.stock === 0}
+          onClick={() => onAgregar(producto)}
+        >
+          {producto.stock === 0 ? 'No disponible' : 'Agregar al pedido'}
+        </button>
       )}
     </article>
   );

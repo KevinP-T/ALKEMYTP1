@@ -21,7 +21,7 @@ describe('POST /pedidos (integración con Supertest y base de prueba)', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.id).toBe('ped-1');
-    expect(res.body.estado).toBe('pendiente');
+    expect(res.body.estado).toBe('recibido');
     expect(res.body.compradorEmail).toBe('ana@example.com');
     // prod-1: 2500 * 2 * 0.9 = 4500; prod-3: 100.33 * 2 * 0.85 = 170.56 -> total = 4670.56
     expect(res.body.total).toBe(4670.56);

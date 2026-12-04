@@ -1,0 +1,73 @@
+.panel {
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #d9e3ee;
+  border-radius: 16px;
+}
+
+.titulo {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.subtitulo {
+  margin: 0 0 16px;
+  color: #5a6b7d;
+  font-size: 0.95rem;
+}
+
+.rapidos {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.botonRapido {
+  min-height: 44px;
+  border: 1px solid #2e7d5b;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background-color: #e4f5ec;
+  color: #1d2b38;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+}
+
+.campo {
+  display: grid;
+  gap: 4px;
+}
+
+.input {
+  min-height: 44px;
+  border: 1px solid #c6d3e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.botonPrincipal {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background-color: #2e7d5b;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fceae8;
+  color: #c0392b;
+}

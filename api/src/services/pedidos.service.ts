@@ -1,12 +1,19 @@
 import { AppError } from '../errors/app-error.js';
 import type {
   CrearPedidoInput,
+  EstadoPedido,
   ItemPedido,
   ItemPedidoInput,
   Pedido,
   PedidosRepository,
   SolicitantePedido,
 } from '../types/pedidos.types.js';
+
+const TRANSICIONES_PERMITIDAS: Record<EstadoPedido, EstadoPedido | null> = {
+  recibido: 'preparado',
+  preparado: 'entregado',
+  entregado: null,
+};
 
 /**
  * Redondea un monto monetario a 2 decimales evitando imprecisiones de punto flotante.
@@ -93,12 +100,30 @@ export function crearPedido(repo: PedidosRepository, input: CrearPedidoInput): P
     compradorEmail: input.compradorEmail,
     items: itemsCalculados,
     total: redondearMoneda(totalAcumulado),
-    estado: 'pendiente',
+    estado: 'recibido',
     creadoEn: ahora,
     actualizadoEn: ahora,
   };
 
   return repo.guardarPedido(pedido);
+}
+
+/**
+ * Lista los pedidos visibles según la identidad del solicitante (cooperativa o comprador).
+ */
+export function listarPedidos(repo: PedidosRepository, solicitante: SolicitantePedido): Pedido[] {
+  const email = solicitante.usuarioEmail?.trim().toLowerCase();
+  const coopId = solicitante.cooperativaId?.trim();
+
+  if (!email && !coopId) {
+    throw new AppError(401, 'NO_AUTENTICADO', 'Debe identificarse para listar pedidos.');
+  }
+
+  if (coopId) {
+    return repo.listarPorCooperativa(coopId);
+  }
+
+  return repo.listarPorComprador(email!);
 }
 
 /**
@@ -128,4 +153,48 @@ export function obtenerPedidoPorId(
   }
 
   return pedido;
+}
+
+/**
+ * Avanza el estado de un pedido siguiendo el flujo estricto `recibido → preparado → entregado` (RF4).
+ * Solo la cooperativa dueña del pedido puede modificarlo.
+ */
+export function cambiarEstadoPedido(
+  repo: PedidosRepository,
+  id: string,
+  nuevoEstado: EstadoPedido,
+  solicitante: SolicitantePedido,
+): Pedido {
+  const coopId = solicitante.cooperativaId?.trim();
+  const email = solicitante.usuarioEmail?.trim().toLowerCase();
+
+  if (!email && !coopId) {
+    throw new AppError(401, 'NO_AUTENTICADO', 'Debe iniciar sesión como cooperativa para actualizar un pedido.');
+  }
+  if (!coopId) {
+    throw new AppError(403, 'ACCESO_DENEGADO', 'Solo la cooperativa puede cambiar el estado del pedido.');
+  }
+
+  const pedido = repo.buscarPedidoPorId(id);
+  if (!pedido) {
+    throw new AppError(404, 'PEDIDO_NO_ENCONTRADO', 'El pedido solicitado no existe.');
+  }
+  if (pedido.cooperativaId !== coopId) {
+    throw new AppError(403, 'ACCESO_DENEGADO', 'No podés modificar pedidos de otra cooperativa.');
+  }
+
+  const siguienteEsperado = TRANSICIONES_PERMITIDAS[pedido.estado];
+  if (siguienteEsperado !== nuevoEstado) {
+    throw new AppError(
+      409,
+      'TRANSICION_ESTADO_INVALIDA',
+      `No se puede pasar un pedido de "${pedido.estado}" a "${nuevoEstado}".`,
+    );
+  }
+
+  const actualizado = repo.actualizarEstado(id, nuevoEstado, new Date().toISOString());
+  if (!actualizado) {
+    throw new AppError(404, 'PEDIDO_NO_ENCONTRADO', 'El pedido solicitado no existe.');
+  }
+  return actualizado;
 }

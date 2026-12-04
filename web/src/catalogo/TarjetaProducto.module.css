@@ -32,3 +32,20 @@
   font-weight: 700;
   color: #c0392b;
 }
+
+.botonAgregar {
+  margin-top: auto;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background-color: #2e7d5b;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botonAgregar:disabled {
+  background-color: #b7c4d0;
+  cursor: not-allowed;
+}
