@@ -2,9 +2,11 @@
 
 MVP para gestión de catálogo, pedidos y ventas de cooperativas regionales (RF1–RF5).
 
-## Requisitos
-- Node.js 22+ (probado con Node 24, usando `node:sqlite` integrado)
-- npm 10+
+## Stack tecnológico
+- **Runtime y lenguaje:** Node.js 22+ (probado con Node 24), npm 10+ y TypeScript 5.8 en modo `strict` (ESM).
+- **Backend (`api/`):** Express 5, SQLite integrado (`node:sqlite` con consultas parametrizadas), `tsx`, ESLint, Vitest y Supertest.
+- **Frontend (`web/`):** React 19, Redux Toolkit (`react-redux`), Vite 7, CSS Modules con variables CSS, ESLint, Vitest y Testing Library (`jsdom`).
+- **Diseño y especificación:** Google Stitch (prototipos HTML/PNG y tokens en `docs/stitch/`) y OpenAPI 3.0 (`docs/openapi.yaml`).
 
 ## Estructura del repositorio
 ```text
