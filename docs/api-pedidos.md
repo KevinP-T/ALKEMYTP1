@@ -234,3 +234,57 @@ Validación implementada manualmente en TypeScript puro (`api/src/validators/ped
 | `PATCH /api/pedidos/:id/estado` | Existe el pedido con ese `id` | Service | `PEDIDO_NO_ENCONTRADO` | `404` |
 | `PATCH /api/pedidos/:id/estado` | La transición `pedido.estado -> nuevoEstado` está permitida | Service | `TRANSICION_ESTADO_INVALIDA` | `409` |
 | Todos | Error no controlado del servidor | Middleware | `ERROR_INTERNO` | `500` |
+
+---
+
+## 5. Diagrama Entidad-Relación (ERD) en SQLite
+
+Esquema actual de la base de datos SQLite definida en `api/src/db/sqlite.ts` (`PRAGMA foreign_keys = ON`):
+
+```mermaid
+erDiagram
+    cooperativas ||--o{ productos : "ofrece (cooperativa_id)"
+    cooperativas ||--o{ pedidos : "recibe (cooperativa_id)"
+    pedidos ||--|{ items_pedido : "contiene (pedido_id)"
+    productos ||--o{ items_pedido : "referenciado en (producto_id)"
+
+    cooperativas {
+        TEXT id PK
+        TEXT nombre "NOT NULL"
+        TEXT localidad "NOT NULL"
+        TEXT email "NOT NULL UNIQUE"
+        INTEGER activa "NOT NULL DEFAULT 1"
+    }
+
+    productos {
+        TEXT id PK
+        TEXT cooperativa_id FK "NOT NULL -> cooperativas(id)"
+        TEXT nombre "NOT NULL"
+        REAL precio "NOT NULL"
+        REAL descuento "NOT NULL DEFAULT 0"
+        INTEGER stock "NOT NULL"
+        INTEGER activo "NOT NULL DEFAULT 1"
+    }
+
+    pedidos {
+        TEXT id PK
+        TEXT cooperativa_id FK "NOT NULL -> cooperativas(id)"
+        TEXT comprador_nombre "NOT NULL"
+        TEXT comprador_email "NOT NULL"
+        REAL total "NOT NULL"
+        TEXT estado "NOT NULL"
+        TEXT creado_en "NOT NULL"
+        TEXT actualizado_en "NOT NULL"
+    }
+
+    items_pedido {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT pedido_id FK "NOT NULL -> pedidos(id)"
+        TEXT producto_id FK "NOT NULL -> productos(id)"
+        TEXT nombre_producto "NOT NULL"
+        INTEGER cantidad "NOT NULL"
+        REAL precio_unitario "NOT NULL"
+        REAL descuento "NOT NULL"
+        REAL subtotal "NOT NULL"
+    }
+```
