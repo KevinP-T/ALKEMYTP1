@@ -1,13 +1,34 @@
 import type { NextFunction, Request, Response } from 'express';
-import { crearPedido, obtenerPedidoPorId } from '../services/pedidos.service.js';
+import {
+  cambiarEstadoPedido,
+  crearPedido,
+  listarPedidos,
+  obtenerPedidoPorId,
+} from '../services/pedidos.service.js';
 import type { PedidosRepository } from '../types/pedidos.types.js';
-import { validarCrearPedido, validarPedidoId } from '../validators/pedidos.validator.js';
+import {
+  validarCambiarEstadoPedido,
+  validarCrearPedido,
+  validarPedidoId,
+} from '../validators/pedidos.validator.js';
 
 /**
- * Construye los controladores HTTP de pedidos (`POST /pedidos` y `GET /pedidos/:id`).
+ * Construye los controladores HTTP de pedidos
+ * (`GET /pedidos`, `POST /pedidos`, `GET /pedidos/:id`, `PATCH /pedidos/:id/estado`).
  */
 export function crearPedidosController(repo: PedidosRepository) {
   return {
+    listar(req: Request, res: Response, next: NextFunction): void {
+      try {
+        const usuarioEmail = req.header('x-usuario-email');
+        const cooperativaId = req.header('x-cooperativa-id');
+        const pedidos = listarPedidos(repo, { usuarioEmail, cooperativaId });
+        res.status(200).json({ pedidos });
+      } catch (err) {
+        next(err);
+      }
+    },
+
     crear(req: Request, res: Response, next: NextFunction): void {
       try {
         const input = validarCrearPedido(req.body);
@@ -24,6 +45,19 @@ export function crearPedidosController(repo: PedidosRepository) {
         const usuarioEmail = req.header('x-usuario-email');
         const cooperativaId = req.header('x-cooperativa-id');
         const pedido = obtenerPedidoPorId(repo, id, { usuarioEmail, cooperativaId });
+        res.status(200).json(pedido);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    cambiarEstado(req: Request, res: Response, next: NextFunction): void {
+      try {
+        const id = validarPedidoId(req.params.id);
+        const estado = validarCambiarEstadoPedido(req.body);
+        const usuarioEmail = req.header('x-usuario-email');
+        const cooperativaId = req.header('x-cooperativa-id');
+        const pedido = cambiarEstadoPedido(repo, id, estado, { usuarioEmail, cooperativaId });
         res.status(200).json(pedido);
       } catch (err) {
         next(err);
