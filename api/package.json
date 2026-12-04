@@ -1,0 +1,30 @@
+{
+  "name": "feria-andina-api",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "@vitest/coverage-v8": "^3.2.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "supertest": "^7.1.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.1.0"
+  }
+}
