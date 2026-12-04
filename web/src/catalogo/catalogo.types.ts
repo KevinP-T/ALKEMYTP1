@@ -8,10 +8,24 @@ export interface ProductoCatalogo {
   stock: number;
 }
 
+export interface ProductoGestion extends ProductoCatalogo {
+  cooperativaId: string;
+  descuento: number;
+}
+
+export interface CooperativaInfo {
+  id: string;
+  nombre: string;
+  localidad: string;
+  email: string;
+}
+
 export type EstadoCarga = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export interface CatalogoState {
   items: ProductoCatalogo[];
+  gestionItems: ProductoGestion[];
+  cooperativas: CooperativaInfo[];
   estado: EstadoCarga;
   error: string | null;
 }

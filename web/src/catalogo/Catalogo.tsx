@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../store/hooks.js';
+import type { ProductoCatalogo } from './catalogo.types.js';
 import { cargarCatalogo } from './catalogoSlice.js';
 import styles from './Catalogo.module.css';
 import { TarjetaProducto } from './TarjetaProducto.js';
@@ -8,6 +9,7 @@ export interface CatalogoProps {
   cooperativaId: string;
   pagina?: number;
   apiBaseUrl?: string;
+  onAgregarAlCarrito?: (producto: ProductoCatalogo) => void;
 }
 
 /**
@@ -15,7 +17,12 @@ export interface CatalogoProps {
  * Consulta el slice `catalogo` mediante hooks tipados de Redux, dispara `cargarCatalogo`
  * y renderiza estados de carga, error, vacío o la grilla de `TarjetaProducto`.
  */
-export function Catalogo({ cooperativaId, pagina = 1, apiBaseUrl = '' }: CatalogoProps) {
+export function Catalogo({
+  cooperativaId,
+  pagina = 1,
+  apiBaseUrl = '',
+  onAgregarAlCarrito,
+}: CatalogoProps) {
   const dispatch = useAppDispatch();
   const { items, estado, error } = useAppSelector((state) => state.catalogo);
 
@@ -56,7 +63,7 @@ export function Catalogo({ cooperativaId, pagina = 1, apiBaseUrl = '' }: Catalog
       <ul className={styles.grilla}>
         {items.map((producto) => (
           <li key={producto.id}>
-            <TarjetaProducto producto={producto} />
+            <TarjetaProducto producto={producto} onAgregar={onAgregarAlCarrito} />
           </li>
         ))}
       </ul>
