@@ -1,0 +1,35 @@
+WORKFLOW DEMO · FERIA ANDINA (Rama: MVP-Stitch)
+==============================================
+Previo:
+- Terminal 1: cd api && npm run dev   (http://localhost:3000)
+- Terminal 2: cd web && npm run dev   (http://localhost:5173)
+(Si habia una api/feria-andina.db vieja con pocos pedidos, borrarla antes)
+
+1. CONTEXTO Y DISENO EN STITCH
+- Abrir README.md, docs/plan.md (RF1-RF5) y docs/openapi.yaml.
+- Mostrar docs/stitch/README.md, DESIGN.md y las capturas en docs/stitch/screenshots/.
+- Explicar el sistema visual editorial andino aplicado en web/.
+
+2. LOGIN POR ROL (RF1) - http://localhost:5173
+- Mostrar acceso rapido (5 cooperativas + 3 compradores) y formulario manual.
+- Entrar como compradora: Ana Quispe (ana@example.com).
+
+3. FLUJO COMPRADOR (RF2 / RF3 / RF4)
+- Cambiar de cooperativa en el selector (25 productos regionales en total).
+- Mostrar producto sin stock (ej. Miel de cana 500g -> boton "No disponible").
+- Agregar productos al panel "Mi pedido", ajustar cantidades (- / +) y "Confirmar pedido".
+- Ir a "Mis pedidos" y mostrar el historial + el nuevo pedido en estado "recibido".
+- Hacer clic en "Salir".
+
+4. FLUJO COOPERATIVA (RF1 / RF2 / RF4 / RF5)
+- Entrar como Cooperativa: Manos de la Quebrada (quebrada@feria.local).
+- "Productos (ABM)": crear un producto, probar "+1 stock", "-1 stock", "Sin stock" y "Eliminar".
+- "Pedidos recibidos": avanzar un pedido ("Marcar como preparado" -> "Marcar como entregado").
+- "Panel de ventas": mostrar KPI acumulado, tabla por producto y tabla por mes (2026-09 a 2026-12).
+- Salir y entrar a otra cooperativa (ej. Tejidos del Cardon) para mostrar aislamiento por rol/tenant.
+
+5. CIERRE TECNICO Y CALIDAD
+- Correr checks en terminal:
+  * cd api && npm run check   (ESLint + tsc + 21 tests)
+  * cd web && npm run check && npm run build   (ESLint + tsc + 11 tests + Vite)
+- Mostrar AGENTS.md, .agents/skills/, .github/workflows/ci.yml y docs/bitacora.md.
