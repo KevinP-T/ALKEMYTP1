@@ -161,4 +161,32 @@ describe('Recorrido completo MVP (RF1–RF5) sobre SQLite', () => {
     expect(ventas.body.porMes[0].cantidadPedidos).toBe(1);
     expect(ventas.body.porMes[0].totalVentas).toBe(9000);
   });
+
+  it('siembra catálogo ampliado, pedidos históricos y métricas por mes cuando seedDemo está activo', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true, true));
+
+    const coops = await request(app).get('/cooperativas');
+    expect(coops.status).toBe(200);
+    expect(coops.body.cooperativas).toHaveLength(5);
+
+    const catalogoValles = await request(app).get('/productos?cooperativaId=coop-3');
+    expect(catalogoValles.status).toBe(200);
+    expect(catalogoValles.body.productos.length).toBeGreaterThanOrEqual(5);
+
+    const pedidosAna = await request(app)
+      .get('/pedidos')
+      .set('x-usuario-rol', 'comprador')
+      .set('x-usuario-email', 'ana@example.com');
+    expect(pedidosAna.status).toBe(200);
+    expect(pedidosAna.body.pedidos.length).toBeGreaterThanOrEqual(5);
+
+    const ventasCoop1 = await request(app)
+      .get('/ventas')
+      .set('x-usuario-rol', 'cooperativa')
+      .set('x-cooperativa-id', 'coop-1');
+    expect(ventasCoop1.status).toBe(200);
+    expect(ventasCoop1.body.totalGeneral).toBeGreaterThan(0);
+    expect(ventasCoop1.body.porMes.length).toBeGreaterThanOrEqual(4);
+    expect(ventasCoop1.body.porProducto.length).toBeGreaterThanOrEqual(5);
+  });
 });

@@ -30,7 +30,13 @@ export function App() {
   const listaCooperativas =
     cooperativas.length > 0
       ? cooperativas
-      : [{ id: 'coop-1', nombre: 'Manos de la Quebrada', localidad: 'Purmamarca' }];
+      : [
+          { id: 'coop-1', nombre: 'Manos de la Quebrada', localidad: 'Purmamarca' },
+          { id: 'coop-2', nombre: 'Puna Alta', localidad: 'Abra Pampa' },
+          { id: 'coop-3', nombre: 'Valles Calchaquíes', localidad: 'Cafayate' },
+          { id: 'coop-4', nombre: 'Tejidos del Cardón', localidad: 'Cachi' },
+          { id: 'coop-5', nombre: 'Sabores de Yavi', localidad: 'La Quiaca' },
+        ];
   const cooperativaActual =
     listaCooperativas.find((c) => c.id === cooperativaId) ?? listaCooperativas[0];
 

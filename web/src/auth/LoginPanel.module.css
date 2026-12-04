@@ -1,5 +1,5 @@
 .panel {
-  max-width: 540px;
+  max-width: 640px;
   margin: 24px auto;
   padding: 28px;
   background-color: var(--fa-surface);
@@ -31,7 +31,14 @@
 
 .rapidos {
   display: grid;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rapidosCompradores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
   margin-bottom: 20px;
 }
 

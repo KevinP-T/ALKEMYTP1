@@ -4,6 +4,31 @@ import { useAppDispatch, useAppSelector } from '../store/hooks.js';
 import { iniciarSesion } from './authSlice.js';
 import styles from './LoginPanel.module.css';
 
+interface CuentaRapidaCoop {
+  nombre: string;
+  localidad: string;
+  email: string;
+}
+
+interface CuentaRapidaComprador {
+  nombre: string;
+  email: string;
+}
+
+const COOPERATIVAS_DEMO: CuentaRapidaCoop[] = [
+  { nombre: 'Manos de la Quebrada', localidad: 'Purmamarca', email: 'quebrada@feria.local' },
+  { nombre: 'Puna Alta', localidad: 'Abra Pampa', email: 'puna@feria.local' },
+  { nombre: 'Valles Calchaquíes', localidad: 'Cafayate', email: 'valles@feria.local' },
+  { nombre: 'Tejidos del Cardón', localidad: 'Cachi', email: 'cardon@feria.local' },
+  { nombre: 'Sabores de Yavi', localidad: 'La Quiaca', email: 'yavi@feria.local' },
+];
+
+const COMPRADORES_DEMO: CuentaRapidaComprador[] = [
+  { nombre: 'Ana Quispe', email: 'ana@example.com' },
+  { nombre: 'Lucas Mamani', email: 'lucas@example.com' },
+  { nombre: 'Valeria Condorí', email: 'valeria@example.com' },
+];
+
 /**
  * Pantalla de inicio de sesión simple por rol (`cooperativa` o `comprador`) (RF1).
  */
@@ -30,47 +55,46 @@ export function LoginPanel() {
       <h2 className={styles.titulo}>Ingresá a Feria Andina</h2>
       <p className={styles.subtitulo}>Elegí una cuenta de prueba rápida o ingresá con tus datos.</p>
 
-      <p className={styles.grupoLabel}>Acceso rápido de prueba</p>
+      <p className={styles.grupoLabel}>Cooperativas regionales</p>
       <div className={styles.rapidos}>
-        <button
-          type="button"
-          className={styles.botonRapido}
-          disabled={cargando}
-          onClick={() =>
-            void dispatch(iniciarSesion({ rol: 'cooperativa', email: 'quebrada@feria.local' }))
-          }
-        >
-          <span className={styles.rapidoTitulo}>Entrar como Cooperativa · Manos de la Quebrada</span>
-          <span className={styles.rapidoMeta}>Purmamarca · quebrada@feria.local</span>
-        </button>
-        <button
-          type="button"
-          className={styles.botonRapido}
-          disabled={cargando}
-          onClick={() =>
-            void dispatch(iniciarSesion({ rol: 'cooperativa', email: 'puna@feria.local' }))
-          }
-        >
-          <span className={styles.rapidoTitulo}>Entrar como Cooperativa · Puna Alta</span>
-          <span className={styles.rapidoMeta}>Abra Pampa · puna@feria.local</span>
-        </button>
-        <button
-          type="button"
-          className={styles.botonRapidoComprador}
-          disabled={cargando}
-          onClick={() =>
-            void dispatch(
-              iniciarSesion({
-                rol: 'comprador',
-                email: 'ana@example.com',
-                nombre: 'Ana Quispe',
-              }),
-            )
-          }
-        >
-          <span className={styles.rapidoTitulo}>Entrar como Compradora · Ana Quispe</span>
-          <span className={styles.rapidoMeta}>Comprador · ana@example.com</span>
-        </button>
+        {COOPERATIVAS_DEMO.map((coop) => (
+          <button
+            key={coop.email}
+            type="button"
+            className={styles.botonRapido}
+            disabled={cargando}
+            onClick={() => void dispatch(iniciarSesion({ rol: 'cooperativa', email: coop.email }))}
+          >
+            <span className={styles.rapidoTitulo}>Entrar como Cooperativa · {coop.nombre}</span>
+            <span className={styles.rapidoMeta}>
+              {coop.localidad} · {coop.email}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <p className={styles.grupoLabel}>Compradores</p>
+      <div className={styles.rapidosCompradores}>
+        {COMPRADORES_DEMO.map((comp) => (
+          <button
+            key={comp.email}
+            type="button"
+            className={styles.botonRapidoComprador}
+            disabled={cargando}
+            onClick={() =>
+              void dispatch(
+                iniciarSesion({
+                  rol: 'comprador',
+                  email: comp.email,
+                  nombre: comp.nombre,
+                }),
+              )
+            }
+          >
+            <span className={styles.rapidoTitulo}>{comp.nombre}</span>
+            <span className={styles.rapidoMeta}>Comprador · {comp.email}</span>
+          </button>
+        ))}
       </div>
 
       <div className={styles.separador}>

@@ -4,7 +4,7 @@ import { crearBaseDatos } from './db/sqlite.js';
 const port = Number(process.env.PORT ?? 3000);
 const dbPath = process.env.DB_PATH ?? './feria-andina.db';
 
-const db = crearBaseDatos(dbPath, true);
+const db = crearBaseDatos(dbPath, true, true);
 const app = crearAppConSqlite(db);
 
 app.listen(port, () => {
