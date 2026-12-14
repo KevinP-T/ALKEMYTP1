@@ -4,24 +4,10 @@ import { useAppDispatch, useAppSelector } from '../store/hooks.js';
 import { iniciarSesion } from './authSlice.js';
 import styles from './LoginPanel.module.css';
 
-interface CuentaRapidaCoop {
-  nombre: string;
-  localidad: string;
-  email: string;
-}
-
 interface CuentaRapidaComprador {
   nombre: string;
   email: string;
 }
-
-const COOPERATIVAS_DEMO: CuentaRapidaCoop[] = [
-  { nombre: 'Manos de la Quebrada', localidad: 'Purmamarca', email: 'quebrada@feria.local' },
-  { nombre: 'Puna Alta', localidad: 'Abra Pampa', email: 'puna@feria.local' },
-  { nombre: 'Valles Calchaquíes', localidad: 'Cafayate', email: 'valles@feria.local' },
-  { nombre: 'Tejidos del Cardón', localidad: 'Cachi', email: 'cardon@feria.local' },
-  { nombre: 'Sabores de Yavi', localidad: 'La Quiaca', email: 'yavi@feria.local' },
-];
 
 const COMPRADORES_DEMO: CuentaRapidaComprador[] = [
   { nombre: 'Ana Quispe', email: 'ana@example.com' },
@@ -35,6 +21,9 @@ const COMPRADORES_DEMO: CuentaRapidaComprador[] = [
 export function LoginPanel() {
   const dispatch = useAppDispatch();
   const { cargando, error } = useAppSelector((state) => state.auth);
+  const { cooperativas, cooperativasEstado, cooperativasError } = useAppSelector(
+    (state) => state.catalogo,
+  );
   const [rol, setRol] = useState<RolUsuario>('comprador');
   const [email, setEmail] = useState('');
   const [nombre, setNombre] = useState('');
@@ -56,22 +45,34 @@ export function LoginPanel() {
       <p className={styles.subtitulo}>Elegí una cuenta de prueba rápida o ingresá con tus datos.</p>
 
       <p className={styles.grupoLabel}>Cooperativas regionales</p>
-      <div className={styles.rapidos}>
-        {COOPERATIVAS_DEMO.map((coop) => (
-          <button
-            key={coop.email}
-            type="button"
-            className={styles.botonRapido}
-            disabled={cargando}
-            onClick={() => void dispatch(iniciarSesion({ rol: 'cooperativa', email: coop.email }))}
-          >
-            <span className={styles.rapidoTitulo}>Entrar como Cooperativa · {coop.nombre}</span>
-            <span className={styles.rapidoMeta}>
-              {coop.localidad} · {coop.email}
-            </span>
-          </button>
-        ))}
-      </div>
+      {cooperativasEstado === 'idle' || cooperativasEstado === 'loading' ? (
+        <p role="status" className={styles.subtitulo}>
+          Cargando cooperativas...
+        </p>
+      ) : cooperativasEstado === 'failed' ? (
+        <p role="alert" className={styles.error}>
+          {cooperativasError}
+        </p>
+      ) : cooperativas.length === 0 ? (
+        <p className={styles.subtitulo}>No hay cooperativas disponibles.</p>
+      ) : (
+        <div className={styles.rapidos}>
+          {cooperativas.map((coop) => (
+            <button
+              key={coop.email}
+              type="button"
+              className={styles.botonRapido}
+              disabled={cargando}
+              onClick={() => void dispatch(iniciarSesion({ rol: 'cooperativa', email: coop.email }))}
+            >
+              <span className={styles.rapidoTitulo}>Entrar como Cooperativa · {coop.nombre}</span>
+              <span className={styles.rapidoMeta}>
+                {coop.localidad} · {coop.email}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className={styles.grupoLabel}>Compradores</p>
       <div className={styles.rapidosCompradores}>

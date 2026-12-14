@@ -45,8 +45,7 @@ export function crearProductosController(
       try {
         const cooperativaId = requerirCooperativa(extraerSolicitante(req));
         if (!gestionRepo) {
-          res.status(200).json({ productos: [] });
-          return;
+          throw new Error('Repositorio de gestión de productos no configurado.');
         }
         const productos = gestionRepo.listarPorCooperativa(cooperativaId);
         res.status(200).json({ productos });

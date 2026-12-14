@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { crearAppConSqlite } from '../app.js';
-import { crearBaseDatos } from '../db/sqlite.js';
+import { crearAppConSqlite } from '../src/app.js';
+import { crearBaseDatos } from '../src/db/sqlite.js';
 
 describe('Recorrido completo MVP (RF1–RF5) sobre SQLite', () => {
   it('RF1: autentica cooperativa y comprador y lista cooperativas activas', async () => {

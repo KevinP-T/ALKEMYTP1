@@ -1,6 +1,5 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import type { DatabaseSync } from 'node:sqlite';
-import { crearBaseDatos } from './db/sqlite.js';
 import { errorHandler } from './middlewares/error-handler.middleware.js';
 import {
   crearPedidosMemoriaRepository,
@@ -52,7 +51,7 @@ export function crearApp(
 /**
  * Crea la aplicación Express completa conectada a una base `node:sqlite` única (RF1–RF5).
  */
-export function crearAppConSqlite(sqliteDb: DatabaseSync = crearBaseDatos(':memory:')): Express {
+export function crearAppConSqlite(sqliteDb: DatabaseSync): Express {
   const app = express();
   app.use(corsBasico);
   app.use(express.json());

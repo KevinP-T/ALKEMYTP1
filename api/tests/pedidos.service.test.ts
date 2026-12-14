@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AppError } from '../errors/app-error.js';
-import { crearPedidosMemoriaRepository } from '../repositories/pedidos.repository.js';
-import { crearPedido } from './pedidos.service.js';
+import { AppError } from '../src/errors/app-error.js';
+import { crearPedidosMemoriaRepository } from '../src/repositories/pedidos.repository.js';
+import { crearPedido } from '../src/services/pedidos.service.js';
 
 describe('pedidos.service · reglas de stock y descuentos (casos borde y límites)', () => {
   it('límite exacto de stock: permite pedir exactamente todo el stock y lo deja en 0', () => {

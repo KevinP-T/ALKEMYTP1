@@ -26,6 +26,8 @@ export interface CatalogoState {
   items: ProductoCatalogo[];
   gestionItems: ProductoGestion[];
   cooperativas: CooperativaInfo[];
+  cooperativasEstado: EstadoCarga;
+  cooperativasError: string | null;
   estado: EstadoCarga;
   error: string | null;
 }

@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
-import { crearApp } from '../app.js';
-import { crearPgMock } from '../repositories/productos.repository.js';
-import type { DbClient } from '../types/productos.types.js';
+import { crearApp } from '../src/app.js';
+import { crearPgMock } from '../src/repositories/productos.repository.js';
+import type { DbClient } from '../src/types/productos.types.js';
 
 describe('GET /productos', () => {
   it('devuelve los productos de la cooperativa usando SQL parametrizado y paginando de a 20', async () => {

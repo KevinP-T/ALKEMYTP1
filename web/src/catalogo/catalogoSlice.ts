@@ -18,6 +18,8 @@ const initialState: CatalogoState = {
   items: [],
   gestionItems: [],
   cooperativas: [],
+  cooperativasEstado: 'idle',
+  cooperativasError: null,
   estado: 'idle',
   error: null,
 };
@@ -177,8 +179,17 @@ const catalogoSlice = createSlice({
         state.estado = 'failed';
         state.error = action.payload ?? action.error.message ?? 'Error inesperado al cargar el catálogo.';
       })
+      .addCase(cargarCooperativas.pending, (state) => {
+        state.cooperativasEstado = 'loading';
+        state.cooperativasError = null;
+      })
       .addCase(cargarCooperativas.fulfilled, (state, action) => {
+        state.cooperativasEstado = 'succeeded';
         state.cooperativas = action.payload;
+      })
+      .addCase(cargarCooperativas.rejected, (state, action) => {
+        state.cooperativasEstado = 'failed';
+        state.cooperativasError = action.payload ?? action.error.message ?? null;
       })
       .addCase(cargarProductosGestion.fulfilled, (state, action) => {
         state.gestionItems = action.payload;

@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { crearApp } from '../app.js';
-import { crearPedidosMemoriaRepository } from '../repositories/pedidos.repository.js';
-import { crearPgMock } from '../repositories/productos.repository.js';
+import { crearApp } from '../src/app.js';
+import { crearPedidosMemoriaRepository } from '../src/repositories/pedidos.repository.js';
+import { crearPgMock } from '../src/repositories/productos.repository.js';
 
 describe('POST /pedidos (integración con Supertest y base de prueba)', () => {
   it('crea un pedido válido (201), calcula el total en el servidor y descuenta stock en la base de prueba', async () => {
