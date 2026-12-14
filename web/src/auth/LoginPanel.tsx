@@ -41,6 +41,11 @@ export function LoginPanel() {
 
   return (
     <section className={styles.panel} aria-label="Ingreso a Feria Andina">
+      <img
+        src="/images/hero-feria-andina.png"
+        alt="Feria Andina · Mercado de cooperativas regionales"
+        className={styles.heroImagen}
+      />
       <h2 className={styles.titulo}>Ingresá a Feria Andina</h2>
       <p className={styles.subtitulo}>Elegí una cuenta de prueba rápida o ingresá con tus datos.</p>
 

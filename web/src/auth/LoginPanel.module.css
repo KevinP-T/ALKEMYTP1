@@ -6,6 +6,16 @@
   border: 1px solid var(--fa-border);
   border-radius: 16px;
   box-shadow: var(--fa-shadow-card);
+  overflow: hidden;
+}
+
+.heroImagen {
+  display: block;
+  width: calc(100% + 56px);
+  height: 160px;
+  margin: -28px -28px 20px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--fa-border);
 }
 
 .titulo {

@@ -1,10 +1,14 @@
+import request from 'supertest';
 import { describe, expect, it } from 'vitest';
+import { crearApp, crearAppConSqlite } from '../src/app.js';
+import { crearBaseDatos } from '../src/db/sqlite.js';
 import { AppError } from '../src/errors/app-error.js';
 import { crearPedidosMemoriaRepository } from '../src/repositories/pedidos.repository.js';
+import { crearPgMock } from '../src/repositories/productos.repository.js';
 import { crearPedido } from '../src/services/pedidos.service.js';
 
-describe('pedidos.service · reglas de stock y descuentos (casos borde y límites)', () => {
-  it('límite exacto de stock: permite pedir exactamente todo el stock y lo deja en 0', () => {
+describe('RF3 · Reglas de negocio de pedidos (stock, descuentos y redondeo)', () => {
+  it('límite exacto de stock: permite pedir todo el stock disponible y lo deja en 0', () => {
     const repo = crearPedidosMemoriaRepository({
       cooperativas: [{ id: 'coop-1', nombre: 'Coop 1', activa: true }],
       productos: [
@@ -150,5 +154,95 @@ describe('pedidos.service · reglas de stock y descuentos (casos borde y límite
         items: [{ productoId: 'p-otra', cantidad: 1 }],
       }),
     ).toThrowError(new AppError(422, 'PRODUCTO_OTRA_COOPERATIVA', 'El producto Papines pertenece a otra cooperativa.'));
+  });
+});
+
+describe('RF3 · Endpoint POST /pedidos (memoria y SQLite)', () => {
+  it('crea un pedido válido (201), calcula el total en servidor y descuenta stock en memoria', async () => {
+    const repoPrueba = crearPedidosMemoriaRepository();
+    const app = crearApp(crearPgMock(), repoPrueba);
+
+    const res = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'Ana@Example.com',
+      items: [
+        { productoId: 'prod-1', cantidad: 2 },
+        { productoId: 'prod-3', cantidad: 2 },
+      ],
+    });
+
+    expect(res.status).toBe(201);
+    expect(res.body.id).toBe('ped-1');
+    expect(res.body.estado).toBe('recibido');
+    expect(res.body.compradorEmail).toBe('ana@example.com');
+    // prod-1: 2500 * 2 * 0.9 = 4500; prod-3: 100.33 * 2 * 0.85 = 170.56 -> total = 4670.56
+    expect(res.body.total).toBe(4670.56);
+    expect(repoPrueba.buscarProducto('prod-1')?.stock).toBe(8);
+    expect(repoPrueba.buscarProducto('prod-3')?.stock).toBe(3);
+  });
+
+  it('responde 400 cuando el payload es inválido (items vacío o cantidad 0)', async () => {
+    const app = crearApp(crearPgMock(), crearPedidosMemoriaRepository());
+
+    const resVacio = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [],
+    });
+    expect(resVacio.status).toBe(400);
+    expect(resVacio.body.error.codigo).toBe('ITEMS_INVALIDOS');
+
+    const resCantidad = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 0 }],
+    });
+    expect(resCantidad.status).toBe(400);
+    expect(resCantidad.body.error.codigo).toBe('ITEMS_INVALIDOS');
+  });
+
+  it('responde 409 STOCK_INSUFICIENTE cuando un producto no tiene stock', async () => {
+    const app = crearApp(crearPgMock(), crearPedidosMemoriaRepository());
+
+    const res = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-2', cantidad: 1 }],
+    });
+
+    expect(res.status).toBe(409);
+    expect(res.body).toEqual({
+      error: {
+        codigo: 'STOCK_INSUFICIENTE',
+        mensaje: 'Stock insuficiente para Miel de caña 500g.',
+      },
+    });
+  });
+
+  it('descuenta stock en SQLite al confirmar y rechaza con 409 si otro pedido supera el restante', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
+
+    // prod-1: precio 2500, descuento 0.1, stock 12 -> 4 unidades dejan stock en 8
+    const pedidoRes = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Ana Quispe',
+      compradorEmail: 'ana@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 4 }],
+    });
+    expect(pedidoRes.status).toBe(201);
+    expect(pedidoRes.body.estado).toBe('recibido');
+    expect(pedidoRes.body.total).toBe(9000);
+
+    const excesoRes = await request(app).post('/pedidos').send({
+      cooperativaId: 'coop-1',
+      compradorNombre: 'Luis',
+      compradorEmail: 'luis@example.com',
+      items: [{ productoId: 'prod-1', cantidad: 9 }],
+    });
+    expect(excesoRes.status).toBe(409);
   });
 });

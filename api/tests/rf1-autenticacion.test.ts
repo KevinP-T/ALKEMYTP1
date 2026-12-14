@@ -1,0 +1,62 @@
+import request from 'supertest';
+import { describe, expect, it } from 'vitest';
+import { crearAppConSqlite } from '../src/app.js';
+import { crearBaseDatos } from '../src/db/sqlite.js';
+
+describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
+  it('lista las cooperativas activas disponibles', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
+
+    const res = await request(app).get('/cooperativas');
+
+    expect(res.status).toBe(200);
+    expect(res.body.cooperativas.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('autentica una cooperativa activa por email', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
+
+    const res = await request(app)
+      .post('/auth/login')
+      .send({ rol: 'cooperativa', email: 'quebrada@feria.local' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.usuario).toEqual({
+      rol: 'cooperativa',
+      email: 'quebrada@feria.local',
+      nombre: 'Manos de la Quebrada',
+      cooperativaId: 'coop-1',
+    });
+  });
+
+  it('autentica un comprador con email y nombre', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
+
+    const res = await request(app)
+      .post('/auth/login')
+      .send({ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.usuario).toEqual({
+      rol: 'comprador',
+      email: 'ana@example.com',
+      nombre: 'Ana Quispe',
+    });
+  });
+
+  it('responde 404 si la cooperativa no existe y 400 si el rol o datos son inválidos', async () => {
+    const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
+
+    const noExiste = await request(app)
+      .post('/auth/login')
+      .send({ rol: 'cooperativa', email: 'inexistente@feria.local' });
+    expect(noExiste.status).toBe(404);
+    expect(noExiste.body.error.codigo).toBe('COOPERATIVA_NO_ENCONTRADA');
+
+    const rolInvalido = await request(app)
+      .post('/auth/login')
+      .send({ rol: 'admin', email: 'ana@example.com' });
+    expect(rolInvalido.status).toBe(400);
+    expect(rolInvalido.body.error.codigo).toBe('ROL_INVALIDO');
+  });
+});

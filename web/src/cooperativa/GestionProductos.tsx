@@ -23,18 +23,28 @@ export function GestionProductos({ usuario }: GestionProductosProps) {
   const [precio, setPrecio] = useState('');
   const [stock, setStock] = useState('');
 
+  const nombreLimpio = nombre.trim();
+  const precioNumero = Number(precio);
+  const stockNumero = Number(stock);
+
+  const nombreValido = nombreLimpio.length >= 2;
+  const precioValido = precio.trim().length > 0 && Number.isFinite(precioNumero) && precioNumero > 0;
+  const stockValido = stock.trim().length > 0 && Number.isInteger(stockNumero) && stockNumero >= 0;
+  const formularioValido = nombreValido && precioValido && stockValido;
+
   useEffect(() => {
     void dispatch(cargarProductosGestion(usuario));
   }, [dispatch, usuario]);
 
   const handleCrear = async (e: FormEvent) => {
     e.preventDefault();
+    if (!formularioValido) return;
     const res = await dispatch(
       crearProducto({
         usuario,
-        nombre,
-        precio: Number(precio),
-        stock: Number(stock),
+        nombre: nombreLimpio,
+        precio: precioNumero,
+        stock: stockNumero,
       }),
     );
     if (crearProducto.fulfilled.match(res)) {
@@ -64,7 +74,7 @@ export function GestionProductos({ usuario }: GestionProductosProps) {
             <span>Precio ($)</span>
             <input
               type="number"
-              min="1"
+              min="0.01"
               step="0.01"
               className={styles.input}
               value={precio}
@@ -84,7 +94,7 @@ export function GestionProductos({ usuario }: GestionProductosProps) {
               required
             />
           </label>
-          <button type="submit" className={styles.botonPrimario}>
+          <button type="submit" className={styles.botonPrimario} disabled={!formularioValido}>
             Publicar
           </button>
         </form>

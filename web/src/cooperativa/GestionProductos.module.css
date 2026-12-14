@@ -59,8 +59,14 @@
   cursor: pointer;
 }
 
-.botonPrimario:hover {
+.botonPrimario:hover:not(:disabled) {
   background-color: var(--fa-primary-dark);
+}
+
+.botonPrimario:disabled {
+  background-color: var(--fa-surface-muted);
+  color: var(--fa-text-muted);
+  cursor: not-allowed;
 }
 
 .lista {

@@ -1,12 +1,46 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { crearStore } from '../store/store.js';
-import { GestionPedidos } from './GestionPedidos.js';
+import { GestionPedidos } from '../src/cooperativa/GestionPedidos.js';
+import { crearStore } from '../src/store/store.js';
+import { crearFetchMock, renderAppEnRuta } from './helpers/renderApp.js';
 
-describe('GestionPedidos (RF4)', () => {
+describe('RF4 · Seguimiento y avance de estado de pedidos', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('permite al comprador navegar a Mis pedidos', async () => {
+    crearFetchMock();
+
+    renderAppEnRuta('/comprador/catalogo/coop-1', {
+      rol: 'comprador',
+      email: 'ana@example.com',
+      nombre: 'Ana Quispe',
+    });
+
+    expect(await screen.findByRole('heading', { name: 'Quinua orgánica 1kg' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Mis pedidos' }));
+    expect(await screen.findByText('Todavía no hay pedidos registrados.')).toBeInTheDocument();
+    expect(screen.getByTestId('ruta-actual')).toHaveTextContent('/comprador/pedidos');
+  });
+
+  it('permite a la cooperativa navegar a la pestaña Pedidos recibidos', async () => {
+    crearFetchMock();
+
+    renderAppEnRuta('/cooperativa/coop-1/productos', {
+      rol: 'cooperativa',
+      email: 'quebrada@feria.local',
+      nombre: 'Manos de la Quebrada',
+      cooperativaId: 'coop-1',
+    });
+
+    expect(await screen.findByText('Quinua orgánica 1kg')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Pedidos recibidos' }));
+    expect(await screen.findByText('Todavía no hay pedidos registrados.')).toBeInTheDocument();
+    expect(screen.getByTestId('ruta-actual')).toHaveTextContent('/cooperativa/coop-1/pedidos');
   });
 
   it('permite a la cooperativa avanzar un pedido de recibido a preparado', async () => {

@@ -1,11 +1,32 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { crearStore } from '../store/store.js';
-import { CarritoPanel } from './CarritoPanel.js';
-import { agregarProductoAlCarrito } from './carritoSlice.js';
+import { calcularTotal } from '../src/carrito/calcularTotal.js';
+import { CarritoPanel } from '../src/carrito/CarritoPanel.js';
+import { agregarProductoAlCarrito } from '../src/carrito/carritoSlice.js';
+import { crearStore } from '../src/store/store.js';
 
-describe('CarritoPanel (RF3)', () => {
+describe('RF3 · Cálculo de totales (calcularTotal)', () => {
+  it('devuelve 0 cuando el carrito está vacío', () => {
+    expect(calcularTotal([])).toBe(0);
+  });
+
+  it('calcula el total de un producto con descuento redondeado a 2 decimales', () => {
+    const total = calcularTotal([{ precio: 100.33, cantidad: 2, descuento: 0.15 }]);
+    expect(total).toBe(170.56);
+  });
+
+  it('lanza Error("Cantidad inválida") si alguna cantidad es negativa', () => {
+    expect(() =>
+      calcularTotal([
+        { precio: 50, cantidad: 1 },
+        { precio: 20, cantidad: -2 },
+      ]),
+    ).toThrowError('Cantidad inválida');
+  });
+});
+
+describe('RF3 · CarritoPanel y confirmación de pedido', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });

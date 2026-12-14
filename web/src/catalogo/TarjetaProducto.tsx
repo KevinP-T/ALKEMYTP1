@@ -1,4 +1,5 @@
 import type { ProductoCatalogo } from './catalogo.types.js';
+import { obtenerImagenProducto } from './imagenesProductos.js';
 import styles from './TarjetaProducto.module.css';
 
 export interface TarjetaProductoProps {
@@ -13,12 +14,23 @@ export interface TarjetaProductoProps {
 export function TarjetaProducto({ producto, onAgregar }: TarjetaProductoProps) {
   const precioFormateado = `$ ${producto.precio.toLocaleString('es-AR')}`;
   const sinStock = producto.stock === 0;
+  const imagenUrl = obtenerImagenProducto(producto.id);
 
   return (
     <article className={styles.tarjeta}>
-      <div className={styles.bannerVisual} aria-hidden="true">
-        <span className={styles.etiquetaOrigen}>Origen regional</span>
-        {sinStock && <span className={styles.badgeSinStock}>Agotado</span>}
+      <div className={styles.bannerVisual}>
+        {imagenUrl && (
+          <img
+            src={imagenUrl}
+            alt={producto.nombre}
+            className={styles.imagen}
+            loading="lazy"
+          />
+        )}
+        <div className={styles.badgesBanner} aria-hidden="true">
+          <span className={styles.etiquetaOrigen}>Origen regional</span>
+          {sinStock && <span className={styles.badgeSinStock}>Agotado</span>}
+        </div>
       </div>
 
       <div className={styles.cuerpo}>
