@@ -4,8 +4,13 @@ export interface ItemCarrito {
   descuento?: number;
 }
 
+function redondearMoneda(valor: number): number {
+  return Math.round((valor + Number.EPSILON) * 100) / 100;
+}
+
 /**
- * Calcula el total del carrito aplicando descuentos por ítem y redondea a 2 decimales.
+ * Calcula el total del carrito aplicando descuentos por ítem y redondeando cada subtotal
+ * a 2 decimales antes de acumular, con el mismo criterio monetario que el servidor.
  */
 export function calcularTotal(items: readonly ItemCarrito[]): number {
   let total = 0;
@@ -16,8 +21,9 @@ export function calcularTotal(items: readonly ItemCarrito[]): number {
     }
 
     const descuento = item.descuento ?? 0;
-    total += item.precio * item.cantidad * (1 - descuento);
+    const subtotal = redondearMoneda(item.precio * item.cantidad * (1 - descuento));
+    total += subtotal;
   }
 
-  return Math.round((total + Number.EPSILON) * 100) / 100;
+  return redondearMoneda(total);
 }
