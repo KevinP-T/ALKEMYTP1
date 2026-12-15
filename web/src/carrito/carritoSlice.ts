@@ -6,6 +6,7 @@ export interface ItemEnCarrito {
   productoId: string;
   nombre: string;
   precio: number;
+  descuento: number;
   stockDisponible: number;
   cantidad: number;
 }
@@ -95,6 +96,7 @@ const carritoSlice = createSlice({
           productoId: producto.id,
           nombre: producto.nombre,
           precio: producto.precio,
+          descuento: producto.descuento,
           stockDisponible: producto.stock,
           cantidad: 1,
         });
