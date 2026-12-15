@@ -13,8 +13,10 @@ Mejorar la estructura interna de un módulo (legibilidad, extracción de helpers
 
 ## Contexto
 - Convenciones de código (`camelCase`, `PascalCase`, funciones puras, mensajes de error en español) en `AGENTS.md`.
+- Instrucciones específicas en `api/AGENTS.md` o `web/AGENTS.md`, según el paquete.
 - Reglas de compilación en `web/tsconfig.json` (`strict: true`, `noUncheckedIndexedAccess: true`).
-- Ejemplos reales de funciones y tests del proyecto: `web/src/carrito/calcularTotal.ts` y `web/src/carrito/calcularTotal.test.ts` (rama `feat/antigravity-calcular-total`), y los criterios de diseño en `docs/api-pedidos.md`.
+- Las pruebas viven en `api/tests/` y `web/tests/`; mantenerlas allí.
+- Ejemplo real: `web/src/carrito/calcularTotal.ts` y la cobertura de cálculo en `web/tests/rf3-carrito-y-confirmacion-pedido.test.tsx`.
 
 ## Restricciones
 - Los tests existentes deben pasar **sin modificar sus aserciones** (salvo autorización explícita si se detecta un test roto previo).
@@ -28,9 +30,9 @@ Mejorar la estructura interna de un módulo (legibilidad, extracción de helpers
 3. **Verificación:** evidencia de `npm run typecheck` y `npm test` pasando antes y después.
 
 ## Ejemplo few-shot (referencia del proyecto)
-**Entrada:** Refactorizar el cálculo por ítem en `web/src/carrito/calcularTotal.ts` (rama `feat/antigravity-calcular-total`) separando la validación/cálculo del ítem sin cambiar `calcularTotal(items)`.
+**Entrada:** Refactorizar el cálculo por ítem en `web/src/carrito/calcularTotal.ts` separando la validación/cálculo sin cambiar `calcularTotal(items)`.
 
 **Salida esperada (extracto):**
 - **Criterio:** mejorar la lectura separando la validación y subtotal de un `ItemCarrito` en un helper privado `calcularSubtotalItem(item: ItemCarrito): number`.
 - **Firma preservada:** `export function calcularTotal(items: readonly ItemCarrito[]): number` mantiene exactamente el mismo contrato y el error `'Cantidad inválida'`.
-- **Verificación:** los 3 tests de `web/src/carrito/calcularTotal.test.ts` siguen pasando sin cambios tras correr `npm test` y `npm run typecheck`.
+- **Verificación:** las pruebas de cálculo en `web/tests/rf3-carrito-y-confirmacion-pedido.test.tsx` siguen pasando sin cambios tras correr `npm test` y `npm run typecheck` en `web/`.
