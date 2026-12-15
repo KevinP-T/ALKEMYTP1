@@ -13,7 +13,7 @@ import type {
 export const POR_PAGINA = 20;
 
 const SQL_LISTAR_PRODUCTOS = `
-  SELECT id, nombre, precio, stock
+  SELECT id, nombre, precio, descuento, stock
   FROM productos
   WHERE cooperativa_id = $1 AND activo = true
   ORDER BY id ASC
@@ -22,7 +22,7 @@ const SQL_LISTAR_PRODUCTOS = `
 
 /**
  * Obtiene una página de productos activos de una cooperativa usando SQL parametrizado.
- * Trae únicamente las columnas requeridas por el frontend (`id`, `nombre`, `precio`, `stock`).
+ * Trae únicamente las columnas requeridas por el frontend (`id`, `nombre`, `precio`, `descuento`, `stock`).
  */
 export async function listarProductosPorCooperativa(
   db: DbClient,
@@ -44,9 +44,9 @@ interface ProductoSeed extends ProductoCatalogo {
 }
 
 const SEED_PRODUCTOS: readonly ProductoSeed[] = [
-  { id: 'prod-1', cooperativaId: 'coop-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12, activo: true },
-  { id: 'prod-2', cooperativaId: 'coop-1', nombre: 'Miel de caña 500g', precio: 1800, stock: 0, activo: true },
-  { id: 'prod-3', cooperativaId: 'coop-2', nombre: 'Papines andinos 2kg', precio: 3200, stock: 8, activo: true },
+  { id: 'prod-1', cooperativaId: 'coop-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12, activo: true },
+  { id: 'prod-2', cooperativaId: 'coop-1', nombre: 'Miel de caña 500g', precio: 1800, descuento: 0, stock: 0, activo: true },
+  { id: 'prod-3', cooperativaId: 'coop-2', nombre: 'Papines andinos 2kg', precio: 3200, descuento: 0, stock: 8, activo: true },
 ];
 
 /**
@@ -59,7 +59,7 @@ export function crearPgMock(seed: readonly ProductoSeed[] = SEED_PRODUCTOS): DbC
       const filtrados = seed
         .filter((p) => p.cooperativaId === cooperativaId && p.activo)
         .slice(offset, offset + limit)
-        .map(({ id, nombre, precio, stock }) => ({ id, nombre, precio, stock }));
+        .map(({ id, nombre, precio, descuento, stock }) => ({ id, nombre, precio, descuento, stock }));
 
       return { rows: filtrados as T[] };
     },
@@ -75,7 +75,7 @@ export function crearDbClientSqlite(db: DatabaseSync): DbClient {
       const [cooperativaId, limit, offset] = params as [string, number, number];
       const rows = db
         .prepare(
-          `SELECT id, nombre, precio, stock
+          `SELECT id, nombre, precio, descuento, stock
            FROM productos
            WHERE cooperativa_id = ? AND activo = 1
            ORDER BY id ASC
