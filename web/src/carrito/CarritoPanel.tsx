@@ -11,6 +11,15 @@ export interface CarritoPanelProps {
   cooperativaSeleccionada: string;
 }
 
+function normalizarDescuento(descuento: number): number {
+  if (!Number.isFinite(descuento)) return 0;
+  return Math.min(Math.max(descuento, 0), 1);
+}
+
+function calcularPrecioUnitarioFinal(precio: number, descuento: number): number {
+  return Math.round((precio * (1 - descuento) + Number.EPSILON) * 100) / 100;
+}
+
 /**
  * Panel del carrito para el comprador: ajusta cantidades sin exceder el stock
  * y confirma el pedido contra `POST /pedidos` (RF3).
@@ -22,7 +31,11 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
   );
 
   const total = calcularTotal(
-    items.map((item) => ({ precio: item.precio, cantidad: item.cantidad })),
+    items.map((item) => ({
+      precio: item.precio,
+      cantidad: item.cantidad,
+      descuento: normalizarDescuento(item.descuento),
+    })),
   );
   const totalUnidades = items.reduce((acc, item) => acc + item.cantidad, 0);
 
@@ -54,50 +67,61 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
       ) : (
         <>
           <ul className={styles.lista}>
-            {items.map((item) => (
-              <li key={item.productoId} className={styles.item}>
-                <div>
-                  <strong className={styles.itemNombre}>{item.nombre}</strong>
-                  <div className={styles.itemMeta}>
-                    $ {item.precio.toLocaleString('es-AR')} · máx. {item.stockDisponible}
+            {items.map((item) => {
+              const descuento = normalizarDescuento(item.descuento);
+              const porcentajeDescuento = Math.round(descuento * 100);
+              const tieneDescuento = descuento > 0 && porcentajeDescuento > 0;
+              const precioUnitario = tieneDescuento
+                ? calcularPrecioUnitarioFinal(item.precio, descuento)
+                : item.precio;
+
+              return (
+                <li key={item.productoId} className={styles.item}>
+                  <div>
+                    <strong className={styles.itemNombre}>{item.nombre}</strong>
+                    <div className={styles.itemMeta}>
+                      $ {precioUnitario.toLocaleString('es-AR')}
+                      {tieneDescuento ? ` (${porcentajeDescuento}% OFF)` : ''} · máx.{' '}
+                      {item.stockDisponible}
+                    </div>
                   </div>
-                </div>
-                <div className={styles.controles}>
-                  <button
-                    type="button"
-                    aria-label={`Quitar uno de ${item.nombre}`}
-                    className={styles.botonCant}
-                    onClick={() =>
-                      dispatch(
-                        actualizarCantidadCarrito({
-                          productoId: item.productoId,
-                          cantidad: item.cantidad - 1,
-                        }),
-                      )
-                    }
-                  >
-                    -
-                  </button>
-                  <span className={styles.cantidad}>{item.cantidad}</span>
-                  <button
-                    type="button"
-                    aria-label={`Sumar uno de ${item.nombre}`}
-                    className={styles.botonCant}
-                    disabled={item.cantidad >= item.stockDisponible}
-                    onClick={() =>
-                      dispatch(
-                        actualizarCantidadCarrito({
-                          productoId: item.productoId,
-                          cantidad: item.cantidad + 1,
-                        }),
-                      )
-                    }
-                  >
-                    +
-                  </button>
-                </div>
-              </li>
-            ))}
+                  <div className={styles.controles}>
+                    <button
+                      type="button"
+                      aria-label={`Quitar uno de ${item.nombre}`}
+                      className={styles.botonCant}
+                      onClick={() =>
+                        dispatch(
+                          actualizarCantidadCarrito({
+                            productoId: item.productoId,
+                            cantidad: item.cantidad - 1,
+                          }),
+                        )
+                      }
+                    >
+                      -
+                    </button>
+                    <span className={styles.cantidad}>{item.cantidad}</span>
+                    <button
+                      type="button"
+                      aria-label={`Sumar uno de ${item.nombre}`}
+                      className={styles.botonCant}
+                      disabled={item.cantidad >= item.stockDisponible}
+                      onClick={() =>
+                        dispatch(
+                          actualizarCantidadCarrito({
+                            productoId: item.productoId,
+                            cantidad: item.cantidad + 1,
+                          }),
+                        )
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
           <p className={styles.total}>Total estimado: $ {total.toLocaleString('es-AR')}</p>
