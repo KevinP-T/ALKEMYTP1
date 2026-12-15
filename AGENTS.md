@@ -8,10 +8,11 @@ Guía común para cualquier asistente de IA que trabaje en este repositorio.
 - Lenguaje: TypeScript en modo `strict`.
 
 ## Comandos
-Ejecutar dentro de `web/` (y en `api/` cuando tenga scripts):
-- Instalar dependencias: `npm install`
-- Correr tests: `npm test`
-- Verificar tipos: `npm run typecheck`
+Ejecutar desde `api/` o `web/`, según el área modificada:
+- Instalar dependencias según el lockfile: `npm ci`
+- Verificar lint, tipos y tests: `npm run check`
+- En `web/`, validar también la compilación con `npm run build`, como en CI.
+- En `api/`, `npm run test:coverage` está disponible para revisar cobertura cuando sea pertinente.
 
 ## Convenciones
 - Código fuente en `src/` organizado por dominio/feature (ej. `web/src/carrito/`).
@@ -26,3 +27,13 @@ Ejecutar dentro de `web/` (y en `api/` cuando tenga scripts):
 - No incluir secretos, tokens ni archivos `.env` en el repositorio.
 - No modificar archivos fuera del alcance pedido ni romper convenciones existentes.
 - No dar por terminada una tarea sin correr `npm test` y `npm run typecheck`.
+
+## Flujo de trabajo asistido por IA
+1. **Solicitud y contexto:** identificar la incidencia o solicitud vinculada, leer su descripción y comentarios, revisar los archivos y convenciones pertinentes y confirmar la rama de trabajo y la rama base solicitada. Crear ramas `feature/*` o `feat/*` desde `main` cuando corresponda; no cambiar una rama o base ya definida sin autorización.
+2. **Análisis y aprobación:** antes de editar, explicar el alcance, los archivos previstos, las verificaciones y los riesgos. Esperar la aprobación explícita del usuario al plan; una solicitud de resultado no sustituye la aprobación del plan.
+3. **Implementación acotada:** trabajar solo dentro del alcance aprobado, mantener cambios pequeños y reutilizar las skills existentes (`debug-error`, `nuevo-endpoint`, `refactor-seguro`) cuando apliquen. Separar cambios independientes en commits pequeños con mensajes Conventional Commits; no agregar dependencias sin autorización.
+4. **Registro:** agregar a `docs/bitacora.md` solo decisiones técnicas relevantes y resultados de validación que puedan respaldarse. La bitácora es acumulativa: agregar entradas al final sin reescribir ni borrar las anteriores.
+5. **Verificación y revisión:** consultar los scripts reales en `api/package.json`, `web/package.json` y `.github/workflows/ci.yml`; informar por separado qué verificaciones se ejecutaron, cuáles pasaron, fallaron o quedaron pendientes. Revisar la PR en modo solo lectura, contra la rama base acordada; respaldar cada hallazgo con evidencia concreta y no inventar defectos. Hacer revisión de seguridad cuando el alcance o el riesgo del cambio lo justifique.
+6. **Publicación y cierre:** describir en la PR el alcance, pruebas ejecutadas y pendientes y riesgos observables. No publicar cambios ni abrir una PR sin autorización explícita; no aprobar ni fusionar PRs. La rama base debe ser la solicitada, no asumir que es `main`.
+
+La skill `.agents/skills/flujo-cambio/SKILL.md` detalla este procedimiento. `.github/copilot-instructions.md` debe mantener las mismas aprobaciones y límites.

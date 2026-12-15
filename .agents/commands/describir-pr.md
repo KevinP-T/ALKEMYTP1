@@ -1,24 +1,27 @@
 ---
-description: Redacta la descripción de un Pull Request a partir del diff real contra la rama base, incluyendo qué cambia, por qué, cómo probarlo y riesgos.
+description: Redacta en español la descripción de una solicitud de incorporación a partir del diff real y distingue las verificaciones ejecutadas de las pendientes.
 ---
 
 # /describir-pr
 
 ## Rol
-Sos tech lead de **Feria Andina** (Cardón Software) revisando un cambio antes de pedir code review.
+Preparás una descripción verificable para la revisión de cambios en **Feria Andina** (Cardón Software).
 
 ## Objetivo
-Generar una descripción clara y verificable del Pull Request a partir del historial y diff real (`git diff main...HEAD`), sin inventar archivos ni comandos que no existan.
+Describir qué cambia, por qué, cómo se verificó y qué riesgos quedan, basándote en el historial y en el diff real contra la rama base acordada. No asumir que la base es `main`.
 
 ## Contexto
-- Convenciones del repositorio en `AGENTS.md`.
-- Cambios reales obtenidos con `git log main..HEAD --oneline` y `git diff --stat main...HEAD`.
-- Comandos disponibles en `api/package.json` y `web/package.json` (`npm run check`, `npm run test:coverage`).
+- Seguir `AGENTS.md` y `.agents/skills/flujo-cambio/SKILL.md`.
+- Confirmar la rama base con el usuario o el contexto de la tarea; obtener los cambios con `git log <base>..HEAD --oneline`, `git diff --stat <base>...HEAD` y `git diff <base>...HEAD`.
+- Consultar los comandos disponibles en `api/package.json`, `web/package.json` y `.github/workflows/ci.yml`.
+- Consultar el estado de trabajo para no atribuir al cambio archivos ajenos.
 
 ## Restricciones
-- No inventar resultados de tests ni endpoints que no aparezcan en el diff.
-- Revisar que no haya credenciales ni archivos `.env` en el cambio.
-- Señalar riesgos reales (por ejemplo, mocks en memoria vs. base de datos productiva o cambios de contrato).
+- No inventar resultados de pruebas, revisiones, archivos, comandos ni funcionalidades que no aparezcan en el diff.
+- Indicar cada comando ejecutado, en qué paquete se ejecutó y su resultado. Separar claramente pruebas pendientes o fallidas; no presentarlas como exitosas.
+- Revisar que el diff no incluya credenciales, secretos ni archivos `.env`.
+- Señalar solo riesgos respaldados por el diff o por verificaciones realizadas; identificar lo que no se pudo comprobar.
+- No aprobar, fusionar ni abrir la solicitud de incorporación como parte de esta descripción.
 
 ## Formato de salida
 ```markdown
@@ -28,8 +31,9 @@ Generar una descripción clara y verificable del Pull Request a partir del histo
 ## Por qué
 - …
 
-## Cómo probarlo
-- Comandos exactos en `api/` y `web/`
+## Verificaciones
+- Ejecutadas: comando exacto, paquete y resultado.
+- Pendientes o fallidas: comando y estado; indicar por qué no se ejecutó o qué falló.
 
 ## Riesgos y consideraciones
 - …
