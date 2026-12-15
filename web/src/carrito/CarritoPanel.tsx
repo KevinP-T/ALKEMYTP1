@@ -16,10 +16,6 @@ function normalizarDescuento(descuento: number): number {
   return Math.min(Math.max(descuento, 0), 1);
 }
 
-function calcularPrecioUnitarioFinal(precio: number, descuento: number): number {
-  return Math.round((precio * (1 - descuento) + Number.EPSILON) * 100) / 100;
-}
-
 /**
  * Panel del carrito para el comprador: ajusta cantidades sin exceder el stock
  * y confirma el pedido contra `POST /pedidos` (RF3).
@@ -71,16 +67,16 @@ export function CarritoPanel({ usuario, cooperativaSeleccionada }: CarritoPanelP
               const descuento = normalizarDescuento(item.descuento);
               const porcentajeDescuento = Math.round(descuento * 100);
               const tieneDescuento = descuento > 0 && porcentajeDescuento > 0;
-              const precioUnitario = tieneDescuento
-                ? calcularPrecioUnitarioFinal(item.precio, descuento)
-                : item.precio;
+              const subtotalLinea = calcularTotal([
+                { precio: item.precio, cantidad: item.cantidad, descuento },
+              ]);
 
               return (
                 <li key={item.productoId} className={styles.item}>
                   <div>
                     <strong className={styles.itemNombre}>{item.nombre}</strong>
                     <div className={styles.itemMeta}>
-                      $ {precioUnitario.toLocaleString('es-AR')}
+                      Subtotal: $ {subtotalLinea.toLocaleString('es-AR')}
                       {tieneDescuento ? ` (${porcentajeDescuento}% OFF)` : ''} · máx.{' '}
                       {item.stockDisponible}
                     </div>
