@@ -24,12 +24,6 @@ Estas reglas complementan a `AGENTS.md` y mantienen exactamente los mismos crite
 - No agregar dependencias externas salvo que se soliciten explícitamente.
 - Nunca exponer credenciales, claves ni archivos `.env` en el código o commits.
 - Verificar siempre con `npm test` y `npm run typecheck` antes de cerrar un cambio.
-- Registrar cada decisión en la bitácora del área afectada (`docs/bitacora-api.md` o `docs/bitacora-web.md`); conservar el historial previo de `docs/bitacora.md`.
 
-## Flujo asistido por IA
-Seguir el procedimiento detallado en `AGENTS.md` y `.agents/skills/flujo-cambio/SKILL.md`:
-- Antes de editar, analizar la solicitud vinculada y proponer alcance, archivos, verificaciones y riesgos; esperar la aprobación explícita del plan.
-- Aplicar las instrucciones locales de `api/AGENTS.md` o `web/AGENTS.md`; implementar solo el alcance aprobado, sin reubicar código ni tests ni agregar dependencias no autorizadas.
-- Mantener bitácoras separadas por paquete y registrar solo decisiones relevantes y resultados comprobables.
-- Revisar el diff contra la rama base acordada y diferenciar con claridad verificaciones ejecutadas, pendientes y fallidas; no inventar evidencia.
-- Publicar o abrir una PR solo con autorización explícita. Usar la rama base solicitada; no aprobar ni fusionar PRs.
+## Flujo de trabajo
+`AGENTS.md` es la fuente de verdad para el flujo obligatorio de issues, ramas, pair programming, bitácora, commits y PRs. Leerlo junto con el `AGENTS.md` local de `api/` o `web/` antes de trabajar en ese paquete; las instrucciones locales no reemplazan las reglas globales.
