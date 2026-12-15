@@ -16,8 +16,8 @@ describe('RF2 · Catálogo público (GET /productos)', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({
       productos: [
-        { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12 },
-        { id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, stock: 0 },
+        { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12 },
+        { id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, descuento: 0, stock: 0 },
       ],
       pagina: 1,
       porPagina: 20,
@@ -25,7 +25,7 @@ describe('RF2 · Catálogo público (GET /productos)', () => {
 
     expect(querySpy).toHaveBeenCalledTimes(1);
     const [sql, params] = querySpy.mock.calls[0]!;
-    expect(sql).toContain('SELECT id, nombre, precio, stock');
+    expect(sql).toContain('SELECT id, nombre, precio, descuento, stock');
     expect(sql).toContain('$1');
     expect(sql).toContain('$2');
     expect(sql).toContain('$3');
@@ -139,7 +139,17 @@ describe('RF2 · ABM autenticado de productos por cooperativa', () => {
 
     const catalogo = await request(app).get('/productos?cooperativaId=coop-1');
     expect(catalogo.status).toBe(200);
-    expect(catalogo.body.productos.some((p: { id: string }) => p.id === idNuevo)).toBe(true);
+    expect(catalogo.body.productos.find((p: { id: string }) => p.id === idNuevo)).toMatchObject({
+      id: idNuevo,
+      descuento: 0.1,
+    });
+    expect(catalogo.body.productos.find((p: { id: string }) => p.id === 'prod-1')).toEqual({
+      id: 'prod-1',
+      nombre: 'Quinua orgánica 1kg',
+      precio: 2500,
+      descuento: 0.1,
+      stock: 12,
+    });
 
     const eliminado = await request(app)
       .delete(`/productos/${idNuevo}`)

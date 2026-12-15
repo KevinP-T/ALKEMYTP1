@@ -322,7 +322,7 @@ components:
   schemas:
     ProductoCatalogo:
       type: object
-      required: [id, nombre, precio, stock]
+      required: [id, nombre, precio, descuento, stock]
       properties:
         id:
           type: string
@@ -330,6 +330,10 @@ components:
           type: string
         precio:
           type: number
+        descuento:
+          type: number
+          minimum: 0
+          maximum: 1
         stock:
           type: integer
     ProductosResponse:
