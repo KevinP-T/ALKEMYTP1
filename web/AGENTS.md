@@ -1,6 +1,6 @@
 # AGENTS.md — Web
 
-Estas reglas aplican a `web/` y complementan el `AGENTS.md` de la raíz.
+Estas reglas aplican a `web/` y especializan el `AGENTS.md` de la raíz. No pueden anular ni relajar sus reglas globales.
 
 ## Stack y estructura
 - React, TypeScript estricto, Vite, Redux Toolkit, React Router y CSS Modules.
@@ -23,4 +23,4 @@ CI ejecuta `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build` y `npm
 - No agregar dependencias sin autorización explícita.
 - Mantener accesibilidad y los contratos visibles existentes; evitar cambios no solicitados al comportamiento de la interfaz.
 - No usar `any`, desactivar verificaciones de TypeScript ni incluir secretos o archivos `.env`.
-- Registrar decisiones y verificaciones propias de web en `docs/bitacora-web.md`; no agregar entradas de web a la bitácora general.
+- Para decisiones de una issue, seguir `.agents/skills/bitacora-issue/SKILL.md` desde la raíz y registrar en `../docs/bitacora-issues-<id>.md`.
