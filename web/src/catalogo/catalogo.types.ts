@@ -5,12 +5,12 @@ export interface ProductoCatalogo {
   id: string;
   nombre: string;
   precio: number;
+  descuento: number;
   stock: number;
 }
 
 export interface ProductoGestion extends ProductoCatalogo {
   cooperativaId: string;
-  descuento: number;
 }
 
 export interface CooperativaInfo {
