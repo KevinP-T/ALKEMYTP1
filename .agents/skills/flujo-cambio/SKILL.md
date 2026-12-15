@@ -12,7 +12,8 @@ Aplicar un proceso común, verificable y bajo control humano para los cambios de
 
 1. **Entender la solicitud**
    - Identificar la incidencia o solicitud relacionada y leer su descripción, comentarios y artefactos pertinentes.
-   - Inspeccionar las instrucciones y el código afectados; consultar los scripts reales en `api/package.json`, `web/package.json` y `.github/workflows/ci.yml`.
+   - Inspeccionar `AGENTS.md` y las instrucciones locales pertinentes (`api/AGENTS.md` o `web/AGENTS.md`) antes de explorar el código.
+   - Respetar la estructura actual de cada paquete; no mover archivos para hacer cumplir una regla global. Consultar los scripts reales en los `package.json` y `.github/workflows/ci.yml`.
    - Confirmar la rama de trabajo y la rama base de la futura PR. Usar `feature/*` o `feat/*` desde `main` al crear una rama cuando corresponda; respetar la base explícitamente solicitada y no inferir que toda PR apunta a `main`.
 
 2. **Analizar y pedir aprobación**
@@ -26,12 +27,13 @@ Aplicar un proceso común, verificable y bajo control humano para los cambios de
    - No añadir dependencias sin autorización. Mantener commits pequeños, coherentes y con mensajes Conventional Commits.
 
 4. **Registrar decisiones**
-   - Añadir al final de `docs/bitacora.md` únicamente decisiones técnicas relevantes y resultados que se hayan comprobado.
-   - Mantener intactas las entradas existentes; no convertir la bitácora en un registro de cada interacción.
+   - Registrar las decisiones y verificaciones de API en `docs/bitacora-api.md` y las de web en `docs/bitacora-web.md`.
+   - Si el cambio toca ambos paquetes, separar los resultados por área y no copiar la misma entrada completa en ambas bitácoras.
+   - Conservar `docs/bitacora.md` y sus entradas como historial existente; no usarla como registro único de todo el proyecto ni convertir las nuevas bitácoras en registros de cada interacción.
    - Omitir información sensible y decisiones que el usuario haya indicado que no deben registrarse.
 
 5. **Verificar y revisar**
-   - Ejecutar las comprobaciones pertinentes al cambio usando comandos existentes. `npm run check` ejecuta lint, verificación de tipos y tests en `api/` o `web/`; en `web/`, CI también ejecuta `npm run build`.
+   - Seguir los comandos de `api/AGENTS.md` o `web/AGENTS.md`. En ambos paquetes `npm run check` ejecuta lint, verificación de tipos y tests; en `web/`, CI también ejecuta `npm run build`.
    - Revisar la PR en modo solo lectura: inspeccionar el diff completo contra la rama base acordada y comprobar cambios, pruebas, secretos y riesgos sin modificar el código revisado. Respaldar cada hallazgo con evidencia concreta.
    - Si la naturaleza o el riesgo del cambio lo amerita, hacer además una revisión de seguridad.
    - Informar resultados reales y separar las comprobaciones ejecutadas y exitosas de las fallidas o pendientes. No inventar pruebas, hallazgos ni resultados.

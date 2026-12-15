@@ -12,6 +12,7 @@ Describir qué cambia, por qué, cómo se verificó y qué riesgos quedan, basá
 
 ## Contexto
 - Seguir `AGENTS.md` y `.agents/skills/flujo-cambio/SKILL.md`.
+- Aplicar también `api/AGENTS.md` y/o `web/AGENTS.md` según los archivos afectados.
 - Confirmar la rama base con el usuario o el contexto de la tarea; obtener los cambios con `git log <base>..HEAD --oneline`, `git diff --stat <base>...HEAD` y `git diff <base>...HEAD`.
 - Consultar los comandos disponibles en `api/package.json`, `web/package.json` y `.github/workflows/ci.yml`.
 - Consultar el estado de trabajo para no atribuir al cambio archivos ajenos.
