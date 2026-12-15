@@ -91,12 +91,39 @@
   gap: 8px;
 }
 
+.bloquePrecio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.precioOriginal {
+  margin: 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fa-text-muted);
+  text-decoration: line-through;
+}
+
 .precio {
   margin: 0;
   font-size: 1.18rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--fa-primary);
+}
+
+.badgeDescuento {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--fa-terracotta-tint);
+  color: var(--fa-terracotta);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .stock {
