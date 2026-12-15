@@ -36,7 +36,7 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
     store.dispatch(
       agregarProductoAlCarrito({
         cooperativaId: 'coop-1',
-        producto: { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 2 },
+        producto: { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0, stock: 2 },
       }),
     );
 
@@ -65,5 +65,30 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
       '/pedidos',
       expect.objectContaining({ method: 'POST' }),
     );
+  });
+
+  it('aplica el descuento del producto al calcular el total estimado en el carrito', () => {
+    const store = crearStore();
+    store.dispatch(
+      agregarProductoAlCarrito({
+        cooperativaId: 'coop-1',
+        producto: { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 5 },
+      }),
+    );
+
+    render(
+      <Provider store={store}>
+        <CarritoPanel
+          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' }}
+          cooperativaSeleccionada="coop-1"
+        />
+      </Provider>,
+    );
+
+    expect(screen.getByText('$ 2.250 (10% OFF) · máx. 5')).toBeInTheDocument();
+    expect(screen.getByText('Total estimado: $ 2.250')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Sumar uno de Quinua/i }));
+    expect(screen.getByText('Total estimado: $ 4.500')).toBeInTheDocument();
   });
 });
