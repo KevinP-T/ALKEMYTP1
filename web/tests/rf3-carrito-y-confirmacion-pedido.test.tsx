@@ -101,11 +101,43 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
       </Provider>,
     );
 
-    expect(screen.getByText('$ 2.250 (10% OFF) · máx. 5')).toBeInTheDocument();
+    expect(screen.getByText('Subtotal: $ 2.250 (10% OFF) · máx. 5')).toBeInTheDocument();
     expect(screen.getByText('Total estimado: $ 2.250')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Sumar uno de Quinua/i }));
+    expect(screen.getByText('Subtotal: $ 4.500 (10% OFF) · máx. 5')).toBeInTheDocument();
     expect(screen.getByText('Total estimado: $ 4.500')).toBeInTheDocument();
+  });
+
+  it('muestra el subtotal redondeado por línea consistente con el total para 10.01 × 2 con 50% OFF', () => {
+    const store = crearStore();
+    store.dispatch(
+      agregarProductoAlCarrito({
+        cooperativaId: 'coop-1',
+        producto: {
+          id: 'prod-redondeo',
+          nombre: 'Especia andina 100g',
+          precio: 10.01,
+          descuento: 0.5,
+          stock: 5,
+        },
+      }),
+    );
+
+    render(
+      <Provider store={store}>
+        <CarritoPanel
+          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' }}
+          cooperativaSeleccionada="coop-1"
+        />
+      </Provider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Sumar uno de Especia andina 100g/i }));
+
+    expect(screen.getByText('Subtotal: $ 10,01 (50% OFF) · máx. 5')).toBeInTheDocument();
+    expect(screen.queryByText(/\$ 5,01/)).not.toBeInTheDocument();
+    expect(screen.getByText('Total estimado: $ 10,01')).toBeInTheDocument();
   });
 
   it('sincroniza nombre, precio, descuento y stock al volver a agregar un producto existente', () => {
