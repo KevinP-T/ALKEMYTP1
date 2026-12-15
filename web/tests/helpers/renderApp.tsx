@@ -48,8 +48,8 @@ export function crearFetchMock() {
         ok: true,
         json: async () => ({
           productos: esCoop2
-            ? [{ id: 'prod-4', nombre: 'Papines andinos 2kg', precio: 3200, stock: 8 }]
-            : [{ id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12 }],
+            ? [{ id: 'prod-4', nombre: 'Papines andinos 2kg', precio: 3200, descuento: 0, stock: 8 }]
+            : [{ id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12 }],
           pagina: 1,
           porPagina: 20,
         }),
