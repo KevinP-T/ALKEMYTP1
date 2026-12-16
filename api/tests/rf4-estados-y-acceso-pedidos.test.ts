@@ -63,13 +63,13 @@ describe('RF4 · Control de acceso en GET /pedidos/:id (OWASP A01)', () => {
 
     const resComprador = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-usuario-email', 'ana@example.com');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.comprador)}`);
     expect(resComprador.status).toBe(200);
     expect(resComprador.body.id).toBe(creado.body.id);
 
     const resCoop = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-cooperativa-id', 'coop-1');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`);
     expect(resCoop.status).toBe(200);
     expect(resCoop.body.id).toBe(creado.body.id);
   });
