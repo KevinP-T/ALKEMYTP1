@@ -54,9 +54,9 @@ export function crearProductosController(
       }
     },
 
-    crear(req: Request, res: Response, next: NextFunction): void {
+    async crear(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const cooperativaId = requerirCooperativa(extraerSolicitante(req));
+        const cooperativaId = requerirCooperativa(await extraerSolicitante(req));
         const input = validarCrearProducto(req.body);
         if (!gestionRepo) {
           throw new Error('Repositorio de gestión de productos no configurado.');
