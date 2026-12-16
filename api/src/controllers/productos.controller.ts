@@ -68,9 +68,9 @@ export function crearProductosController(
       }
     },
 
-    actualizar(req: Request, res: Response, next: NextFunction): void {
+    async actualizar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const cooperativaId = requerirCooperativa(extraerSolicitante(req));
+        const cooperativaId = requerirCooperativa(await extraerSolicitante(req));
         const id = validarProductoId(req.params.id);
         const cambios = validarActualizarProducto(req.body);
         if (!gestionRepo) {
