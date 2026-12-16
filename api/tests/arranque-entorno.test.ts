@@ -91,4 +91,9 @@ describe('Carga del entorno en comandos de arranque', () => {
       esperado: claveEntorno,
     });
   }, 10_000);
+
+  it.each(comandos)('%s permite iniciar sin archivo .env si el entorno está configurado', async (comando) => {
+    const claveEntorno = 'ficticio-sin-archivo-'.repeat(3);
+    await comprobarArranque(comando, { entorno: claveEntorno, esperado: claveEntorno });
+  }, 10_000);
 });
