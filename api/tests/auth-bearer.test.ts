@@ -93,4 +93,19 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       });
     },
   );
+
+  it('rechaza un JWT cuyo payload fue alterado conservando la firma', async () => {
+    await conAplicacion(async (app) => {
+      const token = await crearToken(usuariosPrueba.cooperativa2);
+      const [cabecera, datos, firma] = token.split('.');
+      if (!datos) throw new Error('Falta payload en el token de prueba.');
+      const payload = JSON.parse(Buffer.from(datos, 'base64url').toString()) as Record<string, unknown>;
+      payload.cooperativaId = 'coop-1';
+      const alterado = Buffer.from(JSON.stringify(payload)).toString('base64url');
+      const res = await request(app).get('/ventas')
+        .set('Authorization', `Bearer ${cabecera}.${alterado}.${firma}`);
+      expect(res.status).toBe(401);
+      expect(res.body.error.codigo).toBe('TOKEN_INVALIDO');
+    });
+  });
 });
