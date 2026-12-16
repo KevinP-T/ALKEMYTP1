@@ -299,6 +299,11 @@ paths:
           description: Solo la propia cooperativa puede ver sus ventas
 
 components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   parameters:
     HeaderRol:
       name: x-usuario-rol
