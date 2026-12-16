@@ -54,10 +54,10 @@ export function crearPedidosController(repo: PedidosRepository) {
 
     async cambiarEstado(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const id = validarPedidoId(req.params.id);
-        const estado = validarCambiarEstadoPedido(req.body);
         const { rol, email, cooperativaId } = await extraerSolicitante(req);
         const usuarioEmail = rol === 'comprador' ? email : undefined;
+        const id = validarPedidoId(req.params.id);
+        const estado = validarCambiarEstadoPedido(req.body);
         const pedido = cambiarEstadoPedido(repo, id, estado, { usuarioEmail, cooperativaId });
         res.status(200).json(pedido);
       } catch (err) {
