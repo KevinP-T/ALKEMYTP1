@@ -98,3 +98,27 @@
 - Decisión: 🟢 aceptado
 - Por qué: El usuario autoriza publicar la entrega ya validada; el motivo previamente confirmado es que se implementaron la firma y verificación JWT con jose.
 - Cómo lo verificamos: PR #22 creada mediante gh hacia desarrollo: https://github.com/KevinP-T/ALKEMYTP1/pull/22. La fusión queda a cargo de una persona.
+
+## 2026-12-16 · Ajuste por feedback de configuración (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Atender el feedback de la PR #22 sobre AUTH_SECRET en .env.example.
+- Qué propuso la IA: Entregar el módulo JWT sin documentar AUTH_SECRET en el ejemplo de variables.
+- Decisión: 🟡 ajustado
+- Por qué: El usuario aprueba atender el feedback que pide documentar el secreto para preparar la integración del login #12, sin incluir una clave real.
+- Cómo lo verificamos: Comentario de revisión https://github.com/KevinP-T/ALKEMYTP1/pull/22#issuecomment-7771506770 y revisión de .env.example.
+
+## 2026-12-16 · Petición pendiente: ejemplo de AUTH_SECRET (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Añadir AUTH_SECRET ficticio e instrucciones para generar una clave aleatoria de al menos 32 bytes en .env.example.
+- Qué propuso la IA: Pendiente de propuesta.
+
+## 2026-12-16 · Aprobación del ejemplo de AUTH_SECRET (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Sí, apruebo el cambio.
+- Qué propuso la IA: Añadir AUTH_SECRET=EJEMPLO_NO_USAR, un aviso para reemplazarlo y un comando de generación aleatoria de 32 bytes. El valor ficticio no cumple el mínimo del módulo.
+- Decisión: 🟢 aceptado
+- Por qué: Atender el feedback aprobado sobre la configuración necesaria para la integración del login #12, sin guardar secretos reales.
+- Cómo lo verificamos: Propuesta aprobada por el usuario; revisión local del ajuste pendiente.
