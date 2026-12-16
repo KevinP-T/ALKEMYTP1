@@ -59,15 +59,13 @@ describe('RF5 · Panel de ventas por producto y por mes (GET /ventas)', () => {
 
     const pedidosAna = await request(app)
       .get('/pedidos')
-      .set('x-usuario-rol', 'comprador')
-      .set('x-usuario-email', 'ana@example.com');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.comprador)}`);
     expect(pedidosAna.status).toBe(200);
     expect(pedidosAna.body.pedidos.length).toBeGreaterThanOrEqual(5);
 
     const ventasCoop1 = await request(app)
       .get('/ventas')
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-1');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`);
     expect(ventasCoop1.status).toBe(200);
     expect(ventasCoop1.body.totalGeneral).toBeGreaterThan(0);
     expect(ventasCoop1.body.porMes.length).toBeGreaterThanOrEqual(4);
