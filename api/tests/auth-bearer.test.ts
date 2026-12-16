@@ -167,4 +167,17 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       expect(res.body.error.codigo).toBe('TOKEN_EXPIRADO');
     });
   });
+
+  it.each<RutaProtegida>([
+    { metodo: 'get', ruta: '/pedidos/%20' },
+    { metodo: 'patch', ruta: '/pedidos/pedido-inexistente/estado', cuerpo: { estado: 'inventado' } },
+    { metodo: 'patch', ruta: '/pedidos/%20/estado', cuerpo: { estado: 'preparado' } },
+  ])('autentica antes de validar datos en $metodo $ruta', async ({ metodo, ruta, cuerpo }) => {
+    await conAplicacion(async (app) => {
+      const solicitud = request(app)[metodo](ruta);
+      const res = await (cuerpo ? solicitud.send(cuerpo) : solicitud);
+      expect(res.status).toBe(401);
+      expect(res.body.error.codigo).toBe('NO_AUTENTICADO');
+    });
+  });
 });
