@@ -1,9 +1,18 @@
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { crearAppConSqlite } from '../src/app.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
 
 describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
+  beforeEach(() => {
+    // Secreto ficticio exclusivo de pruebas.
+    vi.stubEnv('AUTH_SECRET', 'a'.repeat(32));
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('lista las cooperativas activas disponibles', async () => {
     const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
 
