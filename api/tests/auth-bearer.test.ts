@@ -142,4 +142,14 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       expect(detalle.status).toBe(403);
     });
   });
+
+  it('permite Authorization en preflight y retira cabeceras antiguas de CORS', async () => {
+    await conAplicacion(async (app) => {
+      const res = await request(app).options('/ventas')
+        .set('Origin', 'http://localhost:5173')
+        .set('Access-Control-Request-Headers', 'Authorization');
+      expect(res.status).toBe(204);
+      expect(res.headers['access-control-allow-headers']).toBe('Content-Type, Authorization');
+    });
+  });
 });
