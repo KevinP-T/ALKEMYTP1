@@ -1,7 +1,37 @@
 import request from 'supertest';
+import type { Express } from 'express';
 import { describe, expect, it } from 'vitest';
 import { crearAppConSqlite } from '../src/app.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
+import { configurarAuthPruebas, crearToken, usuariosPrueba } from './helpers/auth.js';
+
+configurarAuthPruebas();
+
+interface RutaProtegida {
+  metodo: 'get' | 'post' | 'patch' | 'delete';
+  ruta: string;
+  cuerpo?: Record<string, unknown>;
+}
+
+const rutasProtegidas: RutaProtegida[] = [
+  { metodo: 'get', ruta: '/productos/gestion' },
+  { metodo: 'post', ruta: '/productos', cuerpo: { nombre: 'Producto de prueba', precio: 100, stock: 1 } },
+  { metodo: 'patch', ruta: '/productos/prod-1', cuerpo: { stock: 1 } },
+  { metodo: 'delete', ruta: '/productos/prod-1' },
+  { metodo: 'get', ruta: '/pedidos' },
+  { metodo: 'get', ruta: '/pedidos/pedido-inexistente' },
+  { metodo: 'patch', ruta: '/pedidos/pedido-inexistente/estado', cuerpo: { estado: 'preparado' } },
+  { metodo: 'get', ruta: '/ventas' },
+];
+
+async function conAplicacion(verificar: (app: Express) => Promise<void>): Promise<void> {
+  const db = crearBaseDatos(':memory:', true);
+  try {
+    await verificar(crearAppConSqlite(db));
+  } finally {
+    db.close();
+  }
+}
 
 describe('Autenticación Bearer en rutas protegidas', () => {
   it('rechaza cabeceras de identidad sin token para consultar ventas', async () => {
@@ -18,5 +48,30 @@ describe('Autenticación Bearer en rutas protegidas', () => {
     } finally {
       db.close();
     }
+  });
+
+  it.each(rutasProtegidas)('rechaza cabeceras inventadas en $metodo $ruta', async ({ metodo, ruta, cuerpo }) => {
+    await conAplicacion(async (app) => {
+      const solicitud = request(app)[metodo](ruta)
+        .set('x-usuario-rol', 'cooperativa')
+        .set('x-usuario-email', 'ana@example.com')
+        .set('x-cooperativa-id', 'coop-1');
+      const res = await (cuerpo ? solicitud.send(cuerpo) : solicitud);
+      expect(res.status).toBe(401);
+      expect(res.body.error.codigo).toBe('NO_AUTENTICADO');
+    });
+  });
+
+  it('usa la identidad del JWT e ignora cabeceras contradictorias', async () => {
+    await conAplicacion(async (app) => {
+      const token = await crearToken(usuariosPrueba.cooperativa1);
+      const res = await request(app).get('/ventas')
+        .set('Authorization', `bEaReR   ${token}`)
+        .set('x-usuario-rol', 'comprador')
+        .set('x-usuario-email', 'intruso@example.com')
+        .set('x-cooperativa-id', 'coop-2');
+      expect(res.status).toBe(200);
+      expect(res.body.cooperativaId).toBe('coop-1');
+    });
   });
 });
