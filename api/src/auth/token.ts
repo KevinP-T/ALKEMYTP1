@@ -1,4 +1,4 @@
-import { SignJWT } from 'jose';
+import { errors, jwtVerify, SignJWT } from 'jose';
 import { AppError } from '../errors/app-error.js';
 import type { UsuarioSesion } from '../types/auth.types.js';
 
@@ -66,4 +66,38 @@ export async function firmarToken(
     .setIssuedAt(ahora)
     .setExpirationTime(ahora + duracionSegundos)
     .sign(secreto);
+}
+
+export async function verificarToken(token: string): Promise<UsuarioSesion> {
+  const secreto = obtenerSecreto();
+  try {
+    const { payload } = await jwtVerify(token, secreto, {
+      algorithms: ['HS256'],
+      typ: 'JWT',
+      requiredClaims: ['iat', 'exp'],
+    });
+
+    if (
+      !esUsuarioSesion(payload) ||
+      typeof payload.iat !== 'number' ||
+      typeof payload.exp !== 'number' ||
+      !Number.isSafeInteger(payload.iat) ||
+      !Number.isSafeInteger(payload.exp) ||
+      payload.iat < 0 ||
+      payload.iat > Math.floor(Date.now() / 1000) ||
+      payload.exp <= payload.iat
+    ) {
+      throw new AppError(401, 'TOKEN_INVALIDO', 'El token es inválido.');
+    }
+
+    return datosUsuario(payload);
+  } catch (error) {
+    if (error instanceof errors.JWTExpired) {
+      throw new AppError(401, 'TOKEN_EXPIRADO', 'El token ha vencido.');
+    }
+    if (error instanceof errors.JOSEError) {
+      throw new AppError(401, 'TOKEN_INVALIDO', 'El token es inválido.');
+    }
+    throw error;
+  }
 }
