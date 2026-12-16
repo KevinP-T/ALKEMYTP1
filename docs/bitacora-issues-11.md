@@ -71,3 +71,12 @@
 - Decisión: 🟢 aceptado
 - Por qué: Cumplir la granularidad también en token.test.ts, según la observación previa del usuario.
 - Cómo lo verificamos: Propuesta validada por el usuario; ejecución y comparación final pendientes.
+
+## 2026-12-16 · Aceptación de la revisión de cambios (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): El usuario revisó los cambios y los acepta porque se implementaron la firma y verificación JWT usando jose.
+- Qué propuso la IA: Entregar el módulo de tokens con jose y commits granulares, conservando login y middleware sin integración. El conteo correcto es 37 pruebas de tokens; las menciones anteriores de 43 fueron incorrectas.
+- Decisión: 🟢 aceptado
+- Por qué: Ya se implementaron la firma y su verificación con JWT usando jose.
+- Cómo lo verificamos: Revisión de los cambios locales por el usuario (paso 5). npm run check pasó con 65 pruebas de API; contenido final conservado tras dividir commits. Verificación del usuario del paso 6 pendiente de confirmación.
