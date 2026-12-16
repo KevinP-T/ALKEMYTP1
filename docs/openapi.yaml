@@ -145,6 +145,8 @@ paths:
   /productos/{id}:
     patch:
       summary: Actualiza nombre, precio, stock o descuento de un producto propio (RF2)
+      security:
+        - BearerAuth: []
       parameters:
         - name: id
           in: path
