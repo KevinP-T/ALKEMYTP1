@@ -82,4 +82,13 @@ describe('Carga del entorno en comandos de arranque', () => {
   it.each(comandos)('%s carga el .env de la raíz antes del código de la API', async (comando) => {
     await comprobarArranque(comando, { archivo: claveArchivo, esperado: claveArchivo });
   }, 10_000);
+
+  it.each(comandos)('%s respeta las variables ya definidas en el entorno', async (comando) => {
+    const claveEntorno = 'ficticio-entorno-'.repeat(3);
+    await comprobarArranque(comando, {
+      archivo: claveArchivo,
+      entorno: claveEntorno,
+      esperado: claveEntorno,
+    });
+  }, 10_000);
 });
