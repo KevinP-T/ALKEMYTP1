@@ -123,4 +123,23 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       });
     },
   );
+
+  it('limita una cooperativa a sus pedidos aunque su email coincida con el comprador', async () => {
+    await conAplicacion(async (app) => {
+      const creado = await request(app).post('/pedidos').send({
+        cooperativaId: 'coop-1',
+        compradorNombre: 'Ana Quispe',
+        compradorEmail: 'ana@example.com',
+        items: [{ productoId: 'prod-1', cantidad: 1 }],
+      });
+      expect(creado.status).toBe(201);
+      const token = await crearToken({ ...usuariosPrueba.cooperativa2, email: 'ana@example.com' });
+      const listado = await request(app).get('/pedidos').set('Authorization', `Bearer ${token}`);
+      expect(listado.status).toBe(200);
+      expect(listado.body.pedidos).toEqual([]);
+      const detalle = await request(app).get(`/pedidos/${creado.body.id}`)
+        .set('Authorization', `Bearer ${token}`);
+      expect(detalle.status).toBe(403);
+    });
+  });
 });
