@@ -1,5 +1,6 @@
 import request from 'supertest';
 import type { Express } from 'express';
+import { SignJWT } from 'jose';
 import { describe, expect, it } from 'vitest';
 import { crearAppConSqlite } from '../src/app.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
@@ -150,6 +151,20 @@ describe('Autenticación Bearer en rutas protegidas', () => {
         .set('Access-Control-Request-Headers', 'Authorization');
       expect(res.status).toBe(204);
       expect(res.headers['access-control-allow-headers']).toBe('Content-Type, Authorization');
+    });
+  });
+
+  it('rechaza un token con firma válida pero vencido', async () => {
+    await conAplicacion(async (app) => {
+      const ahora = Math.floor(Date.now() / 1000);
+      const token = await new SignJWT({ ...usuariosPrueba.cooperativa1 })
+        .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+        .setIssuedAt(ahora - 120)
+        .setExpirationTime(ahora - 60)
+        .sign(new TextEncoder().encode(process.env.AUTH_SECRET));
+      const res = await request(app).get('/ventas').set('Authorization', `Bearer ${token}`);
+      expect(res.status).toBe(401);
+      expect(res.body.error.codigo).toBe('TOKEN_EXPIRADO');
     });
   });
 });
