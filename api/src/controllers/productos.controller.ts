@@ -83,9 +83,9 @@ export function crearProductosController(
       }
     },
 
-    eliminar(req: Request, res: Response, next: NextFunction): void {
+    async eliminar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const cooperativaId = requerirCooperativa(extraerSolicitante(req));
+        const cooperativaId = requerirCooperativa(await extraerSolicitante(req));
         const id = validarProductoId(req.params.id);
         if (!gestionRepo) {
           throw new Error('Repositorio de gestión de productos no configurado.');
