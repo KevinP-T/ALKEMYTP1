@@ -169,6 +169,8 @@ paths:
           description: Producto no encontrado
     delete:
       summary: Da de baja lógica un producto propio (RF2)
+      security:
+        - BearerAuth: []
       parameters:
         - name: id
           in: path
