@@ -47,3 +47,18 @@
 - Decisión: 🟢 aceptado
 - Por qué: Corregir el incumplimiento de la regla de commits granulares señalado por el usuario en token.ts.
 - Cómo lo verificamos: Revisión de la propuesta por el usuario; comparación del árbol final pendiente.
+
+## 2026-12-16 · Revisión de granularidad de token.test.ts (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): También hay que granularizar token.test.ts.
+- Qué propuso la IA: Separar firma y verificación en token.ts, manteniendo las pruebas de token.test.ts en un único commit.
+- Decisión: 🟡 ajustado
+- Por qué: El usuario señala que también hay que granularizar token.test.ts.
+- Cómo lo verificamos: Revisión del commit a066b3f; agrupa pruebas de identidad, vencimiento, integridad, formato, datos y configuración.
+
+## 2026-12-16 · Petición pendiente: granularidad de token.test.ts (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Dividir las pruebas de token.test.ts en commits granulares.
+- Qué propuso la IA: Pendiente de propuesta.
