@@ -1,7 +1,10 @@
+import { configurarAuthPruebas, crearToken, usuariosPrueba } from './helpers/auth.js';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { crearAppConSqlite } from '../src/app.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
+
+configurarAuthPruebas();
 
 describe('RF5 · Panel de ventas por producto y por mes (GET /ventas)', () => {
   it('bloquea la consulta de ventas de otra cooperativa (403)', async () => {
@@ -9,8 +12,7 @@ describe('RF5 · Panel de ventas por producto y por mes (GET /ventas)', () => {
 
     const res = await request(app)
       .get('/ventas?cooperativaId=coop-1')
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-2');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa2)}`);
 
     expect(res.status).toBe(403);
   });
