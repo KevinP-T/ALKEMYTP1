@@ -80,3 +80,12 @@
 - Decisión: 🟢 aceptado
 - Por qué: Ya se implementaron la firma y su verificación con JWT usando jose.
 - Cómo lo verificamos: Revisión de los cambios locales por el usuario (paso 5). npm run check pasó con 65 pruebas de API; contenido final conservado tras dividir commits. Verificación del usuario del paso 6 pendiente de confirmación.
+
+## 2026-12-16 · Validación del resultado y autorización de push (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Ya lo validé y autorizo el push.
+- Qué propuso la IA: Publicar la rama de la issue #11 con el módulo JWT, pruebas y bitácora; apertura de PR pendiente de autorización.
+- Decisión: 🟢 aceptado
+- Por qué: El usuario confirma la validación del resultado; previamente indicó que se implementaron la firma y verificación JWT con jose.
+- Cómo lo verificamos: Validación del resultado confirmada por el usuario (paso 6), sin detalle de método adicional. npm run check pasó con 65 pruebas de API.
