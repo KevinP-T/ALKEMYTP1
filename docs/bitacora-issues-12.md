@@ -32,3 +32,12 @@
 - Decisión: 🟢 aceptado
 - Por qué: El usuario solicita cargar AUTH_SECRET desde .env para no tener que exportarlo manualmente al iniciar la API.
 - Cómo lo verificamos: Alcance y ruta ALKEMYTP1/.env confirmados por el usuario; verificación de implementación pendiente.
+
+## 2026-12-16 · Validación final y autorización de publicación (#12)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Sí, confirmá, enviá el push y creá la PR.
+- Qué propuso la IA: Publicar la rama de #12 y abrir una PR hacia desarrollo con emisión JWT en login, carga del .env raíz, pruebas y documentación.
+- Decisión: 🟢 aceptado
+- Por qué: El usuario confirma que el login devuelve el JWT esperado y autoriza publicar la entrega validada.
+- Cómo lo verificamos: Prueba manual aportada por el usuario: POST /auth/login de comprador respondió HTTP 200 con usuario y token. npm run check pasó con 79 pruebas; OpenAPI fue leído y se comprobaron las respuestas 200/500. La edición local de .env.example queda fuera de la entrega.
