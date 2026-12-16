@@ -9,6 +9,7 @@ import { crearFetchMock, renderAppEnRuta } from './helpers/renderApp.js';
 
 const usuarioCoop = {
   rol: 'cooperativa' as const,
+  token: 'token-ficticio',
   email: 'quebrada@feria.local',
   nombre: 'Manos de la Quebrada',
   cooperativaId: 'coop-1',
@@ -16,6 +17,7 @@ const usuarioCoop = {
 
 const usuarioComprador = {
   rol: 'comprador' as const,
+  token: 'token-ficticio',
   email: 'ana@example.com',
   nombre: 'Ana Quispe',
 };
