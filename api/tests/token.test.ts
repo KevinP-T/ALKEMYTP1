@@ -94,4 +94,31 @@ describe('Módulo de tokens JWT', () => {
     await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
   });
 
+  it.each([
+    { rol: 'admin' },
+    { email: 'invalido' },
+    { nombre: '' },
+    { cooperativaId: 42 },
+    { rol: 'cooperativa' },
+    { rol: 'cooperativa', cooperativaId: '' },
+    { exp: undefined },
+    { iat: undefined },
+    { exp: 'mañana' },
+    { iat: -1 },
+    { iat: 1.5 },
+    { exp: 2_000_000_000.5 },
+  ])('rechaza datos o fechas inválidos: %j', async (cambios) => {
+    const token = await tokenConDatos({
+      ...comprador, iat: segundosActuales(), exp: segundosActuales() + 3600, ...cambios,
+    });
+    await expect(verificarToken(token)).rejects.toMatchObject({ status: 401, codigo: 'TOKEN_INVALIDO' });
+  });
+
+  it('rechaza una fecha de emisión futura', async () => {
+    const token = await tokenConDatos({
+      ...comprador, iat: segundosActuales() + 60, exp: segundosActuales() + 3600,
+    });
+    await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
+  });
+
 });
