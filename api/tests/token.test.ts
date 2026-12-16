@@ -33,4 +33,18 @@ describe('Módulo de tokens JWT', () => {
     await expect(verificarToken(token)).resolves.toEqual(usuario);
   });
 
+  it('vence exactamente una hora después de su emisión por defecto', async () => {
+    const token = await firmarToken(comprador);
+    vi.setSystemTime(Date.now() + 3_599_000);
+    await expect(verificarToken(token)).resolves.toEqual(comprador);
+    vi.setSystemTime(Date.now() + 1_000);
+    await expect(verificarToken(token)).rejects.toMatchObject({ status: 401, codigo: 'TOKEN_EXPIRADO' });
+  });
+
+  it('respeta una duración personalizada', async () => {
+    const token = await firmarToken(comprador, 30);
+    vi.setSystemTime(Date.now() + 30_000);
+    await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_EXPIRADO' });
+  });
+
 });
