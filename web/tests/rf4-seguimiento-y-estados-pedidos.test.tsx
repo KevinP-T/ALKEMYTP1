@@ -15,6 +15,7 @@ describe('RF4 · Seguimiento y avance de estado de pedidos', () => {
 
     renderAppEnRuta('/comprador/catalogo/coop-1', {
       rol: 'comprador',
+      token: 'token-ficticio',
       email: 'ana@example.com',
       nombre: 'Ana Quispe',
     });
@@ -31,6 +32,7 @@ describe('RF4 · Seguimiento y avance de estado de pedidos', () => {
 
     renderAppEnRuta('/cooperativa/coop-1/productos', {
       rol: 'cooperativa',
+      token: 'token-ficticio',
       email: 'quebrada@feria.local',
       nombre: 'Manos de la Quebrada',
       cooperativaId: 'coop-1',
@@ -80,6 +82,7 @@ describe('RF4 · Seguimiento y avance de estado de pedidos', () => {
         <GestionPedidos
           usuario={{
             rol: 'cooperativa',
+            token: 'token-ficticio',
             email: 'quebrada@feria.local',
             nombre: 'Manos de la Quebrada',
             cooperativaId: 'coop-1',
