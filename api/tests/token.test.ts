@@ -121,4 +121,21 @@ describe('Módulo de tokens JWT', () => {
     await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
   });
 
+  it.each([undefined, '', '   '])('rechaza la configuración ausente o vacía %j', async (secreto) => {
+    vi.stubEnv('AUTH_SECRET', secreto);
+    await expect(firmarToken(comprador)).rejects.toMatchObject({ status: 500, codigo: 'AUTH_SECRET_NO_CONFIGURADO' });
+    await expect(verificarToken('token')).rejects.toMatchObject({ status: 500, codigo: 'AUTH_SECRET_NO_CONFIGURADO' });
+  });
+
+  it('rechaza secretos de menos de 32 bytes', async () => {
+    vi.stubEnv('AUTH_SECRET', 'a'.repeat(31));
+    await expect(firmarToken(comprador)).rejects.toMatchObject({ status: 500, codigo: 'AUTH_SECRET_INVALIDO' });
+    await expect(verificarToken('token')).rejects.toMatchObject({ status: 500, codigo: 'AUTH_SECRET_INVALIDO' });
+  });
+
+  it('admite un secreto de exactamente 32 bytes', async () => {
+    vi.stubEnv('AUTH_SECRET', 'a'.repeat(32));
+    await expect(verificarToken(await firmarToken(comprador))).resolves.toEqual(comprador);
+  });
+
 });
