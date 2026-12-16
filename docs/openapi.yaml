@@ -92,10 +92,6 @@ paths:
       summary: Crea un producto en la cooperativa autenticada (RF2)
       security:
         - BearerAuth: []
-      parameters:
-        - $ref: '#/components/parameters/HeaderRol'
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       requestBody:
         required: true
         content:
@@ -130,10 +126,6 @@ paths:
       summary: Lista todos los productos activos de la cooperativa autenticada (RF2)
       security:
         - BearerAuth: []
-      parameters:
-        - $ref: '#/components/parameters/HeaderRol'
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Listado de productos de la cooperativa
@@ -153,9 +145,6 @@ paths:
           required: true
           schema:
             type: string
-        - $ref: '#/components/parameters/HeaderRol'
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Producto actualizado
@@ -177,9 +166,6 @@ paths:
           required: true
           schema:
             type: string
-        - $ref: '#/components/parameters/HeaderRol'
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Producto desactivado
@@ -195,9 +181,6 @@ paths:
       summary: Lista los pedidos propios del comprador o de la cooperativa autenticada (RF4)
       security:
         - BearerAuth: []
-      parameters:
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Lista de pedidos filtrada por pertenencia
@@ -238,8 +221,6 @@ paths:
           required: true
           schema:
             type: string
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Detalle del pedido autorizado
@@ -265,8 +246,6 @@ paths:
           required: true
           schema:
             type: string
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       requestBody:
         required: true
         content:
@@ -303,9 +282,6 @@ paths:
           required: false
           schema:
             type: string
-        - $ref: '#/components/parameters/HeaderRol'
-        - $ref: '#/components/parameters/HeaderEmail'
-        - $ref: '#/components/parameters/HeaderCooperativaId'
       responses:
         '200':
           description: Resumen de ventas por producto y por mes
@@ -320,26 +296,6 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-  parameters:
-    HeaderRol:
-      name: x-usuario-rol
-      in: header
-      required: false
-      schema:
-        type: string
-        enum: [cooperativa, comprador]
-    HeaderEmail:
-      name: x-usuario-email
-      in: header
-      required: false
-      schema:
-        type: string
-    HeaderCooperativaId:
-      name: x-cooperativa-id
-      in: header
-      required: false
-      schema:
-        type: string
   schemas:
     ProductoCatalogo:
       type: object
