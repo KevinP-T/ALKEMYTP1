@@ -32,10 +32,15 @@ feria-andina/
    git clone https://github.com/KevinP-T/ALKEMYTP1.git
    cd ALKEMYTP1
    ```
-2. Copiar el archivo de variables de entorno de ejemplo (opcional; nunca subir `.env` ni `*.db`):
+2. Configurar `AUTH_SECRET` para firmar los tokens del login. Si no se define en el entorno del proceso, copiar la plantilla a `.env` en la raíz (nunca subir `.env` ni `*.db`):
    ```bash
    cp .env.example .env
    ```
+   Reemplazar `EJEMPLO_NO_USAR` en ese `.env` por una clave aleatoria de al menos 32 bytes. Para generar una clave de 32 bytes representada en hexadecimal:
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+   ```
+   Los comandos `npm run dev` y `npm start` de la API cargan el `.env` de la raíz (`../.env` desde `api/`). Las variables ya definidas en el entorno tienen prioridad. Reiniciar la API después de cambiar el archivo. `.env.example` es una plantilla y no se carga directamente.
 3. Instalar dependencias en `api/` y `web/` (no hay `package.json` en la raíz):
    ```bash
    cd api && npm ci
