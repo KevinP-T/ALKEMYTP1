@@ -68,11 +68,30 @@ describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
       .send({ rol: 'cooperativa', email: 'inexistente@feria.local' });
     expect(noExiste.status).toBe(404);
     expect(noExiste.body.error.codigo).toBe('COOPERATIVA_NO_ENCONTRADA');
+    expect(noExiste.body).not.toHaveProperty('token');
 
     const rolInvalido = await request(app)
       .post('/auth/login')
       .send({ rol: 'admin', email: 'ana@example.com' });
     expect(rolInvalido.status).toBe(400);
     expect(rolInvalido.body.error.codigo).toBe('ROL_INVALIDO');
+    expect(rolInvalido.body).not.toHaveProperty('token');
+  });
+
+  it.each([
+    { rol: 'comprador', email: 'invalido', nombre: 'Ana Quispe' },
+    { rol: 'comprador', email: 'ana@example.com', nombre: 'A' },
+    { rol: 'cooperativa' },
+  ])('no entrega token con datos de login inválidos: %j', async (datos) => {
+    const db = crearBaseDatos(':memory:', true);
+    try {
+      const res = await request(crearAppConSqlite(db)).post('/auth/login').send(datos);
+
+      expect(res.status).toBe(400);
+      expect(res.body.error.codigo).toBe('DATOS_INVALIDOS');
+      expect(res.body).not.toHaveProperty('token');
+    } finally {
+      db.close();
+    }
   });
 });
