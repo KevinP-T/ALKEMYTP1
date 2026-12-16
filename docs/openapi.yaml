@@ -230,6 +230,8 @@ paths:
   /pedidos/{id}:
     get:
       summary: Consulta un pedido validando pertenencia del solicitante (OWASP A01)
+      security:
+        - BearerAuth: []
       parameters:
         - name: id
           in: path
