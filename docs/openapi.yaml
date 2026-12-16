@@ -257,6 +257,8 @@ paths:
   /pedidos/{id}/estado:
     patch:
       summary: Avanza el estado del pedido recibido -> preparado -> entregado (RF4)
+      security:
+        - BearerAuth: []
       parameters:
         - name: id
           in: path
