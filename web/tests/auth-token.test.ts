@@ -1,10 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { iniciarSesion } from '../src/auth/authSlice.js';
+import { cerrarSesion, iniciarSesion } from '../src/auth/authSlice.js';
 import { crearStore } from '../src/store/store.js';
 
 afterEach(() => vi.restoreAllMocks());
 
 describe('Sesión JWT', () => {
+  it('elimina el usuario y su token al cerrar sesión', () => {
+    const store = crearStore();
+    const usuario = {
+      rol: 'comprador' as const, email: 'ana@example.com', nombre: 'Ana', token: 'jwt-ficticio',
+    };
+    store.dispatch(iniciarSesion.fulfilled(usuario, 'login', usuario));
+
+    store.dispatch(cerrarSesion());
+
+    expect(store.getState().auth.usuario).toBeNull();
+  });
+
   it('conserva en Redux el token emitido junto al usuario', async () => {
     const usuario = { rol: 'comprador' as const, email: 'ana@example.com', nombre: 'Ana' };
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(
