@@ -5,6 +5,7 @@ export interface UsuarioSesion {
   email: string;
   nombre: string;
   cooperativaId?: string;
+  token: string;
 }
 
 interface ErrorApiBody {
