@@ -128,6 +128,8 @@ paths:
   /productos/gestion:
     get:
       summary: Lista todos los productos activos de la cooperativa autenticada (RF2)
+      security:
+        - BearerAuth: []
       parameters:
         - $ref: '#/components/parameters/HeaderRol'
         - $ref: '#/components/parameters/HeaderEmail'
