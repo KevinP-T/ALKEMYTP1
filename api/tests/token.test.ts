@@ -75,6 +75,10 @@ describe('Módulo de tokens JWT', () => {
     await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
   });
 
+  it.each(['', 'invalido', 'a.b.c', 'a.b.c.d'])('rechaza el formato inválido %j', async (token) => {
+    await expect(verificarToken(token)).rejects.toMatchObject({ status: 401, codigo: 'TOKEN_INVALIDO' });
+  });
+
   it('rechaza tokens sin firma con alg none', async () => {
     const cabecera = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
     const datos = Buffer.from(JSON.stringify({
