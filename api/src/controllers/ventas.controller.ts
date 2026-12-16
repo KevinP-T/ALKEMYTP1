@@ -9,9 +9,9 @@ import { obtenerResumenVentas, type ResumenVentasResponse } from '../repositorie
  */
 export function crearVentasController(db: DatabaseSync) {
   return {
-    obtenerResumen(req: Request, res: Response<ResumenVentasResponse>, next: NextFunction): void {
+    async obtenerResumen(req: Request, res: Response<ResumenVentasResponse>, next: NextFunction): Promise<void> {
       try {
-        const cooperativaId = requerirCooperativa(extraerSolicitante(req));
+        const cooperativaId = requerirCooperativa(await extraerSolicitante(req));
         const queryCoop = typeof req.query.cooperativaId === 'string' ? req.query.cooperativaId.trim() : '';
 
         if (queryCoop && queryCoop !== cooperativaId) {
