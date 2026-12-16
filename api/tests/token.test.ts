@@ -1,3 +1,4 @@
+import { SignJWT } from 'jose';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { firmarToken, verificarToken } from '../src/auth/token.js';
 import type { UsuarioSesion } from '../src/types/auth.types.js';
@@ -15,6 +16,16 @@ const cooperativa: UsuarioSesion = {
   nombre: 'Manos de la Quebrada',
   cooperativaId: 'coop-1',
 };
+
+function segundosActuales(): number {
+  return Math.floor(Date.now() / 1000);
+}
+
+async function tokenConDatos(datos: Record<string, unknown>, algoritmo = 'HS256'): Promise<string> {
+  return new SignJWT(datos)
+    .setProtectedHeader({ alg: algoritmo, typ: 'JWT' })
+    .sign(new TextEncoder().encode(secretoPruebas));
+}
 
 describe('Módulo de tokens JWT', () => {
   beforeEach(() => {
@@ -45,6 +56,38 @@ describe('Módulo de tokens JWT', () => {
     const token = await firmarToken(comprador, 30);
     vi.setSystemTime(Date.now() + 30_000);
     await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_EXPIRADO' });
+  });
+
+  it('rechaza un payload alterado conservando la firma original', async () => {
+    const token = await firmarToken(comprador);
+    const [cabecera, , firma] = token.split('.');
+    const datosAlterados = Buffer.from(JSON.stringify({
+      ...cooperativa, iat: segundosActuales(), exp: segundosActuales() + 3600,
+    })).toString('base64url');
+    await expect(verificarToken(`${cabecera}.${datosAlterados}.${firma}`)).rejects.toMatchObject({
+      status: 401, codigo: 'TOKEN_INVALIDO',
+    });
+  });
+
+  it('rechaza una firma generada con otro secreto', async () => {
+    const token = await firmarToken(comprador);
+    vi.stubEnv('AUTH_SECRET', 'b'.repeat(64));
+    await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
+  });
+
+  it('rechaza tokens sin firma con alg none', async () => {
+    const cabecera = Buffer.from(JSON.stringify({ alg: 'none', typ: 'JWT' })).toString('base64url');
+    const datos = Buffer.from(JSON.stringify({
+      ...comprador, iat: segundosActuales(), exp: segundosActuales() + 3600,
+    })).toString('base64url');
+    await expect(verificarToken(`${cabecera}.${datos}.`)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
+  });
+
+  it('rechaza algoritmos distintos de HS256 aunque la firma sea válida', async () => {
+    const token = await tokenConDatos({
+      ...comprador, iat: segundosActuales(), exp: segundosActuales() + 3600,
+    }, 'HS384');
+    await expect(verificarToken(token)).rejects.toMatchObject({ codigo: 'TOKEN_INVALIDO' });
   });
 
 });
