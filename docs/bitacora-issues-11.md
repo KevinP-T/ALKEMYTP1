@@ -62,3 +62,12 @@
 - Herramienta: Codex
 - Prompt (resumido o link a la skill): Dividir las pruebas de token.test.ts en commits granulares.
 - Qué propuso la IA: Pendiente de propuesta.
+
+## 2026-12-16 · Aprobación de granularidad de pruebas (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Aprobado.
+- Qué propuso la IA: Dividir token.test.ts en siete commits por identidad, vencimiento, firma y algoritmos, formato, datos y fechas, configuración y entradas de firma; conservar las 43 pruebas.
+- Decisión: 🟢 aceptado
+- Por qué: Cumplir la granularidad también en token.test.ts, según la observación previa del usuario.
+- Cómo lo verificamos: Propuesta validada por el usuario; ejecución y comparación final pendientes.
