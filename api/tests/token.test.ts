@@ -138,4 +138,13 @@ describe('Módulo de tokens JWT', () => {
     await expect(verificarToken(await firmarToken(comprador))).resolves.toEqual(comprador);
   });
 
+  it.each([0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER])('rechaza la duración inválida %s', async (duracion) => {
+    await expect(firmarToken(comprador, duracion)).rejects.toMatchObject({ status: 400, codigo: 'DURACION_INVALIDA' });
+  });
+
+  it('rechaza datos inválidos antes de firmarlos', async () => {
+    await expect(firmarToken({ ...comprador, email: '' })).rejects.toMatchObject({
+      status: 400, codigo: 'USUARIO_INVALIDO',
+    });
+  });
 });
