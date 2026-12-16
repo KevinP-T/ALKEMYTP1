@@ -39,11 +39,10 @@ export function crearPedidosController(repo: PedidosRepository) {
       }
     },
 
-    obtenerPorId(req: Request, res: Response, next: NextFunction): void {
+    async obtenerPorId(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
         const id = validarPedidoId(req.params.id);
-        const usuarioEmail = req.header('x-usuario-email');
-        const cooperativaId = req.header('x-cooperativa-id');
+        const { email: usuarioEmail, cooperativaId } = await extraerSolicitante(req);
         const pedido = obtenerPedidoPorId(repo, id, { usuarioEmail, cooperativaId });
         res.status(200).json(pedido);
       } catch (err) {
