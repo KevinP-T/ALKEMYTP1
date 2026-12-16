@@ -8,3 +8,18 @@
 - Decisión: 🟢 aceptado
 - Por qué: Al usuario le parece correcta la propuesta.
 - Cómo lo verificamos: Revisión de la propuesta por el usuario; implementación y verificación pendientes. Issue asignada a H00d3dBunNy y rama feat/12-login-devuelve-token vinculada desde desarrollo.
+
+## 2026-12-16 · Ajuste de carga de entorno al iniciar API (#12)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): El login responde AUTH_SECRET_NO_CONFIGURADO; el usuario pregunta por qué no se carga el archivo .env.
+- Qué propuso la IA: Emitir JWT en login leyendo AUTH_SECRET del entorno, con export manual para la prueba local.
+- Decisión: 🟡 ajustado
+- Por qué: El usuario señala que el arranque no carga AUTH_SECRET desde .env y solicita que se cargue.
+- Cómo lo verificamos: Respuesta HTTP 500 aportada por el usuario y revisión de scripts dev/start, que ejecutan tsx sin carga de .env.
+
+## 2026-12-16 · Petición pendiente: cargar .env en arranque (#12)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Cargar la configuración desde .env al iniciar la API.
+- Qué propuso la IA: Pendiente de propuesta.
