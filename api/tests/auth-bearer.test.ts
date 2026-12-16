@@ -83,4 +83,14 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       expect(res.body.error.codigo).toBe('NO_AUTENTICADO');
     });
   });
+
+  it.each(['Basic abc', 'Bearer', 'Bearer ', 'Bearer token extra', 'Bearer invalido', 'Bearer a.b.c'])(
+    'rechaza Authorization malformado: %j', async (autorizacion) => {
+      await conAplicacion(async (app) => {
+        const res = await request(app).get('/ventas').set('Authorization', autorizacion);
+        expect(res.status).toBe(401);
+        expect(res.body.error.codigo).toBe('TOKEN_INVALIDO');
+      });
+    },
+  );
 });
