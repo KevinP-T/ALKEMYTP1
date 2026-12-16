@@ -193,6 +193,8 @@ paths:
   /pedidos:
     get:
       summary: Lista los pedidos propios del comprador o de la cooperativa autenticada (RF4)
+      security:
+        - BearerAuth: []
       parameters:
         - $ref: '#/components/parameters/HeaderEmail'
         - $ref: '#/components/parameters/HeaderCooperativaId'
