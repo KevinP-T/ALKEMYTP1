@@ -90,6 +90,8 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
     post:
       summary: Crea un producto en la cooperativa autenticada (RF2)
+      security:
+        - BearerAuth: []
       parameters:
         - $ref: '#/components/parameters/HeaderRol'
         - $ref: '#/components/parameters/HeaderEmail'
