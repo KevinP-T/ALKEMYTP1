@@ -38,3 +38,12 @@
 - Herramienta: Codex
 - Prompt (resumido o link a la skill): Corregir la granularidad de los commits de token.ts.
 - Qué propuso la IA: Pendiente de propuesta.
+
+## 2026-12-16 · Aprobación de la división de token.ts (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Me parece bien la propuesta de dividir el commit de token.ts.
+- Qué propuso la IA: Separar firmarToken con sus auxiliares necesarios y verificarToken en dos commits locales, preservando el código final, pruebas y bitácora.
+- Decisión: 🟢 aceptado
+- Por qué: Corregir el incumplimiento de la regla de commits granulares señalado por el usuario en token.ts.
+- Cómo lo verificamos: Revisión de la propuesta por el usuario; comparación del árbol final pendiente.
