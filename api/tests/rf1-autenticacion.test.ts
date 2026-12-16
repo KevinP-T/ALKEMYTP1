@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { crearAppConSqlite } from '../src/app.js';
+import { verificarToken } from '../src/auth/token.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
 
 describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
@@ -36,6 +37,9 @@ describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
       nombre: 'Manos de la Quebrada',
       cooperativaId: 'coop-1',
     });
+    const token: unknown = res.body.token;
+    if (typeof token !== 'string') throw new Error('El login debe devolver un token JWT.');
+    await expect(verificarToken(token)).resolves.toEqual(res.body.usuario);
   });
 
   it('autentica un comprador con email y nombre', async () => {
