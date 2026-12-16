@@ -89,3 +89,12 @@
 - Decisión: 🟢 aceptado
 - Por qué: El usuario confirma la validación del resultado; previamente indicó que se implementaron la firma y verificación JWT con jose.
 - Cómo lo verificamos: Validación del resultado confirmada por el usuario (paso 6), sin detalle de método adicional. npm run check pasó con 65 pruebas de API.
+
+## 2026-12-16 · Autorización de apertura de PR (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Abrí la PR.
+- Qué propuso la IA: Abrir la PR hacia desarrollo con el módulo JWT con jose, 37 pruebas de tokens, resultados de verificación y alcance de la integración posterior.
+- Decisión: 🟢 aceptado
+- Por qué: El usuario autoriza publicar la entrega ya validada; el motivo previamente confirmado es que se implementaron la firma y verificación JWT con jose.
+- Cómo lo verificamos: PR #22 creada mediante gh hacia desarrollo: https://github.com/KevinP-T/ALKEMYTP1/pull/22. La fusión queda a cargo de una persona.
