@@ -64,7 +64,7 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
     render(
       <Provider store={store}>
         <CarritoPanel
-          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' }}
+          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe', token: 'token-ficticio'  }}
           cooperativaSeleccionada="coop-1"
         />
       </Provider>,
@@ -95,7 +95,7 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
     render(
       <Provider store={store}>
         <CarritoPanel
-          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' }}
+          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe', token: 'token-ficticio'  }}
           cooperativaSeleccionada="coop-1"
         />
       </Provider>,
@@ -127,7 +127,7 @@ describe('RF3 · CarritoPanel y confirmación de pedido', () => {
     render(
       <Provider store={store}>
         <CarritoPanel
-          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe' }}
+          usuario={{ rol: 'comprador', email: 'ana@example.com', nombre: 'Ana Quispe', token: 'token-ficticio'  }}
           cooperativaSeleccionada="coop-1"
         />
       </Provider>,
