@@ -21,7 +21,8 @@ export function crearPedidosController(repo: PedidosRepository) {
   return {
     async listar(req: Request, res: Response, next: NextFunction): Promise<void> {
       try {
-        const { email: usuarioEmail, cooperativaId } = await extraerSolicitante(req);
+        const { rol, email, cooperativaId } = await extraerSolicitante(req);
+        const usuarioEmail = rol === 'comprador' ? email : undefined;
         const pedidos = listarPedidos(repo, { usuarioEmail, cooperativaId });
         res.status(200).json({ pedidos });
       } catch (err) {
