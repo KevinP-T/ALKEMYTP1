@@ -23,3 +23,12 @@
 - Herramienta: Codex
 - Prompt (resumido o link a la skill): Cargar la configuración desde .env al iniciar la API.
 - Qué propuso la IA: Pendiente de propuesta.
+
+## 2026-12-16 · Aprobación de carga del .env raíz (#12)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Dale, procedé, después de aclarar la ubicación de .env y el papel de .env.example.
+- Qué propuso la IA: Cargar el .env de la raíz desde dev/start usando la opción nativa de Node, respetar el entorno existente, añadir regresión y actualizar las instrucciones, sin dependencias nuevas.
+- Decisión: 🟢 aceptado
+- Por qué: El usuario solicita cargar AUTH_SECRET desde .env para no tener que exportarlo manualmente al iniciar la API.
+- Cómo lo verificamos: Alcance y ruta ALKEMYTP1/.env confirmados por el usuario; verificación de implementación pendiente.
