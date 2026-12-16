@@ -43,6 +43,7 @@ describe('RF1 · Login por rol y protección de rutas', () => {
 
     renderAppEnRuta('/cooperativa/coop-2/ventas', {
       rol: 'cooperativa',
+      token: 'token-ficticio',
       email: 'quebrada@feria.local',
       nombre: 'Manos de la Quebrada',
       cooperativaId: 'coop-1',
