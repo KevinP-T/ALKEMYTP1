@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { DatabaseSync } from 'node:sqlite';
+import { firmarToken } from '../auth/token.js';
 import { normalizarFila } from '../db/sqlite.js';
 import { AppError } from '../errors/app-error.js';
 import type { CooperativaResumen, UsuarioSesion } from '../types/auth.types.js';
@@ -16,7 +17,11 @@ interface CooperativaRow {
  */
 export function crearAuthController(db: DatabaseSync) {
   return {
-    login(req: Request, res: Response<{ usuario: UsuarioSesion }>, next: NextFunction): void {
+    async login(
+      req: Request,
+      res: Response<{ usuario: UsuarioSesion; token: string }>,
+      next: NextFunction,
+    ): Promise<void> {
       try {
         if (typeof req.body !== 'object' || req.body === null) {
           throw new AppError(400, 'DATOS_INVALIDOS', 'El cuerpo de la solicitud es obligatorio.');
@@ -48,14 +53,14 @@ export function crearAuthController(db: DatabaseSync) {
           }
 
           const coop = normalizarFila<CooperativaRow>(row);
-          res.status(200).json({
-            usuario: {
-              rol: 'cooperativa',
-              email: coop.email,
-              nombre: coop.nombre,
-              cooperativaId: coop.id,
-            },
-          });
+          const usuario: UsuarioSesion = {
+            rol: 'cooperativa',
+            email: coop.email,
+            nombre: coop.nombre,
+            cooperativaId: coop.id,
+          };
+          const token = await firmarToken(usuario);
+          res.status(200).json({ usuario, token });
           return;
         }
 
@@ -68,13 +73,13 @@ export function crearAuthController(db: DatabaseSync) {
           throw new AppError(400, 'DATOS_INVALIDOS', 'El nombre debe tener al menos 2 caracteres.');
         }
 
-        res.status(200).json({
-          usuario: {
-            rol: 'comprador',
-            email: email.trim().toLowerCase(),
-            nombre: nombreLimpio,
-          },
-        });
+        const usuario: UsuarioSesion = {
+          rol: 'comprador',
+          email: email.trim().toLowerCase(),
+          nombre: nombreLimpio,
+        };
+        const token = await firmarToken(usuario);
+        res.status(200).json({ usuario, token });
       } catch (err) {
         next(err);
       }
