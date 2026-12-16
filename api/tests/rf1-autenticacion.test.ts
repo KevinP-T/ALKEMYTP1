@@ -60,6 +60,27 @@ describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
     await expect(verificarToken(token)).resolves.toEqual(res.body.usuario);
   });
 
+  it('emite un token con la identidad de una cooperativa consultada por id', async () => {
+    const db = crearBaseDatos(':memory:', true);
+    try {
+      const res = await request(crearAppConSqlite(db))
+        .post('/auth/login')
+        .send({ rol: 'cooperativa', cooperativaId: 'coop-1' });
+
+      expect(res.status).toBe(200);
+      const token: unknown = res.body.token;
+      if (typeof token !== 'string') throw new Error('El login debe devolver un token JWT.');
+      await expect(verificarToken(token)).resolves.toEqual({
+        rol: 'cooperativa',
+        email: 'quebrada@feria.local',
+        nombre: 'Manos de la Quebrada',
+        cooperativaId: 'coop-1',
+      });
+    } finally {
+      db.close();
+    }
+  });
+
   it('responde 404 si la cooperativa no existe y 400 si el rol o datos son inválidos', async () => {
     const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
 
