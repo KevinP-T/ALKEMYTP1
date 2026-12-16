@@ -108,4 +108,19 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       expect(res.body.error.codigo).toBe('TOKEN_INVALIDO');
     });
   });
+
+  it.each(rutasProtegidas.filter(({ ruta }) => ruta !== '/pedidos' && ruta !== '/pedidos/pedido-inexistente'))(
+    'impide elevar comprador a cooperativa en $metodo $ruta', async ({ metodo, ruta, cuerpo }) => {
+      await conAplicacion(async (app) => {
+        const token = await crearToken({ ...usuariosPrueba.comprador, cooperativaId: 'coop-1' });
+        const solicitud = request(app)[metodo](ruta)
+          .set('Authorization', `Bearer ${token}`)
+          .set('x-usuario-rol', 'cooperativa')
+          .set('x-cooperativa-id', 'coop-1');
+        const res = await (cuerpo ? solicitud.send(cuerpo) : solicitud);
+        expect(res.status).toBe(403);
+        expect(res.body.error.codigo).toBe('ACCESO_DENEGADO');
+      });
+    },
+  );
 });
