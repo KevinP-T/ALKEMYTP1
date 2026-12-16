@@ -55,6 +55,9 @@ describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
       email: 'ana@example.com',
       nombre: 'Ana Quispe',
     });
+    const token: unknown = res.body.token;
+    if (typeof token !== 'string') throw new Error('El login debe devolver un token JWT.');
+    await expect(verificarToken(token)).resolves.toEqual(res.body.usuario);
   });
 
   it('responde 404 si la cooperativa no existe y 400 si el rol o datos son inválidos', async () => {
