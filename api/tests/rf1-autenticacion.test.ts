@@ -99,6 +99,24 @@ describe('RF1 · Inicio de sesión por rol y listado de cooperativas', () => {
     }
   });
 
+  it.each(['comprador', 'cooperativa'])('no inicia sesión de %s con AUTH_SECRET demasiado corto', async (rol) => {
+    vi.stubEnv('AUTH_SECRET', 'secreto-ficticio-corto');
+    const db = crearBaseDatos(':memory:', true);
+    try {
+      const datos = rol === 'comprador'
+        ? { rol, email: 'ana@example.com', nombre: 'Ana Quispe' }
+        : { rol, cooperativaId: 'coop-1' };
+      const res = await request(crearAppConSqlite(db)).post('/auth/login').send(datos);
+
+      expect(res.status).toBe(500);
+      expect(res.body.error.codigo).toBe('AUTH_SECRET_INVALIDO');
+      expect(res.body).not.toHaveProperty('token');
+      expect(res.body).not.toHaveProperty('usuario');
+    } finally {
+      db.close();
+    }
+  });
+
   it('responde 404 si la cooperativa no existe y 400 si el rol o datos son inválidos', async () => {
     const app = crearAppConSqlite(crearBaseDatos(':memory:', true));
 
