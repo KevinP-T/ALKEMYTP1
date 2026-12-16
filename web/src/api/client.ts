@@ -15,15 +15,10 @@ interface ErrorApiBody {
 }
 
 export function crearHeadersAuth(usuario: UsuarioSesion): Record<string, string> {
-  const headers: Record<string, string> = {
+  return {
     'Content-Type': 'application/json',
-    'x-usuario-rol': usuario.rol,
-    'x-usuario-email': usuario.email,
+    Authorization: `Bearer ${usuario.token}`,
   };
-  if (usuario.cooperativaId) {
-    headers['x-cooperativa-id'] = usuario.cooperativaId;
-  }
-  return headers;
 }
 
 export async function leerMensajeError(response: Response, fallback: string): Promise<string> {
