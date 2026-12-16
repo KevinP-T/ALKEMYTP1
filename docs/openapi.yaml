@@ -295,6 +295,8 @@ paths:
   /ventas:
     get:
       summary: Panel de ventas agrupadas por producto y por mes para la cooperativa autenticada (RF5)
+      security:
+        - BearerAuth: []
       parameters:
         - name: cooperativaId
           in: query
