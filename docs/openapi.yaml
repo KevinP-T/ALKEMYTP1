@@ -38,6 +38,35 @@ paths:
       responses:
         '200':
           description: Sesión iniciada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [usuario, token]
+                properties:
+                  usuario:
+                    type: object
+                    required: [rol, email, nombre]
+                    properties:
+                      rol:
+                        type: string
+                        enum: [cooperativa, comprador]
+                      email:
+                        type: string
+                        format: email
+                      nombre:
+                        type: string
+                      cooperativaId:
+                        type: string
+                  token:
+                    type: string
+                    description: JWT firmado con HS256; vence una hora después de su emisión.
+              example:
+                usuario:
+                  rol: comprador
+                  email: ana@example.com
+                  nombre: Ana Quispe
+                token: '<JWT firmado>'
         '400':
           description: Datos o rol inválidos
           content:
