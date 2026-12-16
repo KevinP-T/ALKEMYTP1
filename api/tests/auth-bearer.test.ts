@@ -74,4 +74,13 @@ describe('Autenticación Bearer en rutas protegidas', () => {
       expect(res.body.cooperativaId).toBe('coop-1');
     });
   });
+
+  it.each(rutasProtegidas)('exige token en $metodo $ruta', async ({ metodo, ruta, cuerpo }) => {
+    await conAplicacion(async (app) => {
+      const solicitud = request(app)[metodo](ruta);
+      const res = await (cuerpo ? solicitud.send(cuerpo) : solicitud);
+      expect(res.status).toBe(401);
+      expect(res.body.error.codigo).toBe('NO_AUTENTICADO');
+    });
+  });
 });
