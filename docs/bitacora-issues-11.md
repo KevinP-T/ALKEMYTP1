@@ -122,3 +122,12 @@
 - Decisión: 🟢 aceptado
 - Por qué: Atender el feedback aprobado sobre la configuración necesaria para la integración del login #12, sin guardar secretos reales.
 - Cómo lo verificamos: Propuesta aprobada por el usuario; revisión local del ajuste pendiente.
+
+## 2026-12-16 · Autorización de actualización de PR (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Publicar los cambios para actualizar la PR.
+- Qué propuso la IA: Publicar el ejemplo ficticio de AUTH_SECRET y las instrucciones aprobadas, junto con la bitácora.
+- Decisión: 🟢 aceptado
+- Por qué: Actualizar la PR con el ajuste aprobado para atender el feedback de configuración de AUTH_SECRET.
+- Cómo lo verificamos: Autorización explícita del usuario; git diff --check pasó para el ajuste documental, sin cambios en código ejecutable.
