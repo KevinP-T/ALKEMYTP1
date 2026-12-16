@@ -23,3 +23,18 @@
 - Decisión: 🟢 aceptado
 - Por qué: La biblioteca jose permite reducir el código a implementar frente a node:crypto.
 - Cómo lo verificamos: Revisión de la propuesta por el usuario; verificación de implementación pendiente.
+
+## 2026-12-16 · Revisión de granularidad de token.ts (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Los cambios en token.ts no respetan la regla de commits granulares.
+- Qué propuso la IA: Entregar firma y verificación de tokens en un único commit de token.ts, con pruebas y dependencias en commits separados.
+- Decisión: 🟡 ajustado
+- Por qué: El usuario señala que los cambios en token.ts no respetan la regla de commits granulares.
+- Cómo lo verificamos: Revisión del commit 841e3ff y de la skill commits-granulares; firma y verificación están agrupadas.
+
+## 2026-12-16 · Petición pendiente: granularidad de token.ts (#11)
+- Quién: alex278fi
+- Herramienta: Codex
+- Prompt (resumido o link a la skill): Corregir la granularidad de los commits de token.ts.
+- Qué propuso la IA: Pendiente de propuesta.
