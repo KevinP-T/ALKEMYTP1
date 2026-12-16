@@ -38,8 +38,11 @@ export const iniciarSesion = createAsyncThunk<
       return rejectWithValue(await leerMensajeError(response, 'No se pudo iniciar sesión'));
     }
 
-    const data = (await response.json()) as { usuario: UsuarioSesion };
-    return data.usuario;
+    const data = (await response.json()) as {
+      usuario: Omit<UsuarioSesion, 'token'>;
+      token: string;
+    };
+    return { ...data.usuario, token: data.token };
   } catch {
     return rejectWithValue('Error de conexión al iniciar sesión.');
   }
