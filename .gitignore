@@ -17,6 +17,10 @@ coverage/
 *.db
 *.sqlite
 
+# Reportes y entregables locales de pruebas y pitch
+web/test-results/
+videos/
+
 # Sistema y editores
 .DS_Store
 Thumbs.db
