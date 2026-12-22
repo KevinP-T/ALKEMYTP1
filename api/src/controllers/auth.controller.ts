@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { DatabaseSync } from 'node:sqlite';
 import { firmarToken } from '../auth/token.js';
+import { AUTH_SQL } from '../db/queries.js';
 import { normalizarFila } from '../db/sqlite.js';
 import { AppError } from '../errors/app-error.js';
 import type { CooperativaResumen, UsuarioSesion } from '../types/auth.types.js';
@@ -41,12 +42,8 @@ export function crearAuthController(db: DatabaseSync) {
           }
 
           const row = coopLimpia
-            ? db
-                .prepare('SELECT id, nombre, localidad, email FROM cooperativas WHERE id = ? AND activa = 1')
-                .get(coopLimpia)
-            : db
-                .prepare('SELECT id, nombre, localidad, email FROM cooperativas WHERE LOWER(email) = ? AND activa = 1')
-                .get(emailLimpio);
+            ? db.prepare(AUTH_SQL.cooperativaActivaPorId).get(coopLimpia)
+            : db.prepare(AUTH_SQL.cooperativaActivaPorEmail).get(emailLimpio);
 
           if (!row) {
             throw new AppError(404, 'COOPERATIVA_NO_ENCONTRADA', 'No existe una cooperativa activa con esos datos.');
@@ -91,9 +88,7 @@ export function crearAuthController(db: DatabaseSync) {
       next: NextFunction,
     ): void {
       try {
-        const rows = db
-          .prepare('SELECT id, nombre, localidad, email FROM cooperativas WHERE activa = 1 ORDER BY nombre ASC')
-          .all();
+        const rows = db.prepare(AUTH_SQL.listarCooperativasActivas).all();
         const cooperativas = rows.map((r) => normalizarFila<CooperativaResumen>(r));
         res.status(200).json({ cooperativas });
       } catch (err) {

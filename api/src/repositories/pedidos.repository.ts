@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
+import { PEDIDOS_SQL } from '../db/queries.js';
 import { normalizarFila } from '../db/sqlite.js';
 import type {
   Cooperativa,
@@ -116,19 +117,7 @@ interface PedidoRow {
  */
 export function crearPedidosSqliteRepository(db: DatabaseSync): PedidosRepository {
   const cargarItems = (pedidoId: string): ItemPedido[] => {
-    const rows = db
-      .prepare(
-        `SELECT producto_id AS productoId,
-                nombre_producto AS nombreProducto,
-                cantidad,
-                precio_unitario AS precioUnitario,
-                descuento,
-                subtotal
-         FROM items_pedido
-         WHERE pedido_id = ?
-         ORDER BY id ASC`,
-      )
-      .all(pedidoId);
+    const rows = db.prepare(PEDIDOS_SQL.cargarItems).all(pedidoId);
     return rows.map((r) => normalizarFila<ItemPedido>(r));
   };
 
@@ -142,22 +131,14 @@ export function crearPedidosSqliteRepository(db: DatabaseSync): PedidosRepositor
 
   return {
     buscarCooperativa(id: string): Cooperativa | undefined {
-      const row = db
-        .prepare('SELECT id, nombre, activa FROM cooperativas WHERE id = ?')
-        .get(id);
+      const row = db.prepare(PEDIDOS_SQL.buscarCooperativa).get(id);
       if (!row) return undefined;
       const c = normalizarFila<CooperativaRow>(row);
       return { id: c.id, nombre: c.nombre, activa: c.activa === 1 };
     },
 
     buscarProducto(id: string): ProductoPedido | undefined {
-      const row = db
-        .prepare(
-          `SELECT id, cooperativa_id AS cooperativaId, nombre, precio, descuento, stock, activo
-           FROM productos
-           WHERE id = ?`,
-        )
-        .get(id);
+      const row = db.prepare(PEDIDOS_SQL.buscarProducto).get(id);
       if (!row) return undefined;
       const p = normalizarFila<ProductoRow>(row);
       return {
@@ -172,15 +153,11 @@ export function crearPedidosSqliteRepository(db: DatabaseSync): PedidosRepositor
     },
 
     descontarStock(productoId: string, cantidad: number): void {
-      db.prepare('UPDATE productos SET stock = stock - ? WHERE id = ?').run(cantidad, productoId);
+      db.prepare(PEDIDOS_SQL.descontarStock).run(cantidad, productoId);
     },
 
     guardarPedido(pedido: Pedido): Pedido {
-      db.prepare(
-        `INSERT INTO pedidos
-           (id, cooperativa_id, comprador_nombre, comprador_email, total, estado, creado_en, actualizado_en)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).run(
+      db.prepare(PEDIDOS_SQL.insertarPedido).run(
         pedido.id,
         pedido.cooperativaId,
         pedido.compradorNombre,
@@ -191,11 +168,7 @@ export function crearPedidosSqliteRepository(db: DatabaseSync): PedidosRepositor
         pedido.actualizadoEn,
       );
 
-      const insertItem = db.prepare(
-        `INSERT INTO items_pedido
-           (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento, subtotal)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      );
+      const insertItem = db.prepare(PEDIDOS_SQL.insertarItem);
 
       for (const item of pedido.items) {
         insertItem.run(
@@ -213,67 +186,22 @@ export function crearPedidosSqliteRepository(db: DatabaseSync): PedidosRepositor
     },
 
     buscarPedidoPorId(id: string): Pedido | undefined {
-      const row = db
-        .prepare(
-          `SELECT id,
-                  cooperativa_id AS cooperativaId,
-                  comprador_nombre AS compradorNombre,
-                  comprador_email AS compradorEmail,
-                  total,
-                  estado,
-                  creado_en AS creadoEn,
-                  actualizado_en AS actualizadoEn
-           FROM pedidos
-           WHERE id = ?`,
-        )
-        .get(id);
+      const row = db.prepare(PEDIDOS_SQL.buscarPorId).get(id);
       return row ? hidratarPedido(row) : undefined;
     },
 
     listarPorCooperativa(cooperativaId: string): Pedido[] {
-      const rows = db
-        .prepare(
-          `SELECT id,
-                  cooperativa_id AS cooperativaId,
-                  comprador_nombre AS compradorNombre,
-                  comprador_email AS compradorEmail,
-                  total,
-                  estado,
-                  creado_en AS creadoEn,
-                  actualizado_en AS actualizadoEn
-           FROM pedidos
-           WHERE cooperativa_id = ?
-           ORDER BY creado_en DESC`,
-        )
-        .all(cooperativaId);
+      const rows = db.prepare(PEDIDOS_SQL.listarPorCooperativa).all(cooperativaId);
       return rows.map(hidratarPedido);
     },
 
     listarPorComprador(email: string): Pedido[] {
-      const rows = db
-        .prepare(
-          `SELECT id,
-                  cooperativa_id AS cooperativaId,
-                  comprador_nombre AS compradorNombre,
-                  comprador_email AS compradorEmail,
-                  total,
-                  estado,
-                  creado_en AS creadoEn,
-                  actualizado_en AS actualizadoEn
-           FROM pedidos
-           WHERE comprador_email = ?
-           ORDER BY creado_en DESC`,
-        )
-        .all(email);
+      const rows = db.prepare(PEDIDOS_SQL.listarPorComprador).all(email);
       return rows.map(hidratarPedido);
     },
 
     actualizarEstado(id: string, estado: EstadoPedido, actualizadoEn: string): Pedido | undefined {
-      db.prepare('UPDATE pedidos SET estado = ?, actualizado_en = ? WHERE id = ?').run(
-        estado,
-        actualizadoEn,
-        id,
-      );
+      db.prepare(PEDIDOS_SQL.actualizarEstado).run(estado, actualizadoEn, id);
       return this.buscarPedidoPorId(id);
     },
 
