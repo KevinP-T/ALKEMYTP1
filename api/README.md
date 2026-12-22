@@ -17,7 +17,7 @@ Lista los productos activos de una cooperativa paginados de a 20 elementos.
   ```json
   {
     "productos": [
-      { "id": "prod-1", "nombre": "Quinua orgánica 1kg", "precio": 2500, "stock": 12 }
+      { "id": "prod-1", "nombre": "Quinua orgánica 1kg", "precio": 2500, "descuento": 0.1, "stock": 12 }
     ],
     "pagina": 1,
     "porPagina": 20
@@ -26,4 +26,4 @@ Lista los productos activos de una cooperativa paginados de a 20 elementos.
 - **Errores:**
   - `400 Bad Request` (`{ error: { codigo, mensaje } }`): falta `cooperativaId` o `pagina` inválida.
   - `500 Internal Server Error`: error genérico sin exponer detalles internos ni SQL.
-- **Seguridad SQL:** consulta parametrizada (`$1`, `$2`, `$3`) trayendo solo `id, nombre, precio, stock`, respaldada en desarrollo/tests por un mock de `pg` (`crearPgMock`).
+- **Seguridad SQL:** consulta parametrizada (`$1`, `$2`, `$3`) trayendo solo `id, nombre, precio, descuento, stock`, respaldada en desarrollo/tests por un mock de `pg` (`crearPgMock`).

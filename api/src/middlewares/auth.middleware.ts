@@ -1,18 +1,28 @@
 import type { Request } from 'express';
+import { verificarToken } from '../auth/token.js';
 import { AppError } from '../errors/app-error.js';
-import type { RolUsuario, Solicitante } from '../types/auth.types.js';
+import type { Solicitante } from '../types/auth.types.js';
 
 /**
- * Extrae la identidad enviada en cabeceras HTTP para controlar acceso por rol y cooperativa.
+ * Obtiene la identidad exclusivamente de un JWT Bearer cuya firma y vigencia son válidas.
  */
-export function extraerSolicitante(req: Request): Solicitante {
-  const rawRol = req.header('x-usuario-rol')?.trim().toLowerCase();
-  const rol: RolUsuario | undefined =
-    rawRol === 'cooperativa' || rawRol === 'comprador' ? rawRol : undefined;
-  const email = req.header('x-usuario-email')?.trim().toLowerCase() || undefined;
-  const cooperativaId = req.header('x-cooperativa-id')?.trim() || undefined;
+export async function extraerSolicitante(req: Request): Promise<Solicitante> {
+  const autorizacion = req.header('Authorization');
+  if (!autorizacion) {
+    throw new AppError(401, 'NO_AUTENTICADO', 'Debe enviar un token de sesión.');
+  }
 
-  return { rol, email, cooperativaId };
+  const token = /^Bearer[ \t]+(\S+)$/i.exec(autorizacion.trim())?.[1];
+  if (!token) {
+    throw new AppError(401, 'TOKEN_INVALIDO', 'Debe enviar Authorization: Bearer <token>.');
+  }
+
+  const { rol, email, cooperativaId } = await verificarToken(token);
+  return {
+    rol,
+    email,
+    ...(rol === 'cooperativa' ? { cooperativaId } : {}),
+  };
 }
 
 /**

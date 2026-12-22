@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
+import { PRODUCTOS_SQL } from '../db/queries.js';
 import { normalizarFila } from '../db/sqlite.js';
 import { AppError } from '../errors/app-error.js';
 import type {
@@ -12,17 +13,9 @@ import type {
 
 export const POR_PAGINA = 20;
 
-const SQL_LISTAR_PRODUCTOS = `
-  SELECT id, nombre, precio, stock
-  FROM productos
-  WHERE cooperativa_id = $1 AND activo = true
-  ORDER BY id ASC
-  LIMIT $2 OFFSET $3
-`.trim();
-
 /**
  * Obtiene una página de productos activos de una cooperativa usando SQL parametrizado.
- * Trae únicamente las columnas requeridas por el frontend (`id`, `nombre`, `precio`, `stock`).
+ * Trae únicamente las columnas requeridas por el frontend (`id`, `nombre`, `precio`, `descuento`, `stock`).
  */
 export async function listarProductosPorCooperativa(
   db: DbClient,
@@ -30,7 +23,7 @@ export async function listarProductosPorCooperativa(
   pagina: number,
 ): Promise<ProductoCatalogo[]> {
   const offset = (pagina - 1) * POR_PAGINA;
-  const result = await db.query<ProductoCatalogo>(SQL_LISTAR_PRODUCTOS, [
+  const result = await db.query<ProductoCatalogo>(PRODUCTOS_SQL.listarCatalogoPg, [
     cooperativaId,
     POR_PAGINA,
     offset,
@@ -44,9 +37,9 @@ interface ProductoSeed extends ProductoCatalogo {
 }
 
 const SEED_PRODUCTOS: readonly ProductoSeed[] = [
-  { id: 'prod-1', cooperativaId: 'coop-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12, activo: true },
-  { id: 'prod-2', cooperativaId: 'coop-1', nombre: 'Miel de caña 500g', precio: 1800, stock: 0, activo: true },
-  { id: 'prod-3', cooperativaId: 'coop-2', nombre: 'Papines andinos 2kg', precio: 3200, stock: 8, activo: true },
+  { id: 'prod-1', cooperativaId: 'coop-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12, activo: true },
+  { id: 'prod-2', cooperativaId: 'coop-1', nombre: 'Miel de caña 500g', precio: 1800, descuento: 0, stock: 0, activo: true },
+  { id: 'prod-3', cooperativaId: 'coop-2', nombre: 'Papines andinos 2kg', precio: 3200, descuento: 0, stock: 8, activo: true },
 ];
 
 /**
@@ -59,7 +52,7 @@ export function crearPgMock(seed: readonly ProductoSeed[] = SEED_PRODUCTOS): DbC
       const filtrados = seed
         .filter((p) => p.cooperativaId === cooperativaId && p.activo)
         .slice(offset, offset + limit)
-        .map(({ id, nombre, precio, stock }) => ({ id, nombre, precio, stock }));
+        .map(({ id, nombre, precio, descuento, stock }) => ({ id, nombre, precio, descuento, stock }));
 
       return { rows: filtrados as T[] };
     },
@@ -73,15 +66,7 @@ export function crearDbClientSqlite(db: DatabaseSync): DbClient {
   return {
     async query<T>(_sql: string, params: readonly unknown[]): Promise<{ rows: T[] }> {
       const [cooperativaId, limit, offset] = params as [string, number, number];
-      const rows = db
-        .prepare(
-          `SELECT id, nombre, precio, stock
-           FROM productos
-           WHERE cooperativa_id = ? AND activo = 1
-           ORDER BY id ASC
-           LIMIT ? OFFSET ?`,
-        )
-        .all(cooperativaId, limit, offset);
+      const rows = db.prepare(PRODUCTOS_SQL.listarCatalogoSqlite).all(cooperativaId, limit, offset);
       return { rows: rows.map((r) => normalizarFila<Record<string, unknown>>(r)) as T[] };
     },
   };
@@ -99,33 +84,18 @@ export interface ProductosGestionRepository {
  */
 export function crearProductosSqliteRepository(db: DatabaseSync): ProductosGestionRepository {
   const buscarPorId = (id: string): ProductoGestion | undefined => {
-    const row = db
-      .prepare(
-        `SELECT id, cooperativa_id AS cooperativaId, nombre, precio, descuento, stock
-         FROM productos
-         WHERE id = ? AND activo = 1`,
-      )
-      .get(id);
+    const row = db.prepare(PRODUCTOS_SQL.buscarPorId).get(id);
     return row ? normalizarFila<ProductoGestion>(row) : undefined;
   };
 
   return {
     listarPorCooperativa(cooperativaId: string): ProductoGestion[] {
-      const rows = db
-        .prepare(
-          `SELECT id, cooperativa_id AS cooperativaId, nombre, precio, descuento, stock
-           FROM productos
-           WHERE cooperativa_id = ? AND activo = 1
-           ORDER BY nombre ASC`,
-        )
-        .all(cooperativaId);
+      const rows = db.prepare(PRODUCTOS_SQL.listarPorCooperativa).all(cooperativaId);
       return rows.map((r) => normalizarFila<ProductoGestion>(r));
     },
 
     crear(cooperativaId: string, input: CrearProductoInput): ProductoGestion {
-      const coop = db
-        .prepare('SELECT id FROM cooperativas WHERE id = ? AND activa = 1')
-        .get(cooperativaId);
+      const coop = db.prepare(PRODUCTOS_SQL.verificarCooperativaActiva).get(cooperativaId);
       if (!coop) {
         throw new AppError(404, 'COOPERATIVA_NO_ENCONTRADA', 'La cooperativa indicada no existe.');
       }
@@ -133,10 +103,7 @@ export function crearProductosSqliteRepository(db: DatabaseSync): ProductosGesti
       const id = `prod-${randomUUID().slice(0, 8)}`;
       const descuento = input.descuento ?? 0;
 
-      db.prepare(
-        `INSERT INTO productos (id, cooperativa_id, nombre, precio, descuento, stock, activo)
-         VALUES (?, ?, ?, ?, ?, ?, 1)`,
-      ).run(id, cooperativaId, input.nombre, input.precio, descuento, input.stock);
+      db.prepare(PRODUCTOS_SQL.crear).run(id, cooperativaId, input.nombre, input.precio, descuento, input.stock);
 
       return {
         id,
@@ -165,11 +132,7 @@ export function crearProductosSqliteRepository(db: DatabaseSync): ProductosGesti
         descuento: cambios.descuento ?? actual.descuento,
       };
 
-      db.prepare(
-        `UPDATE productos
-         SET nombre = ?, precio = ?, stock = ?, descuento = ?
-         WHERE id = ? AND cooperativa_id = ?`,
-      ).run(
+      db.prepare(PRODUCTOS_SQL.actualizar).run(
         siguiente.nombre,
         siguiente.precio,
         siguiente.stock,
@@ -190,10 +153,7 @@ export function crearProductosSqliteRepository(db: DatabaseSync): ProductosGesti
         throw new AppError(403, 'ACCESO_DENEGADO', 'No podés eliminar productos de otra cooperativa.');
       }
 
-      db.prepare('UPDATE productos SET activo = 0 WHERE id = ? AND cooperativa_id = ?').run(
-        id,
-        cooperativaId,
-      );
+      db.prepare(PRODUCTOS_SQL.eliminarLogico).run(id, cooperativaId);
     },
   };
 }

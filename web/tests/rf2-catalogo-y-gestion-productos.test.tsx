@@ -9,6 +9,7 @@ import { crearFetchMock, renderAppEnRuta } from './helpers/renderApp.js';
 
 const usuarioCoop = {
   rol: 'cooperativa' as const,
+  token: 'token-ficticio',
   email: 'quebrada@feria.local',
   nombre: 'Manos de la Quebrada',
   cooperativaId: 'coop-1',
@@ -16,15 +17,16 @@ const usuarioCoop = {
 
 const usuarioComprador = {
   rol: 'comprador' as const,
+  token: 'token-ficticio',
   email: 'ana@example.com',
   nombre: 'Ana Quispe',
 };
 
 describe('RF2 · TarjetaProducto', () => {
-  it('muestra nombre, precio en pesos y stock disponible', () => {
-    render(
+  it('muestra nombre, precio en pesos y stock disponible sin etiqueta de descuento cuando descuento es 0', () => {
+    const { container } = render(
       <TarjetaProducto
-        producto={{ id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12 }}
+        producto={{ id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0, stock: 12 }}
       />,
     );
 
@@ -32,12 +34,39 @@ describe('RF2 · TarjetaProducto', () => {
     expect(screen.getByText('$ 2.500')).toBeInTheDocument();
     expect(screen.getByText('Stock: 12')).toBeInTheDocument();
     expect(screen.queryByText('Sin stock')).not.toBeInTheDocument();
+    expect(screen.queryByText(/% OFF/)).not.toBeInTheDocument();
+    expect(container.querySelector('del')).toBeNull();
+  });
+
+  it('muestra precio original tachado, precio final y etiqueta % OFF cuando descuento > 0', () => {
+    render(
+      <TarjetaProducto
+        producto={{ id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12 }}
+      />,
+    );
+
+    const precioOriginal = screen.getByText('$ 2.500');
+    expect(precioOriginal.tagName).toBe('DEL');
+    expect(screen.getByText('$ 2.250')).toBeInTheDocument();
+    expect(screen.getByText('10% OFF')).toBeInTheDocument();
+  });
+
+  it('redondea a 2 decimales el precio con descuento cuando hay centavos', () => {
+    render(
+      <TarjetaProducto
+        producto={{ id: 'prod-3', nombre: 'Harina de algarroba 500g', precio: 100.33, descuento: 0.15, stock: 5 }}
+      />,
+    );
+
+    expect(screen.getByText('$ 100,33').tagName).toBe('DEL');
+    expect(screen.getByText('$ 85,28')).toBeInTheDocument();
+    expect(screen.getByText('15% OFF')).toBeInTheDocument();
   });
 
   it('muestra "Sin stock" cuando el stock es 0', () => {
     render(
       <TarjetaProducto
-        producto={{ id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, stock: 0 }}
+        producto={{ id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, descuento: 0, stock: 0 }}
       />,
     );
 
@@ -57,8 +86,8 @@ describe('RF2 · Catálogo público y cambio de cooperativa en URL', () => {
       ok: true,
       json: async () => ({
         productos: [
-          { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, stock: 12 },
-          { id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, stock: 0 },
+          { id: 'prod-1', nombre: 'Quinua orgánica 1kg', precio: 2500, descuento: 0.1, stock: 12 },
+          { id: 'prod-2', nombre: 'Miel de caña 500g', precio: 1800, descuento: 0, stock: 0 },
         ],
         pagina: 1,
         porPagina: 20,
@@ -73,6 +102,8 @@ describe('RF2 · Catálogo público y cambio de cooperativa en URL', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Cargando catálogo...');
     expect(await screen.findByRole('heading', { name: 'Quinua orgánica 1kg' })).toBeInTheDocument();
+    expect(screen.getByText('$ 2.250')).toBeInTheDocument();
+    expect(screen.getByText('10% OFF')).toBeInTheDocument();
     expect(screen.getByText('Sin stock')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith('/productos?cooperativaId=coop-1&pagina=1');
   });

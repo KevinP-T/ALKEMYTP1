@@ -178,7 +178,7 @@ Devuelve el `Pedido` actualizado con el nuevo `estado` y `actualizadoEn`.
 
 ## 3. Estructura en Express (`api/src/`)
 
-Siguiendo las convenciones de `AGENTS.md` (TypeScript estricto, ESM, código organizado por dominio y tests junto al módulo):
+Siguiendo las convenciones de `AGENTS.md` y `api/AGENTS.md` (TypeScript estricto, ESM, arquitectura por capas y pruebas en `api/tests/`):
 
 ```text
 api/

@@ -1,9 +1,12 @@
+import { configurarAuthPruebas, crearToken, usuariosPrueba } from './helpers/auth.js';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { crearApp, crearAppConSqlite } from '../src/app.js';
 import { crearBaseDatos } from '../src/db/sqlite.js';
 import { crearPedidosMemoriaRepository } from '../src/repositories/pedidos.repository.js';
 import { crearPgMock } from '../src/repositories/productos.repository.js';
+
+configurarAuthPruebas();
 
 describe('RF4 · Control de acceso en GET /pedidos/:id (OWASP A01)', () => {
   it('responde 401 si no se envía identidad del solicitante', async () => {
@@ -36,13 +39,13 @@ describe('RF4 · Control de acceso en GET /pedidos/:id (OWASP A01)', () => {
 
     const resOtroComprador = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-usuario-email', 'intruso@example.com');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.intruso)}`);
     expect(resOtroComprador.status).toBe(403);
     expect(resOtroComprador.body.error.codigo).toBe('ACCESO_DENEGADO');
 
     const resOtraCoop = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-cooperativa-id', 'coop-2');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa2)}`);
     expect(resOtraCoop.status).toBe(403);
     expect(resOtraCoop.body.error.codigo).toBe('ACCESO_DENEGADO');
   });
@@ -60,13 +63,13 @@ describe('RF4 · Control de acceso en GET /pedidos/:id (OWASP A01)', () => {
 
     const resComprador = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-usuario-email', 'ana@example.com');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.comprador)}`);
     expect(resComprador.status).toBe(200);
     expect(resComprador.body.id).toBe(creado.body.id);
 
     const resCoop = await request(app)
       .get(`/pedidos/${creado.body.id}`)
-      .set('x-cooperativa-id', 'coop-1');
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`);
     expect(resCoop.status).toBe(200);
     expect(resCoop.body.id).toBe(creado.body.id);
   });
@@ -86,30 +89,26 @@ describe('RF4 · Flujo estricto de estados de pedidos (PATCH /pedidos/:id/estado
 
     const saltoInvalido = await request(app)
       .patch(`/pedidos/${pedidoId}/estado`)
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-1')
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`)
       .send({ estado: 'entregado' });
     expect(saltoInvalido.status).toBe(409);
 
     const otraCoop = await request(app)
       .patch(`/pedidos/${pedidoId}/estado`)
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-2')
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa2)}`)
       .send({ estado: 'preparado' });
     expect(otraCoop.status).toBe(403);
 
     const preparado = await request(app)
       .patch(`/pedidos/${pedidoId}/estado`)
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-1')
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`)
       .send({ estado: 'preparado' });
     expect(preparado.status).toBe(200);
     expect(preparado.body.estado).toBe('preparado');
 
     const entregado = await request(app)
       .patch(`/pedidos/${pedidoId}/estado`)
-      .set('x-usuario-rol', 'cooperativa')
-      .set('x-cooperativa-id', 'coop-1')
+      .set('Authorization', `Bearer ${await crearToken(usuariosPrueba.cooperativa1)}`)
       .send({ estado: 'entregado' });
     expect(entregado.status).toBe(200);
     expect(entregado.body.estado).toBe('entregado');

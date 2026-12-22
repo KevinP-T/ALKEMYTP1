@@ -6,6 +6,7 @@ export interface ItemEnCarrito {
   productoId: string;
   nombre: string;
   precio: number;
+  descuento: number;
   stockDisponible: number;
   cantidad: number;
 }
@@ -76,7 +77,12 @@ const carritoSlice = createSlice({
       action: PayloadAction<{ cooperativaId: string; producto: ProductoCatalogo }>,
     ) {
       const { cooperativaId, producto } = action.payload;
-      if (producto.stock <= 0) return;
+      if (producto.stock <= 0) {
+        if (state.cooperativaId === cooperativaId) {
+          state.items = state.items.filter((i) => i.productoId !== producto.id);
+        }
+        return;
+      }
 
       if (state.cooperativaId && state.cooperativaId !== cooperativaId) {
         state.items = [];
@@ -87,14 +93,17 @@ const carritoSlice = createSlice({
 
       const existente = state.items.find((i) => i.productoId === producto.id);
       if (existente) {
-        if (existente.cantidad < producto.stock) {
-          existente.cantidad += 1;
-        }
+        existente.nombre = producto.nombre;
+        existente.precio = producto.precio;
+        existente.descuento = producto.descuento;
+        existente.stockDisponible = producto.stock;
+        existente.cantidad = Math.min(existente.cantidad + 1, producto.stock);
       } else {
         state.items.push({
           productoId: producto.id,
           nombre: producto.nombre,
           precio: producto.precio,
+          descuento: producto.descuento,
           stockDisponible: producto.stock,
           cantidad: 1,
         });

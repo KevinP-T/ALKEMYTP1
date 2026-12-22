@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { PEDIDOS_SQL, SCHEMA_SQL, SEED_SQL } from './queries.js';
 
 /**
  * Normaliza una fila devuelta por `node:sqlite` (prototipo nulo) a un objeto estándar.
@@ -278,50 +279,10 @@ export function crearBaseDatos(dbPath = ':memory:', seed = true, seedDemo = fals
   const db = new DatabaseSync(dbPath);
   db.exec('PRAGMA foreign_keys = ON;');
 
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS cooperativas (
-      id TEXT PRIMARY KEY,
-      nombre TEXT NOT NULL,
-      localidad TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      activa INTEGER NOT NULL DEFAULT 1
-    );
-
-    CREATE TABLE IF NOT EXISTS productos (
-      id TEXT PRIMARY KEY,
-      cooperativa_id TEXT NOT NULL REFERENCES cooperativas(id),
-      nombre TEXT NOT NULL,
-      precio REAL NOT NULL,
-      descuento REAL NOT NULL DEFAULT 0,
-      stock INTEGER NOT NULL,
-      activo INTEGER NOT NULL DEFAULT 1
-    );
-
-    CREATE TABLE IF NOT EXISTS pedidos (
-      id TEXT PRIMARY KEY,
-      cooperativa_id TEXT NOT NULL REFERENCES cooperativas(id),
-      comprador_nombre TEXT NOT NULL,
-      comprador_email TEXT NOT NULL,
-      total REAL NOT NULL,
-      estado TEXT NOT NULL,
-      creado_en TEXT NOT NULL,
-      actualizado_en TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS items_pedido (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      pedido_id TEXT NOT NULL REFERENCES pedidos(id),
-      producto_id TEXT NOT NULL REFERENCES productos(id),
-      nombre_producto TEXT NOT NULL,
-      cantidad INTEGER NOT NULL,
-      precio_unitario REAL NOT NULL,
-      descuento REAL NOT NULL,
-      subtotal REAL NOT NULL
-    );
-  `);
+  db.exec(SCHEMA_SQL.inicializarTablas);
 
   if (seed) {
-    const conteo = db.prepare('SELECT COUNT(*) AS total FROM cooperativas').get() as { total: number };
+    const conteo = db.prepare(SEED_SQL.contarCooperativas).get() as { total: number };
     if (conteo.total === 0) {
       sembrarDatosIniciales(db);
     }
@@ -335,16 +296,12 @@ export function crearBaseDatos(dbPath = ':memory:', seed = true, seedDemo = fals
 }
 
 function sembrarDatosIniciales(db: DatabaseSync): void {
-  const insertCoop = db.prepare(
-    'INSERT OR IGNORE INTO cooperativas (id, nombre, localidad, email, activa) VALUES (?, ?, ?, ?, ?)',
-  );
+  const insertCoop = db.prepare(SEED_SQL.insertarCooperativa);
   for (const coop of COOPERATIVAS_INICIALES) {
     insertCoop.run(coop.id, coop.nombre, coop.localidad, coop.email, 1);
   }
 
-  const insertProd = db.prepare(
-    'INSERT OR IGNORE INTO productos (id, cooperativa_id, nombre, precio, descuento, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  );
+  const insertProd = db.prepare(SEED_SQL.insertarProducto);
   for (const prod of PRODUCTOS_INICIALES) {
     insertProd.run(prod.id, prod.cooperativaId, prod.nombre, prod.precio, prod.descuento, prod.stock, 1);
   }
@@ -353,22 +310,14 @@ function sembrarDatosIniciales(db: DatabaseSync): void {
 function sembrarDatosDemo(db: DatabaseSync): void {
   sembrarDatosIniciales(db);
 
-  const conteoPedidos = db.prepare('SELECT COUNT(*) AS total FROM pedidos').get() as { total: number };
+  const conteoPedidos = db.prepare(SEED_SQL.contarPedidos).get() as { total: number };
   if (conteoPedidos.total > 0) {
     return;
   }
 
   const productosPorId = new Map(PRODUCTOS_INICIALES.map((p) => [p.id, p]));
-  const insertPedido = db.prepare(
-    `INSERT INTO pedidos
-     (id, cooperativa_id, comprador_nombre, comprador_email, total, estado, creado_en, actualizado_en)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-  );
-  const insertItem = db.prepare(
-    `INSERT INTO items_pedido
-     (pedido_id, producto_id, nombre_producto, cantidad, precio_unitario, descuento, subtotal)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  );
+  const insertPedido = db.prepare(PEDIDOS_SQL.insertarPedido);
+  const insertItem = db.prepare(PEDIDOS_SQL.insertarItem);
 
   for (const pedido of PEDIDOS_DEMO) {
     let total = 0;
